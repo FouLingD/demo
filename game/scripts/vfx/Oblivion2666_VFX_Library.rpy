@@ -869,8 +869,8 @@ transform chromaspike(radial=0.01, flat=(0.0, 0.0), focus=(0.5, 0.5), outt=0.3, 
     u_flat flat
     u_focus focus
     u_radial 0.0
-    warp synewarp (outt) u_radial radial
-    warp synewarp (intt) u_radial 0.0
+    warp _warper.synewarp outt u_radial radial
+    warp _warper.synewarp intt u_radial 0.0
 
 transform lensdistortion(k1=-0.02, k2=0.01, fit=1.0):
     mesh True
@@ -1451,7 +1451,7 @@ transform negativecol(duration=0.5):
     matrixcolor InvertMatrix(1.0)
     alpha 1.0
     pause duration * 2.0 / 3.0
-    warp synewarp (duration * 1.0 / 3.0) alpha 0.0
+    warp _warper.synewarp duration * 1.0 / 3.0 alpha 0.0
 
 init python:
     # 色彩分级着色器

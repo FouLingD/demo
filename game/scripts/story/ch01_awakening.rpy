@@ -13,7 +13,8 @@ label ch01_awakening:
     scene black with fade
     play bgs bgs_rain volume 0.1 fadein 2.0 loop 
     play music bgm_opening fadein 1.5 loop
-    show snow_white
+    $ intro_snow_start()
+    show screen intro_snow_field
 
     vn_white "其实，{w=0.5}自然界当中有感情的生物不止有人类一种。"
     vn_white "大象在死去的同伴前伫立，这是它们理解离去的方式。"
@@ -45,9 +46,11 @@ label ch01_awakening:
     nvl clear
 
     # 黑屏转白，雪花倒转飘散，思维切换
-    scene bg white with dissolve
-    hide snow_white
-    show snow_black_reverse
+    $ intro_snow_stop_at_boundary()
+    $ renpy.pause(0.12, hard=True)
+    $ intro_snow_begin_flip()
+    scene bg white with Dissolve(0.85)
+    $ intro_snow_begin_rise()
 
     vn_black "算了！……我为什么要在这里替他们找补？"
     vn_black "首先，我并不在乎。{w=0.5}
@@ -93,13 +96,14 @@ label ch01_awakening:
     # --------------------------------------------------------------------------
     stop music fadeout 0.5
     stop bgs fadeout 1.0
-    hide snow_black_reverse
+    $ intro_snow_end()
+    hide screen intro_snow_field
 
     # 规范场景：hospital_bed_01_blue（冷峻沉重的单人铁架床）
     scene bg hospital_bed_01_blue
     show screen eyes_opening
     with cut_white_fade
-    $ renpy.pause(2.4, hard=True)
+    $ renpy.pause(4, hard=True)
     hide screen eyes_opening
 
     play sound sfx_iv_drip
@@ -109,16 +113,16 @@ label ch01_awakening:
     doctor "手电拿给我。"
     doctor "高松同学，{w=0.4}能听见我的声音吗？"
 
-    # 灯虚弱呢喃（挂规范头像 Side an2）
-    tomori an2 "……{w=0.4}"
+    # 灯虚弱呢喃（挂规范头像 Side ah2）
+    tomori ah "……{w=0.4}"
 
     doctor "如果能听见，{w=0.4}试着眨一下眼睛。"
-    tomori an2 "我没有眨眼。{w=0.1}{nw}"
-    extend uff "很疼。"
+    tomori ah2 "我没有眨眼。{w=0.1}{nw}"
+    extend sullen "很疼。"
 
     # 剧痛剧烈咳嗽（挂规范头像 Side uff）
     play sound sfx_cough_soft
-    tomori uff "{size=*0.67}{cps=15}咳……{w=0.4}咳咳！{/cps}{/size}"
+    tomori babble "{size=*0.67}{cps=15}咳……{w=0.4}咳咳！{/cps}{/size}"
     nurse_a "{size=*1.2}侧过头！{w=0.3}别呛着！{/size}"
     "棉花擦过下巴。"
     nurse_b "我去叫门外的家属？"
@@ -299,9 +303,9 @@ label ch01_awakening:
     # 切回单人病房（hospital_bed_01_blue）
     scene bg hospital_bed_01_blue with dissolve
 
-    tomori sad "但是另一方面，{w=0.1}{nw}"
-    extend uff "我真的很……{w=0.1}{nw}"
-    extend sad "\n难过。"
+    tomori ah "但是另一方面，{w=0.1}{nw}"
+    extend ah2 "我真的很……{w=0.1}{nw}"
+    extend sullen "\n难过。"
 
     tomori bitter "我这么想很蠢也很贪婪。{w=0.1}{nw}"
     extend calm "现实才不会有漫画里的奇迹。"

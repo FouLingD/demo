@@ -95,6 +95,34 @@ style frame:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
+screen say_ui_card(card_x, card_y, card_width, card_height):
+    fixed:
+        xpos card_x
+        ypos card_y
+        xsize card_width
+        ysize card_height
+
+        add Solid("#000000") xysize (card_width, card_height)
+        add Solid("#ffffff") xpos 2 ypos 2 xysize (card_width - 4, card_height - 4)
+
+
+screen say_ui_name_card(who, card_x, card_y, card_width, card_height):
+    fixed:
+        xpos card_x
+        ypos card_y
+        xsize card_width
+        ysize card_height
+
+        add Solid("#000000") xysize (card_width, card_height)
+        add Solid("#ffffff") xpos 2 ypos 2 xysize (card_width - 4, card_height - 4)
+
+        text who id "who":
+            style "say_label"
+            xsize card_width
+            ysize card_height
+            text_align 0.5
+
+
 screen say(who, what):
 
     ## 操作习惯：上滚轮 / ↑ 唤出历史记录（OpenHistory 负责快速淡入 + 书本声）。
@@ -102,37 +130,72 @@ screen say(who, what):
     key "history" action OpenHistory()
 
     $ is_me = (who in ("高松灯", "我") or renpy.get_mode() == "say_me")
+    $ body_height = 279
+    $ body_width = config.screen_width - 198
+    $ body_x = (config.screen_width - body_width) // 2
+    $ body_y = config.screen_height - body_height - 51
+    $ avatar_size = body_height
+    $ layer_offset = 15
+    $ name_card_width = 309
+    $ name_card_height = 99
+    $ avatar_anchor_x = body_x + body_width - avatar_size
+    $ avatar_x = avatar_anchor_x - layer_offset
+    $ avatar_y = body_y + layer_offset
+    $ avatar_back_x = avatar_anchor_x + layer_offset
+    $ avatar_back_y = body_y - layer_offset
+    $ name_x = body_x - layer_offset
+    $ name_y = body_y + layer_offset
+    $ name_back_x = body_x + layer_offset
+    $ name_back_y = body_y - layer_offset
 
+    ## 后层卡片和主体在 say 窗口下方绘制。
+    fixed:
+        xfill True
+        yfill True
+        at ui_say_fade
+
+        if who is not None:
+            use say_ui_card(name_back_x, name_back_y, name_card_width, name_card_height)
+
+        if is_me and not renpy.variant("small"):
+            use say_ui_card(avatar_back_x, avatar_back_y, avatar_size, avatar_size)
+
+        use say_ui_card(body_x, body_y, body_width, body_height)
+
+    ## Ren'Py 的 say window 保持在屏幕根层，使 id "what" 继续由 say 行为管理。
     window:
         id "window"
         at ui_say_fade
-        if is_me:
-            background "gui/textbox_say_me.png"
-        else:
-            background "gui/textbox_say_other.png"
-
-        if who is not None:
-            window:
-                style "namebox"
-                text who id "who":
-                    style "say_label"
+        background None
 
         if is_me:
             text what id "what":
                 style "say_dialogue"
                 xsize 1112
-
-            if not renpy.variant("small"):
-                add SideImage():
-                    xpos 1440
-                    ypos 54
-                    xsize 288
-                    ysize 288
-                    fit "contain"
+                yoffset -20
         else:
             text what id "what":
                 style "say_dialogue"
                 xsize 1294
+                yoffset -20
+
+    ## 前层姓名卡和头像卡叠在 say window 上方。
+    fixed:
+        xfill True
+        yfill True
+        at ui_say_fade
+
+        if who is not None:
+            use say_ui_name_card(who, name_x, name_y, name_card_width, name_card_height)
+
+        if is_me and not renpy.variant("small"):
+            use say_ui_card(avatar_x, avatar_y, avatar_size, avatar_size)
+
+            add renpy.display.layout.Crop(
+                (77, 0, 873, 873),
+                SideImage(),
+                xysize=(avatar_size - 4, avatar_size - 4)
+            ) xpos (avatar_x + 2) ypos (avatar_y + 2)
 
 
 style window is default
@@ -1113,7 +1176,7 @@ screen mouse_help():
 
     hbox:
         label _("Mouse Wheel Down")
-        text _("Rolls forward to later dialogue.")
+        text _("Advances dialogue like left click or Enter.")
 
 
 screen gamepad_help():
