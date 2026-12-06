@@ -123,6 +123,8 @@ label ch01_awakening:
     # 剧痛剧烈咳嗽（挂规范头像 Side uff）
     play sound sfx_cough_soft
     tomori babble "{size=*0.67}{cps=15}咳……{w=0.4}咳咳！{/cps}{/size}"
+
+    call shatter_screen(5)
     nurse_a "{size=*1.2}侧过头！{w=0.3}别呛着！{/size}"
     "棉花擦过下巴。"
     nurse_b "我去叫门外的家属？"
