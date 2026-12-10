@@ -118,13 +118,12 @@ label ch01_awakening:
 
     doctor "如果能听见，{w=0.4}试着眨一下眼睛。"
     tomori ah2 "我没有眨眼。{w=0.1}{nw}"
-    extend sullen "很疼。"
+    extend "很疼。"
 
     # 剧痛剧烈咳嗽（挂规范头像 Side uff）
     play sound sfx_cough_soft
     tomori babble "{size=*0.67}{cps=15}咳……{w=0.4}咳咳！{/cps}{/size}"
 
-    call shatter_screen(5)
     nurse_a "{size=*1.2}侧过头！{w=0.3}别呛着！{/size}"
     "棉花擦过下巴。"
     nurse_b "我去叫门外的家属？"
@@ -143,44 +142,44 @@ label ch01_awakening:
     # --------------------------------------------------------------------------
     play music reflection fadein 1.5 loop
 
-    tomori calm "看起来他们真的打算在一个刚自杀完的病人床前，{w=0.1}{nw}"
-    extend pout "扎堆开辩论会就是了。"
+    tomori pout "看起来他们真的打算在一个刚自杀完的病人床前，{w=0.1}{nw}"
+    extend "扎堆开辩论会就是了。"
 
     tomori concern "虽然我跳楼之前确实没料到事情会演变成这么严肃又尴尬的局面，{w=0.1}{nw}"
-    extend pout "但好歹让我安安静静待一会儿吧！"
+    extend "但好歹让我安安静静待一会儿吧！"
 
-    tomori babble "退一万步讲，{w=0.1}{nw}"
-    extend bitter "我刚才只是在普通地睡个午觉，{w=0.1}{nw}"
-    extend wtf "你们这样不打招呼就把人摇醒、{w=0.1}{nw}"
-    extend babble "又是拿手电筒照瞳孔又是抽管子的，{w=0.1}{nw}"
-    extend pout "未免也太不讲礼貌了吧？"
+    tomori annoyed "退一万步讲，{w=0.1}{nw}"
+    extend "我刚才只是在普通地睡个午觉，{w=0.1}{nw}"
+    extend "你们这样不打招呼就把人摇醒、{w=0.1}{nw}"
+    extend "又是拿手电筒照瞳孔又是抽管子的，{w=0.1}{nw}"
+    extend "未免也太不讲礼貌了吧？"
 
     tomori calm "我还活着。{w=0.1}{nw}"
-    extend bitter "我当然会这样想。"
+    extend "我当然会这样想。"
 
-    tomori neutral "一切都会重新开始，{w=0.1}{nw}"
-    extend sadaway "我会在这里呆上一段时间，直到医生认为我完全康复。"
+    tomori calm "一切都会重新开始，{w=0.1}{nw}"
+    extend "我会在这里呆上一段时间，直到医生认为我完全康复。"
 
     tomori calm "我会再次出院，{w=0.1}{nw}"
-    extend sad "再次看到东京都的大街小巷、它的广场、车站、在路上上学放学的学生。"
+    extend "再次看到东京都的大街小巷、它的广场、车站、在路上上学放学的学生。"
 
     tomori sadaway "接着我也会继续重新开始，我会继续，过着一种充满耻辱的生活。{w=0.1}{nw}"
-    extend bitter "{alpha=0.6}那种对我而言{/alpha}，{w=0.1}{nw}"
-    extend sad "{alpha=0.4}从来就不可捉摸的人类的生活。{/alpha}"
+    extend "{alpha=0.6}那种对我而言{/alpha}，{w=0.1}{nw}"
+    extend "{alpha=0.4}从来就不可捉摸的人类的生活。{/alpha}"
 
     doctor "高松同学，{w=0.4}右手不要用力，针头会鼓包的。"
 
     tomori calm "我看着这一切。{w=0.1}{nw}"
-    extend neutral "医生在一旁煞有介事地下医嘱，{w=0.1}{nw}"
-    extend babble "护士在交头接耳、窃窃私语，{w=0.1}{nw}"
+    extend "医生在一旁煞有介事地下医嘱，{w=0.1}{nw}"
+    extend "护士在交头接耳、窃窃私语，{w=0.1}{nw}"
     extend sadaway "父母在门口像犯了滔天大罪一样对着空气连环鞠躬道歉。"
     play sound sfx_heartbeat
     camera at camera_heartbeat
     tomori sadaway "隔着半开的门缝，{w=0.3}我听见父亲压低声音向医生打听着千叶那边全封闭休养学校的手续，{w=0.1}{nw}"
-    extend bitter "说等我身上的伤一养好，{w=0.3}就立刻带我办退学过去。"
+    extend "说等我身上的伤一养好，{w=0.3}就立刻带我办退学过去。"
     play sound sfx_clothes_rustle
     tomori sadaway "母亲用手帕捂着嘴连连点头，{w=0.3}像是只要把我锁进郊外那扇看不见的铁窗里，{w=0.1}{nw}"
-    extend bitter "这场让他们抬不起头的麻烦就终于能体面地翻篇了。"
+    extend "这场让他们抬不起头的麻烦就终于能体面地翻篇了。"
 
     # --------------------------------------------------------------------------
     # 护士们的交头接耳与雨棚回忆
@@ -214,59 +213,59 @@ label ch01_awakening:
 
     # 灯自嘲自艾与乐队解散反思（细腻情绪差分）
     tomori calm "好无聊。{w=0.1}{nw}"
-    extend bitter "他们的议论让我很不爽，{w=0.1}{nw}"
-    extend pout "我也不知道为什么。"
+    extend "他们的议论让我很不爽，{w=0.1}{nw}"
+    extend "我也不知道为什么。"
 
-    tomori neutral "倒也不是说他们在胡说八道。{w=0.1}{nw}"
-    extend sadaway "我本来和他们描述的情况大差不差。"
+    tomori calm "倒也不是说他们在胡说八道。{w=0.1}{nw}"
+    extend "我本来和他们描述的情况大差不差。"
 
-    tomori sad "在学校里交不到朋友，{w=0.1}{nw}"
-    extend bitter "在乐队里发不出声音。"
+    tomori sadaway "在学校里交不到朋友，{w=0.1}{nw}"
+    extend "在乐队里发不出声音。"
 
     tomori bitter "最后甚至连死都没能干脆地死成！{w=0.1}{nw}"
-    extend pout "只知道像一袋垃圾一样砸穿学校的塑料雨棚。"
+    extend "只知道像一袋垃圾一样砸穿学校的塑料雨棚。"
 
     tomori calm "我也没太把那些护士的闲话放在心上。{w=0.1}{nw}"
-    extend soft "而且，{w=0.1}如果真的一切正如他们所说，也不是十足的坏事。"
+    extend "而且，{w=0.1}如果真的一切正如他们所说，也不是十足的坏事。"
 
     tomori calm "我没有理由觉得委屈。{w=0.1}{nw}"
-    extend bitter "因为这意味着祥子她们现在同样觉得我恶心透顶。{w=0.1}{nw}"
-    extend calm "那样再好不过。"
+    extend "因为这意味着祥子她们现在同样觉得我恶心透顶。{w=0.1}{nw}"
+    extend "那样再好不过。"
 
-    tomori sad "不管旁人怎么议论，{w=0.1}{nw}"
-    extend bitter "那支乐队确实是在我手里彻底粉碎的。"
+    tomori sadaway "不管旁人怎么议论，{w=0.1}{nw}"
+    extend "那支乐队确实是在我手里彻底粉碎的。"
 
     voice "audio/voice/vo_tomori_01_02.ogg"
     tomori sadaway "她们要是从此再也不理我，{w=0.1}{nw}"
-    extend bitter "我一点也不会感到奇怪。{w=0.1}{nw}"
-    extend sadaway "毕竟……{w=0.5}我就是这样一个只会给别人添麻烦的人啊。"
+    extend "我一点也不会感到奇怪。{w=0.1}{nw}"
+    extend "毕竟……{w=0.5}我就是这样一个只会给别人添麻烦的人啊。"
 
     tomori calm "……{w=0.4}{nw}"
-    extend concern "可是，刚才那个年轻医生说的那些话……{w=0.1}{nw}"
+    extend "可是，刚才那个年轻医生说的那些话……{w=0.1}{nw}"
     extend ah "{cps=*1.3}会有人抱着花哭着跑来医院看我吗？{/cps}"
 
     # --------------------------------------------------------------------------
     # 脑补爆发：漫画般的摇滚少女誓约（立希与素世的幻象展出）
     # --------------------------------------------------------------------------
     tomori calm "我从来没敢往这方面想过。{w=0.1}{nw}"
-    extend ehh "那种跌跌撞撞冲进病房、{w=0.1}{nw}"
-    extend kya "握着我的手抽泣着后悔的画面……"
+    extend "那种跌跌撞撞冲进病房、{w=0.1}{nw}"
+    extend soft "握着我的手抽泣着后悔的画面……"
 
-    tomori wtf "哇。{w=0.1}{nw}"
-    extend ehh "这么一说，{w=0.1}{nw}"
-    extend yay "那简直……"
+    tomori surprised "哇。{w=0.1}{nw}"
+    extend "这么一说，{w=0.1}{nw}"
+    extend "那简直……"
 
     # 规范立绘展出：taki 03 sad（悲伤动摇）与 soyo 01 normal（撕下假面的决绝）
     show taki 03 sad at left_standee with dissolve
     show soyo 01 normal at right_standee with dissolve
 
-    tomori yay "{cps=*1.5}为了不成器的主唱、在大雨中反抗全世界的摇滚少女们……{/cps}{w=0.5}{nw}"
+    tomori smile2 "{cps=*1.5}为了不成器的主唱、在大雨中反抗全世界的摇滚少女们……{/cps}{w=0.5}{nw}"
     play sound sfx_strike
-    extend kya "{b}{cps=*1.6}\n禁忌的羁绊，被暴雨冲刷的誓约！{/cps}{/b}{w=0.5}{nw}" with shake_h
-    extend yay "{b}\n简直像漫画里的情节一样！{/b}"
+    extend ah "{b}{cps=*1.6}\n禁忌的羁绊，被暴雨冲刷的誓约！{/cps}{/b}{w=0.5}{nw}" with shake_h
+    extend "{b}\n简直像漫画里的情节一样！{/b}"
 
     tomori smile "如果有真的这种情节发生的话，{w=0.1}{nw}"
-    extend yay "那么我现在在这里躺着这么长时间也不算浪费。"
+    extend "那么我现在在这里躺着这么长时间也不算浪费。"
 
     # --------------------------------------------------------------------------
     # 幻灭：地下排练室的尘埃与刻舟求剑（0.28s 焦橙负片快门瞬间烧碎漫画幻象）
@@ -278,42 +277,42 @@ label ch01_awakening:
     with ed_cut
 
     tomori calm "她们会说没关系，{w=0.1}{nw}"
-    extend sadaway "只不过我让她们很失望。"
+    extend "只不过我让她们很失望。"
 
-    tomori sad "她们会很快意识到，{w=0.1}{nw}"
-    extend calm "没人愿意再把乐队组下去了。"
+    tomori sadaway "她们会很快意识到，{w=0.1}{nw}"
+    extend "没人愿意再把乐队组下去了。"
 
     tomori sadaway "没有人会愿意读我的日记，看完我写的歌词。{w=0.1}{nw}"
-    extend babble "人们草草翻阅一通，然后将它们塞到我的病历最后，{w=0.1}{nw}"
-    extend bitter "好像其得出的结论不过是，我是一个需加管控的多语症患者。"
+    extend "人们草草翻阅一通，然后将它们塞到我的病历最后，{w=0.1}{nw}"
+    extend "好像其得出的结论不过是，我是一个需加管控的多语症患者。"
 
     tomori calm "到末了，每个人总是自己独自行动，不再和任何人有关系——{w=0.1}{nw}"
-    extend sadaway "只要死过一次，便可以看清这一点。"
+    extend "只要死过一次，便可以看清这一点。"
 
-    tomori calm "哪怕我真的死掉了，人们为我啼哭，为我伤心，悼念我一天、一个月，甚至一年；{w=0.1}{nw}"
-    extend sadaway "然而消失的人终于还是消失了、离开了。{w=0.1}{nw}"
-    extend calm "时间继续一天、一个月、一年地向前下去，头也不回。{w=0.1}{nw}"
-    extend soft "人们最终也回到他们的时间去，不再刻舟求剑。"
+    tomori sadaway "哪怕我真的死掉了，人们为我啼哭，为我伤心，悼念我一天、一个月，甚至一年；{w=0.1}{nw}"
+    extend "然而消失的人终于还是消失了、离开了。{w=0.1}{nw}"
+    extend "时间继续一天、一个月、一年地向前下去，头也不回。{w=0.1}{nw}"
+    extend "人们最终也回到他们的时间去，不再刻舟求剑。"
 
     # 闪回地下排练室（rehearsal_room_01_blue）
     scene bg rehearsal_room_01_blue with dissolve
-    tomori sad "白色的塑料门牌会剥落，{w=0.1}{nw}"
-    extend sadaway "练习室里的歌谱会积满灰尘，{w=0.1}{nw}"
-    extend calm "于是所有的人都会顺理成章地忘记我，后来连我的名字也会一起忘掉——{w=0.1}{nw}"
+    tomori sadaway "白色的塑料门牌会剥落，{w=0.1}{nw}"
+    extend "练习室里的歌谱会积满灰尘，{w=0.1}{nw}"
+    extend "于是所有的人都会顺理成章地忘记我，后来连我的名字也会一起忘掉——{w=0.1}{nw}"
     extend soft "那，就随它去吧。"
 
     # 切回单人病房（hospital_bed_01_blue）
     scene bg hospital_bed_01_blue with dissolve
 
     tomori ah "但是另一方面，{w=0.1}{nw}"
-    extend ah2 "我真的很……{w=0.1}{nw}"
-    extend sullen "\n难过。"
+    extend "我真的很……{w=0.1}{nw}"
+    extend "\n难过。"
 
     tomori bitter "我这么想很蠢也很贪婪。{w=0.1}{nw}"
-    extend calm "现实才不会有漫画里的奇迹。"
+    extend "现实才不会有漫画里的奇迹。"
 
-    tomori sad "如果祥子、立希和爽世真的彻底不要我了……{w=0.1}{nw}"
-    extend sadaway "我就好像，{w=0.5}真的再也没有什么可以指望的了。"
+    tomori sadaway "如果祥子、立希和爽世真的彻底不要我了……{w=0.1}{nw}"
+    extend "我就好像，{w=0.5}真的再也没有什么可以指望的了。"
 
     # 章节终结转场
     stop music fadeout 2.5

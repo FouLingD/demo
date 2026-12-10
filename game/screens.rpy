@@ -95,26 +95,37 @@ style frame:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#say
 
-screen say_ui_card(card_x, card_y, card_width, card_height):
+## fill 决定卡片内部颜色：不传就是原来的白色实心；
+## 传 "#ffffff00" 就只剩 2px 黑边（装饰层用），传半透明白就是半透明文本框。
+screen say_ui_card(card_x, card_y, card_width, card_height, fill="#ffffff"):
     fixed:
         xpos card_x
         ypos card_y
         xsize card_width
         ysize card_height
 
-        add Solid("#000000") xysize (card_width, card_height)
-        add Solid("#ffffff") xpos 2 ypos 2 xysize (card_width - 4, card_height - 4)
+        ## 边框画成四条细条，内部用 fill 单独铺，这样 fill 透明时只留方框。
+        add Solid("#000000") xysize (card_width, 2)
+        add Solid("#000000") xysize (card_width, 2) ypos (card_height - 2)
+        add Solid("#000000") xysize (2, card_height)
+        add Solid("#000000") xysize (2, card_height) xpos (card_width - 2)
+
+        add Solid(fill) xpos 2 ypos 2 xysize (card_width - 4, card_height - 4)
 
 
-screen say_ui_name_card(who, card_x, card_y, card_width, card_height):
+screen say_ui_name_card(who, card_x, card_y, card_width, card_height, fill="#ffffff"):
     fixed:
         xpos card_x
         ypos card_y
         xsize card_width
         ysize card_height
 
-        add Solid("#000000") xysize (card_width, card_height)
-        add Solid("#ffffff") xpos 2 ypos 2 xysize (card_width - 4, card_height - 4)
+        add Solid("#000000") xysize (card_width, 2)
+        add Solid("#000000") xysize (card_width, 2) ypos (card_height - 2)
+        add Solid("#000000") xysize (2, card_height)
+        add Solid("#000000") xysize (2, card_height) xpos (card_width - 2)
+
+        add Solid(fill) xpos 2 ypos 2 xysize (card_width - 4, card_height - 4)
 
         text who id "who":
             style "say_label"
@@ -139,28 +150,41 @@ screen say(who, what):
     $ name_card_width = 309
     $ name_card_height = 99
     $ avatar_anchor_x = body_x + body_width - avatar_size
-    $ avatar_x = avatar_anchor_x - layer_offset
+    ## 卡片基准位置只做"上下错开"，横向对齐——鼠标居中时是正的，靠视差才产生斜向错位。
+    $ avatar_x = avatar_anchor_x
     $ avatar_y = body_y + layer_offset
-    $ avatar_back_x = avatar_anchor_x + layer_offset
+    $ avatar_back_x = avatar_anchor_x
     $ avatar_back_y = body_y - layer_offset
-    $ name_x = body_x - layer_offset
+    $ name_x = body_x
     $ name_y = body_y + layer_offset
-    $ name_back_x = body_x + layer_offset
+    $ name_back_x = body_x
     $ name_back_y = body_y - layer_offset
 
-    ## 后层卡片和主体在 say 窗口下方绘制。
+    ## 对话框三层的白底不透明度：第一层 90%、第二层 60%、第三层 30%。
+    $ front_fill = "#ffffffe6"   # 90%：姓名栏与头像栏
+    $ body_fill = "#ffffff99"    # 60%：文本框
+    $ back_fill = "#ffffff4d"    # 30%：背后的装饰方块
+
+    ## 第三层：背后的装饰方块，和第一层反向随鼠标移动。
+    fixed:
+        xfill True
+        yfill True
+        at ui_say_fade, ui_sway_back
+
+        if who is not None:
+            use say_ui_card(name_back_x, name_back_y, name_card_width, name_card_height, fill=back_fill)
+
+        if is_me and not renpy.variant("small"):
+            use say_ui_card(avatar_back_x, avatar_back_y, avatar_size, avatar_size, fill=back_fill)
+
+    ## 第二层：文本框本身不随鼠标动，保证文字稳定好读；
+    ## 画在装饰层之后，被半透明白盖住的黑线会按透明度变灰。
     fixed:
         xfill True
         yfill True
         at ui_say_fade
 
-        if who is not None:
-            use say_ui_card(name_back_x, name_back_y, name_card_width, name_card_height)
-
-        if is_me and not renpy.variant("small"):
-            use say_ui_card(avatar_back_x, avatar_back_y, avatar_size, avatar_size)
-
-        use say_ui_card(body_x, body_y, body_width, body_height)
+        use say_ui_card(body_x, body_y, body_width, body_height, fill=body_fill)
 
     ## Ren'Py 的 say window 保持在屏幕根层，使 id "what" 继续由 say 行为管理。
     window:
@@ -179,17 +203,17 @@ screen say(who, what):
                 xsize 1294
                 yoffset -20
 
-    ## 前层姓名卡和头像卡叠在 say window 上方。
+    ## 第一层：姓名卡和头像卡叠在 say window 上方，随鼠标小幅移动。
     fixed:
         xfill True
         yfill True
-        at ui_say_fade
+        at ui_say_fade, ui_sway_front
 
         if who is not None:
-            use say_ui_name_card(who, name_x, name_y, name_card_width, name_card_height)
+            use say_ui_name_card(who, name_x, name_y, name_card_width, name_card_height, fill=front_fill)
 
         if is_me and not renpy.variant("small"):
-            use say_ui_card(avatar_x, avatar_y, avatar_size, avatar_size)
+            use say_ui_card(avatar_x, avatar_y, avatar_size, avatar_size, fill=front_fill)
 
             add renpy.display.layout.Crop(
                 (77, 0, 873, 873),

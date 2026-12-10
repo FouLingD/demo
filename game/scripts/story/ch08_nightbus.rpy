@@ -28,7 +28,7 @@ label ch08_nightbus:
     show anon hosp 08 gentle at center_standee with dissolve
     "千早爱音拉着我的风衣袖子，我们两人走在空无一人的走廊正中央。{w=0.15}{nw}"
     tomori smile "现在，爱音来了。{w=0.15}{nw}"
-    extend calm "\n我们要活下去，把剩下的时间全部烧成灰烬。"
+    extend "\n我们要活下去，把剩下的时间全部烧成灰烬。"
 
     stop bgs fadeout 1.5
 
@@ -46,7 +46,7 @@ label ch08_nightbus:
     extend "\n{cps=*1.5}小灯！吃这个！{/cps}"
 
     tomori pout "……太厚了。{w=0.15}{nw}"
-    extend uff "咽不下去。"
+    extend "咽不下去。"
 
     show anon hosp 07 normal_1 at center_standee
     anon "{cps=*1.5}哪会咽不下去啊！那这个呢？热牛奶！{/cps}{w=0.05}{nw}"
@@ -75,7 +75,7 @@ label ch08_nightbus:
     anon "哈？鼻子怎么了？"
 
     tomori smile "鼻尖上……有白色的奶油。{w=0.15}{nw}"
-    extend soft "\n像小丑。"
+    extend "\n像小丑。"
 
     show anon hosp 05 annoyed_2 at standee_shake_h
     anon "{cps=*1.5}才不是小丑呢！{/cps}{w=0.05}{nw}"
@@ -88,7 +88,7 @@ label ch08_nightbus:
     anon "{cps=*1.5}吃一口嘛！就一口！啊——！{/cps}"
 
     tomori pout "唔……{w=0.15}{nw}"
-    extend calm "太甜了。"
+    extend "太甜了。"
 
     show anon hosp 01 smug at center_standee
     "爱音笑得整个人倒在椅背上。"
@@ -99,7 +99,7 @@ label ch08_nightbus:
     extend "咬碎了。"
     play sound sfx_candy_jar
     tomori soft "我把糖罐放进风衣内袋，贴着肋骨。{w=0.15}{nw}"
-    extend calm "\n叮当，叮当。走动时有轻微的响动。"
+    extend "\n叮当，叮当。走动时有轻微的响动。"
 
     tomori soft "……很甜。"
 
@@ -110,7 +110,7 @@ label ch08_nightbus:
     show anon hosp 07 normal_1 at standee_step_in
     "爱音没有多说什么，直接一把拽住我的手腕，拉着我快步冲上了三楼。"
 
-    tomori uff "爱音……走太快了……"
+    tomori pain "爱音……走太快了……"
 
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.6}抓紧！到了！{/cps}"
@@ -127,8 +127,8 @@ label ch08_nightbus:
     extend "\n跳舞机、推币机、赛车机。金属摇杆碰撞，硬币哗啦作响。"
 
     tomori calm "……我确实从来没有玩过这些。{w=0.15}{nw}"
-    extend sadaway "\n十六年来，一次都没有。{w=0.15}{nw}"
-    extend bitter "\n这些声音太吵了，光线太刺眼了。我以为这里只有正常人才能进来。"
+    extend "\n十六年来，一次都没有。{w=0.15}{nw}"
+    extend "\n这些声音太吵了，光线太刺眼了。我以为这里只有正常人才能进来。"
 
     show anon hosp 01 smug at center_standee, standee_nod with dissolve
     anon "{cps=*1.5}少啰嗦！换硬币！{/cps}"
@@ -177,8 +177,8 @@ label ch08_nightbus:
         easein 0.8 zoom 1.08 yoffset 12
     "爱音从背后握住我的手，带着我的手指一起握紧了黑色的塑料摇杆。"
     tomori calm "我会变成什么。我害怕。{w=0.15}{nw}"
-    extend soft "\n快来。快来我身边。快，给我一点您的力量。{w=0.15}{nw}"
-    extend calm "\n我松开手。"
+    extend "\n快来。快来我身边。快，给我一点您的力量。{w=0.15}{nw}"
+    extend "\n我松开手。"
 
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.6}就是现在！拍下去！{/cps}"
@@ -200,8 +200,8 @@ label ch08_nightbus:
 
     "爱音欢呼着原地跳了起来，两只手在半空中用力挥舞。"
 
-    tomori yay "……抓到了。{w=0.15}{nw}"
-    extend smile "爱音，我们抓到了。"
+    tomori smile "……抓到了。{w=0.15}{nw}"
+    extend "爱音，我们抓到了。"
 
     show anon hosp 01 smug at standee_nod
     anon "{cps=*1.5}那是当然！{/cps}{w=0.05}{nw}"
@@ -239,7 +239,7 @@ label ch08_nightbus:
     if _fries_choice == "plain":
         tomori calm "{cps=*1.5}……唔。外面是脆的，里面是软的……好像刚烤熟的灰石头。{/cps}{w=0.25}{nw}"
     else:
-        tomori kya "{cps=*1.5}……好酸！可是好烫！爱音，舌头要烫卷了——{/cps}{w=0.25}{nw}"
+        tomori ehh "{cps=*1.5}……好酸！可是好烫！爱音，舌头要烫卷了——{/cps}{w=0.25}{nw}"
 
     show anon hosp 01 smug at right_standee, standee_jump
     anon "{cps=*1.7}哈哈哈哈哪有人形容炸薯条像灰石头的啦！烫到就哈气嘛哈气！{/cps}{w=0.2}{nw}"
@@ -270,13 +270,13 @@ label ch08_nightbus:
     play sound sfx_cutlery_clink volume 0.7
     extend "\n托盘上放着一碗白色的杏仁豆腐，还有一罐印着黑白大熊猫图案的巧克力饮料。"
 
-    tomori kya "……立希。"
+    tomori calm "……立希。"
 
     play sound sfx_clothes_rustle
     "我有些慌张地指了指对面的千早爱音，手指捏紧了膝盖上的纸餐巾。"
 
     tomori sadaway "那个……这是千早爱音同学。{w=0.15}{nw}"
-    extend calm "\n爱音……这是立希……"
+    extend "\n爱音……这是立希……"
 
     show taki 02 normal_1 at focus_standee_left
     taki "我知道。同班的？{w=0.15}{nw}"
@@ -303,7 +303,7 @@ label ch08_nightbus:
     extend "\n那天在练习室，说了重话的人是我。擅自发火的人也是我。"
 
     tomori bitter "不是的。是我没有唱好。{w=0.15}{nw}"
-    extend sadaway "是我总是让大家……"
+    extend "是我总是让大家……"
 
     show taki 02 normal_2 at focus_standee_left
     taki "你没有。{w=0.15}{nw}"
@@ -337,8 +337,8 @@ label ch08_nightbus:
     extend "\n不管别人怎么说。"
 
     tomori soft "我知道。{w=0.15}{nw}"
-    extend calm "对不起，立希。{w=0.15}{nw}"
-    extend smile "但是谢谢你。"
+    extend "对不起，立希。{w=0.15}{nw}"
+    extend "但是谢谢你。"
 
     show taki 02 normal_2 at focus_standee_left
     taki "所以说了不用道歉啊。{w=0.15}{nw}"
@@ -357,9 +357,9 @@ label ch08_nightbus:
     "她们开始说话了。{w=0.15}{nw}"
     extend "\n准确地说，是爱音在说，立希皱着眉头偶尔冷淡地回敬一两句。"
     tomori calm "立希离我远着呢。{w=0.15}{nw}"
-    extend bitter "\n就像我小时候掉进水池里，眼前漆黑一片，不管怎么挣扎，什么也抓不住。那时候岸上的人，不知道在什么遥远的地方。"
+    extend "\n就像我小时候掉进水池里，眼前漆黑一片，不管怎么挣扎，什么也抓不住。那时候岸上的人，不知道在什么遥远的地方。"
     tomori sadaway "练习室也好，祥子也好，现在我想起来，反倒难过。{w=0.15}{nw}"
-    extend calm "\n我们俩都是无辜之人。只是我现在已经时日无多了。"
+    extend "\n我们俩都是无辜之人。只是我现在已经时日无多了。"
     "立希最后还是没有坐下。{w=0.15}{nw}"
     extend "\n她端着她的杏仁豆腐和熊猫饮料走了，走之前对我说了一句话。"
 
@@ -374,17 +374,17 @@ label ch08_nightbus:
     "我点点头。{w=0.15}{nw}"
     extend "什么都没有解决。"
     tomori soft "我又感到幸福。{w=0.15}{nw}"
-    extend smile "这真是不可思议。"
+    extend "这真是不可思议。"
     tomori calm "明明时间还在从地板缝里往上漫，明明那个致命的日子还在前面的某处等着我。{w=0.15}{nw}"
-    extend bitter "\n我还是那个不会呼吸的怪物，还是那个连一句完整的道歉都说不明白的人。"
+    extend "\n我还是那个不会呼吸的怪物，还是那个连一句完整的道歉都说不明白的人。"
     tomori soft "但我刚才抓到了一只企鹅。{w=0.15}{nw}"
-    extend soft "\n我喝到了热牛奶。{w=0.15}{nw}"
-    extend smile "我把爱音介绍给了立希。"
+    extend "\n我喝到了热牛奶。{w=0.15}{nw}"
+    extend "我把爱音介绍给了立希。"
     tomori calm "哪怕明天就要迎来休止符。{w=0.15}{nw}"
-    extend soft "\n我热爱生活，哪怕它已经到了这个份上。"
+    extend "\n我热爱生活，哪怕它已经到了这个份上。"
     tomori calm "很好，我找到合适的词了。{w=0.15}{nw}"
-    extend soft "\n热牛奶。红色的按钮。塑料桌布。{w=0.15}{nw}"
-    extend smile "\n这毫无意义，但最终，我们相信了。{w=0.15}{nw}"
+    extend "\n热牛奶。红色的按钮。塑料桌布。{w=0.15}{nw}"
+    extend "\n这毫无意义，但最终，我们相信了。{w=0.15}{nw}"
     extend soft "\n别管我。让我再在这个梦里多走几步。"
 
     # ==========================================
@@ -396,7 +396,7 @@ label ch08_nightbus:
     play sound sfx_footsteps
 
     tomori calm "快来。绿灯亮了。{w=0.15}{nw}"
-    extend soft "我们过马路吧。"
+    extend "我们过马路吧。"
 
     show anon hosp 02 boast at center_standee, standee_jump with dissolve
     anon "{cps=*1.6}小灯，快跟上！绿灯只有二十秒啦！{/cps}"
@@ -408,8 +408,8 @@ label ch08_nightbus:
     play sound sfx_running_corridor
     "她转过身，抓住我的手。"
     tomori calm "快来，好走得更快。{w=0.15}{nw}"
-    extend soft "快。就这样。快。{w=0.15}{nw}"
-    extend smile "\n我们一起跑过了白色的斑马线。"
+    extend "快。就这样。快。{w=0.15}{nw}"
+    extend "\n我们一起跑过了白色的斑马线。"
 
     # 章节结束过渡
     stop music fadeout 2.5

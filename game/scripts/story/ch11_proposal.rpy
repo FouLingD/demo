@@ -1,4 +1,4 @@
-## ch11_proposal.rpy - 第十一章：二手时间与创口贴的誓言
+﻿## ch11_proposal.rpy - 第十一章：二手时间与创口贴的誓言
 ## 严格对标《素材与视觉资产规范.md》与《图片.rtf》视觉素材规范
 ## 背景规范：bedroom_01_orange~rose~blue~purple~magenta / station_02_blue / road_02_blue / sea_01_orange / sea_02_blue / sea_03_blue~orange / cloud_02_blue~orange / sea_04_blue~orange / bg white / bg black
 ## 立绘规范：anon hosp 01~10 全套差分 / taki 02 normal_1~02 normal_2~03 sad
@@ -17,7 +17,7 @@ label ch11_proposal:
     show anon hosp 08 gentle at center_standee with dissolve
 
     tomori sadaway "我希望我们别总像罪犯一样生活。{w=0.2}{nw}"
-    extend sad "\n我感觉自己像个罪犯，从乐队里逃跑了，也从学校里逃跑了。"
+    extend "\n我感觉自己像个罪犯，从乐队里逃跑了，也从学校里逃跑了。"
 
     show anon hosp 08 gentle at standee_step_in
     anon "亲爱的，别难过。你不会总像罪犯一样生活的，永远不会像罪犯一样生活，我们会过上好日子的。{w=0.2}{nw}"
@@ -32,7 +32,7 @@ label ch11_proposal:
     show anon hosp 03 curious_2 at standee_step_in
     anon "你没有感觉自己像个罪犯，对吧？"
     tomori smile "是的。{w=0.15}{nw}"
-    extend soft "\n和你在一起就没有那种感觉。"
+    extend "\n和你在一起就没有那种感觉。"
 
     show anon hosp 01 smug at standee_nod
     anon "你真是个坏孩子。不过我会好好照顾你的。{w=0.2}{nw}"
@@ -44,7 +44,7 @@ label ch11_proposal:
     anon "我们会去的。只要你愿意，无论什么时候，去什么地方，我都愿意。{w=0.2}{nw}"
     extend "\n我们什么也不想了，好吗？"
     tomori calm "“好吧。”{w=0.15}{nw}"
-    extend soft "我当时这样回答她。"
+    extend "我当时这样回答她。"
 
     # ==========================================
     # 2. 椎名立希的到访与告别之吻
@@ -56,9 +56,8 @@ label ch11_proposal:
 
     "沙发很软，我坐在阴影里翻看膝盖上那本写满了字句的旧笔记本，等着千早回来。{w=0.2}{nw}"
     extend "\n她那件粉色的旧外套就搭在沙发扶手上，我用双手紧紧握着袖子。"
-    tomori calm "我终于开始读着笔记本上的词句，而且理解我所读的了。{w=0.2}{nw}"
-    extend bitter "\n但是，读这些旧日写下的句子，就像是在追随某个陌生人的生活过程，这太叫人讨厌了。{w=0.2}{nw}"
-    extend soft "\n我极想生活。过自己的生活。过一种新的生活。"
+    tomori calm "我终于开始读着笔记本上的词句，而且理解我所读的了。{w=0.2}"
+    tomori calm "但是，读这些旧日写下的句子，就像是在追随某个陌生人的生活过程，这太叫人讨厌了。{w=0.2}我极想生活。过自己的生活。过一种新的生活。"
 
     stop music fadeout 1.0
     play ambient_sfx sfx_door_open_wood
@@ -69,9 +68,9 @@ label ch11_proposal:
     show taki 02 normal_2 at left_standee with dissolve
     show anon hosp 06 pain at right_standee with dissolve
     "立希就站在走廊过道的暗影里，紧跟在千早身后。"
-    tomori kya "她怎么会在这里？{w=0.15}{nw}"
-    extend concern "\n她是怎么找到这间房间的？{w=0.15}{nw}"
-    extend calm "\n谁也不出声。"
+    tomori surprised "她怎么会在这里？{w=0.15}{nw}"
+    extend "\n她是怎么找到这间房间的？{w=0.15}{nw}"
+    extend "\n谁也不出声。"
 
     play music bgm_above_the_mountains fadein 2.0 loop
     hide anon with dissolve
@@ -83,7 +82,7 @@ label ch11_proposal:
     "立希向前走了一步，停在离沙发两米远的地方。{w=0.2}{nw}"
     extend "\n她看着我，眼里没有我预想中的愤怒与指责，只有一种深不见底的悲哀与温存——{w=0.2}{nw}"
     tomori calm "就在对上她眼睛的那一秒，我突然明白了：{w=0.15}{nw}"
-    extend soft "\n千早已经把一切都告诉她了。她什么都知道了。"
+    extend "\n千早已经把一切都告诉她了。她什么都知道了。"
 
     tomori soft "立希……你来了。"
     show taki 02 normal_2 at standee_nod
@@ -96,11 +95,11 @@ label ch11_proposal:
     tomori sadaway "你还在生我的气吗？"
     show taki 03 sad at center_standee
     taki "没有。从来没有。"
-    tomori sad "对不起……"
+    tomori sadaway "对不起……"
     show taki 02 normal_2 at center_standee
     taki "为什么道歉？"
     tomori sadaway "因为以前乐队的事……因为我把一切都弄得一团糟。{w=0.2}{nw}"
-    extend sad "\n如果大家都能听见就好了……我想向所有人道歉。"
+    extend "\n如果大家都能听见就好了……我想向所有人道歉。"
     show taki 02 normal_1 at center_standee
     taki "用不着道歉，灯。{w=0.15}{nw}"
     extend "那些事早就过去了。"
@@ -125,7 +124,7 @@ label ch11_proposal:
     tomori calm "嗯。"
     taki "那件衣服……就是她说的婚纱？"
     tomori soft "嗯。从旧货店买回来的。{w=0.15}{nw}"
-    extend calm "是别人穿剩下的。"
+    extend "是别人穿剩下的。"
     show taki 03 sad at standee_nod
     "立希望着那件婚纱，轻轻点了点头。"
 
@@ -136,7 +135,9 @@ label ch11_proposal:
 
     vn_black "我忽然意识到，无论是立希、千早还是我，我们都在使用二手词汇生活。"
     vn_black "用别人用过的词，表达别人感受过的痛苦，甚至连我们所经历的心碎、告别与爱，也像是从别人那里借来的。"
-    vn_black "过去那支乐队早就在那个暴雨天散开了。我们站在淋湿的台阶上，两手空空，试图用剩下的零碎物件拼凑出自己的日子。时间仿佛不再是向前的洪流，而是一座安静的旧货市场——我们在里面翻找着旧唱片、旧吉他、磨毛了边的歌词本和别人穿剩下的白婚纱。我们以为自己在开始一段全新的生活，可在第一个音符弹响时，空气里回荡的依然是昨天的回音。"
+    vn_black "过去那支乐队早就在那个暴雨天散开了。我们站在淋湿的台阶上，两手空空，试图用剩下的零碎物件拼凑出自己的日子。"
+    vn_black "时间仿佛不再是向前的洪流，而是一座安静的旧货市场——我们在里面翻找着旧唱片、旧吉他、磨毛了边的歌词本和别人穿剩下的白婚纱。"
+    vn_black "我们以为自己在开始一段全新的生活，可在第一个音符弹响时，空气里回荡的依然是昨天的回音。"
     vn_black "在那些漫长寒冷的夜晚里，我们守在狭小的房间里直到天亮，桌上摆着冷掉的红茶，耳机里放着滋滋啦啦的杂音。我们好像不是生活在属于自己的时间里。"
     nvl clear
     window hide
@@ -158,7 +159,7 @@ label ch11_proposal:
     "立希看着我手里的本子，没有动。"
     taki "新写的？"
     tomori smile "嗯。刚写完的。词和曲都写好了……{w=0.2}{nw}"
-    extend soft "\n让我给你唱一下吧。"
+    extend "\n让我给你唱一下吧。"
     show taki 03 sad at center_standee
     taki "不用了。"
     tomori concern "很短的。只要两分钟……"
@@ -181,7 +182,7 @@ label ch11_proposal:
     tomori concern "那你呢？你要回去了？"
     show taki 02 normal_2 at focus_standee_left
     taki "我回去了。"
-    tomori sad "我们……以后还会再见吗？"
+    tomori sadaway "我们……以后还会再见吗？"
 
     hide anon with dissolve
     show taki 03 sad at center_standee
@@ -196,7 +197,7 @@ label ch11_proposal:
     taki "您不介意我最后再吻你一下吧？"
     tomori ah "她突然又用了那个古怪的“您”字。"
     tomori soft "不介意……{w=0.2}{nw}"
-    extend calm "我闭上了眼睛。"
+    extend "我闭上了眼睛。"
 
     play sound sfx_clothes_rustle
     hide taki with dissolve
@@ -237,26 +238,26 @@ label ch11_proposal:
 
     scene bg bedroom_01_magenta with dissolve
     camera at camera_gentle_sway
-    tomori uff "额头上传来轻微的发晕，分不清是这两天淋雨落下的低烧，还是紧绷了太久的神经终于松懈了下来。{w=0.2}{nw}"
+    tomori hm "额头上传来轻微的发晕，分不清是这两天淋雨落下的低烧，还是紧绷了太久的神经终于松懈了下来。{w=0.2}{nw}"
     tomori calm "我知道自己并不是真的失去了记忆，我只是太累了，像一个走完了漫长夜路的人，终于决定把背上那些沉重得压断脊梁的旧包裹一件件解开、丢在路边。{w=0.2}{nw}"
     tomori soft "只要我假装记不起那些把我们分开的名字、记不起千叶的铁窗和过去的学校，那些曾经把我逼上天台的东西就再也追不上我了。"
 
     tomori ah "我看着她，大脑变得晕头转向的。{w=0.2}{nw}"
-    extend neutral "两步之前还显而易见的事，现在却成了谜。似乎有太多的东西正在滑落，滑落，滑落，滑落——以前的乐队、学校的名字、刚才哭过的理由，全都从指缝里溜走了。{w=0.2}{nw}"
+    extend "两步之前还显而易见的事，现在却成了谜。似乎有太多的东西正在滑落，滑落，滑落，滑落——以前的乐队、学校的名字、刚才哭过的理由，全都从指缝里溜走了。{w=0.2}{nw}"
     tomori smile "但唯独胸口那种感觉一点都没有减弱。那些不断形成的空缺地方并不会空置太久，因为那种温暖、美好的感觉会立刻涌进来，将它们填得满满当当。"
 
     show anon hosp 08 gentle at center_standee with dissolve
     "我歪过头，认真地问她："
     tomori soft "千早，我是什么时候遇见你的来着？{w=0.2}{nw}"
-    extend smile "\n我忘记了……但是我记得我喜欢你。"
+    extend "\n我忘记了……但是我记得我喜欢你。"
 
     show anon hosp 09 confess at standee_step_in
     anon "……这样啊。没关系。{w=0.2}{nw}"
     show anon hosp 08 gentle at standee_nod
     extend "\n你不记得也没关系。因为我感觉我已经认识你很久很久了。"
 
-    tomori yay "{cps=*1.5}我也是！{/cps}{w=0.1}{nw}"
-    extend smile "\n{cps=*1.5}这都不重要了。我们好长时间没见了！{/cps}"
+    tomori smile2 "{cps=*1.5}我也是！{/cps}{w=0.1}{nw}"
+    extend "\n{cps=*1.5}这都不重要了。我们好长时间没见了！{/cps}"
 
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.6}对，一点都不重要了！走吧，我们去看海！{/cps}"
@@ -271,10 +272,14 @@ label ch11_proposal:
     play bgs bgs_train_overpass fadein 2.0 loop
     nvl clear
 
-    vn_white "从穿衣镜里，我看到自己面色十分白净，周围是一片茫茫的夜色迷雾。对着镜子我自言自语道：“这就是我，高松灯，穿着新嫁衣，今夜就要去海边结婚了。”我几乎认不出自己来了，恍惚间觉得自己似乎变成了两个人。我曾在某本书里读到过，有人在死去时会穿着结婚的礼服被放进棺材；现在，我眼瞧着镜子里自己的身影，爱音站在我身后替我拉上背后的拉链，她从冰凉的镜子里伸出两臂环住我的脖颈，好像在轻轻地抚摸隐藏在我新娘头纱上的死神。"
+    vn_white "从穿衣镜里，我看到自己面色十分白净，周围是一片茫茫的夜色迷雾。对着镜子我自言自语道：“这就是我，高松灯，穿着新嫁衣，今夜就要去海边结婚了。"
+    vn_white "”我几乎认不出自己来了，恍惚间觉得自己似乎变成了两个人。我曾在某本书里读到过，有人在死去时会穿着结婚的礼服被放进棺材；"
+    vn_white "现在，我眼瞧着镜子里自己的身影，爱音站在我身后替我拉上背后的拉链，她从冰凉的镜子里伸出两臂环住我的脖颈，好像在轻轻地抚摸隐藏在我新娘头纱上的死神。"
     play sound sfx_footsteps_gravel volume 0.75
     vn_white "当我们提着裙摆从空无一人的街道和检票口穿过时，那缀有蕾丝花边的素白礼服发出窸窸窣窣的声音。我们跑着，我们两人都提着宽大的白纱跑着，接着末班列车的铁轨就出现在眼前。"
-    vn_white "那是我所见到的最笔直的东西，笔直、空旷而又安静地穿过在夜色中开出的一条又长又空阔的通道，并且也穿过沉睡的大地。枕木被切割得又平整，又光滑，又干净，月光与信号灯照射在铁轨上，就像照在两条由蜘蛛吐出的银丝上，笔直伸向我们甚至都不能看到的远方。空荡荡的末班车厢摇晃着，那两条细丝看上去什么重量都承受不住，它们笔直、迅速又轻快地伸向黑暗的前方，就好像要带着穿着婚纱的我们不断加速，以便干净利落地跳出这个世界一般。"
+    vn_white "那是我所见到的最笔直的东西，笔直、空旷而又安静地穿过在夜色中开出的一条又长又空阔的通道，并且也穿过沉睡的大地。"
+    vn_white "枕木被切割得又平整，又光滑，又干净，月光与信号灯照射在铁轨上，就像照在两条由蜘蛛吐出的银丝上，笔直伸向我们甚至都不能看到的远方。"
+    vn_white "空荡荡的末班车厢摇晃着，那两条细丝看上去什么重量都承受不住，它们笔直、迅速又轻快地伸向黑暗的前方，就好像要带着穿着婚纱的我们不断加速，以便干净利落地跳出这个世界一般。"
     vn_white "一种想探索那片海域秘密的渴望，甚至彻底压倒了我对第七天午夜的害怕和无望。显然，这趟末班列车正载着我们驶向某个令人激动的领域——某种从未被揭示过的秘密，哪怕这种秘密的获得就是毁灭本身。"
     nvl clear
     window hide
@@ -288,7 +293,7 @@ label ch11_proposal:
     "太阳已经落山了。天边只剩下最后一点红晚霞，像一道未愈合的伤口横贯在海平面上。{w=0.2}{nw}"
     "空气变得异常清凉而湿润。在一条通往入海口的干涸河床旁边，成团成团白色的水汽正在荒草上方升腾、扩散，把远处的灌木林和废弃的船壳都笼罩进一片迷离的阴影之中。"
     tomori soft "整个大地仿佛在向深沉的梦乡滑落，所有的影子都在傍晚中融化。在这片广袤无垠的寂静中，人会突然感到自己是如此渺小，如此无依无靠；{w=0.2}{nw}"
-    extend smile "但与此同时，一种与泥土、草木和海浪同呼吸的安详感，又会像甘霖一样浸透疲惫的心灵。"
+    extend "但与此同时，一种与泥土、草木和海浪同呼吸的安详感，又会像甘霖一样浸透疲惫的心灵。"
 
     scene bg sea_02_blue with dissolve
     play bgs bgs_downpour fadein 1.5 loop
@@ -299,8 +304,8 @@ label ch11_proposal:
     show anon hosp 02 boast at center_standee, standee_jump with dissolve
     "千早没有躲闪。她拖着湿透的白色婚纱，在布满卵石的海滩上跑来跑去，任凭暴雨凶狠地抽打着她的脸。{w=0.2}{nw}"
     extend "\n她的声音被呼啸的海浪淹没，可她还在咯咯傻笑，对着大海扯着嗓子大喊。"
-    tomori yay "看着她，我也觉得好开心。{w=0.15}{nw}"
-    extend smile "\n我走过去，向头顶的天空伸出手——天空感觉近在咫尺。"
+    tomori smile2 "看着她，我也觉得好开心。{w=0.15}{nw}"
+    extend "\n我走过去，向头顶的天空伸出手——天空感觉近在咫尺。"
 
     show anon hosp 02 boast at standee_jump
     anon "{size=*1.15}{cps=*1.6}嘿，小灯！过来！{/cps}{/size}{w=0.1}{nw}"
@@ -308,14 +313,14 @@ label ch11_proposal:
     extend "\n{cps=*1.5}这里就是我们的舞台了！差不多是时候了！{/cps}"
 
     tomori ah "舞台……？{w=0.2}{nw}"
-    extend calm "\n对。我们是一支乐队。我还有最后一首歌要唱。"
+    extend "\n对。我们是一支乐队。我还有最后一首歌要唱。"
 
     show anon hosp 07 normal_1 at standee_step_in
     anon "那你的歌词本呢？带草稿了吗？"
 
-    tomori calm "没有。忘在房间里了。{w=0.2}{nw}"
-    extend soft "\n不过我不需要歌词本。纸和笔没那么重要，它们只是载体。{w=0.2}{nw}"
-    extend yay "\n当淹没我的情感如此强烈时，我确信，就算没有麦克风，就算没有音箱，我的声音也能击穿大气层，抵达终点。"
+    tomori calm "没有。忘在房间里了。{w=0.2}"
+    tomori calm "不过我不需要歌词本。纸和笔没那么重要，它们只是载体。{w=0.2}"
+    tomori calm "当淹没我的情感如此强烈时，我确信，就算没有麦克风，就算没有音箱，我的声音也能击穿大气层，抵达终点。"
 
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.6}说得对！本小姐也没有带吉他，但我的手还记得所有的和弦！{/cps}{w=0.1}{nw}"
@@ -348,20 +353,19 @@ label ch11_proposal:
     show snow_black_reverse
 
     tomori ah "所有的重力仿佛在这一刻退去。{w=0.2}{nw}"
-    extend kya "漫天倾盆的大雨突然在半空中凝滞，然后开始倒转——成千上万颗晶莹的雨滴不再坠落，而是化作逆流的星辰，从漆黑的海面与卵石滩上腾空而起，向着幽暗的夜空倒飞上去。"
+    extend "漫天倾盆的大雨突然在半空中凝滞，然后开始倒转——成千上万颗晶莹的雨滴不再坠落，而是化作逆流的星辰，从漆黑的海面与卵石滩上腾空而起，向着幽暗的夜空倒飞上去。"
     play ambient_sfx sfx_clothes_rustle
     play sound sfx_pebble_scatter
-    tomori yay "我从婚纱口袋里掏出我收集了整整一整个青春的所有石头，把它们像棋子一样全部撒向倒转的雨水与浩瀚的星空。"
+    tomori lol2 "我从婚纱口袋里掏出我收集了整整一整个青春的所有石头，把它们像棋子一样全部撒向倒转的雨水与浩瀚的星空。"
 
     scene bg sea_04_blue with dissolve
     show snow_black_reverse
     "最后一滴雨水顺着我的睫毛滑落下来，滴在脚背上。{w=0.2}{nw}"
     extend "\n光线以不可思议的速度向着海岸推进，把昨夜残留的每一寸阴暗都照得纤毫毕现。"
-    tomori smile "我站在原地，仿佛平生第一次真正睁开眼睛看见这个世界。{w=0.2}{nw}"
-    extend yay "\n我从未感受到如此澄澈的幸福。{w=0.2}{nw}"
-    extend smile "\n心里那些积压了十来年的羞怯与畏惧散得干干净净，胸腔里只剩下一种澄明而热烈的欢喜。"
-    tomori kya "我睁大眼睛，望着倒流向天际的银色雨水，望着漫天旋转的星辰与海岸线破晓的刺目白光——{w=0.2}{nw}"
-    extend yay "就像一个刚刚降生到世上的婴儿，平生第一次睁开眼睛，第一次看见这个鲜活、暴烈、毫无保留的世界。"
+    tomori smile "我站在原地，仿佛平生第一次真正睁开眼睛看见这个世界。{w=0.2}我从未感受到如此澄澈的幸福。{w=0.2}"
+    tomori smile "心里那些积压了十来年的羞怯与畏惧散得干干净净，胸腔里只剩下一种澄明而热烈的欢喜。"
+    tomori surprised "我睁大眼睛，望着倒流向天际的银色雨水，望着漫天旋转的星辰与海岸线破晓的刺目白光——{w=0.2}{nw}"
+    extend "就像一个刚刚降生到世上的婴儿，平生第一次睁开眼睛，第一次看见这个鲜活、暴烈、毫无保留的世界。"
 
     scene bg cloud_02_orange with flash_warm
     show snow_black_reverse
@@ -371,8 +375,8 @@ label ch11_proposal:
     tomori calm "我见过她的脸多少次？她又见过我的脸多少次？我说不上来。但我比地球上任何人都更了解她，而她也比任何人都更了解我。{w=0.2}{nw}"
     tomori soft "我知道，这双眼睛见过我最狼狈的模样；我只能祈祷，它们也曾映照出我最好的样子。即便目睹了我最怯懦、最难堪的时刻，她依然伫立在风暴中央，给予我如此真挚的笑容。"
     tomori smile "我喜欢看您笑。{w=0.2}{nw}"
-    extend soft "\n您笑起来眼角弯弯的，真好看，所以我喜欢，所以我喜欢您呀。{w=0.2}{nw}"
-    extend calm "\n我的歌是唱给谁听的？答案从来就只有一个。"
+    extend "\n您笑起来眼角弯弯的，真好看，所以我喜欢，所以我喜欢您呀。{w=0.2}{nw}"
+    extend "\n我的歌是唱给谁听的？答案从来就只有一个。"
 
     scene bg sea_03_orange with dissolve
     show snow_black_reverse
@@ -385,8 +389,8 @@ label ch11_proposal:
     anon "{cps=*1.6}什——什么？！只唱给我一个人听？！{/cps}"
 
     tomori smile "没错。只唱给你听！{w=0.1}{nw}"
-    extend yay "{cps=*1.5}所以，调好你的弦！{/cps}{w=0.1}{nw}"
-    extend calm "\n演出开始。倒数三……二……"
+    extend "{cps=*1.5}所以，调好你的弦！{/cps}{w=0.1}{nw}"
+    extend "\n演出开始。倒数三……二……"
 
     show anon hosp 04 shy_1 at standee_shake_h
     anon "{cps=*1.6}等等，呃——好、好的！{/cps}{w=0.1}{nw}"
@@ -396,10 +400,10 @@ label ch11_proposal:
     scene bg sea_04_orange with flash_warm
     show snow_black_reverse
     show anon hosp 02 boast at center_standee, standee_jump
-    tomori yay "{size=*1.35}一！！{/size}" with shake_h
+    tomori lol2 "{size=*1.35}一！！{/size}" with shake_h
 
     "爱音在虚空中用力挥下右手，拨响了那根看不见的琴弦。{w=0.2}{nw}"
-    tomori yay "我的声音顺着海风冲出了喉咙，不再发颤，也不再躲闪，笔直地撞进漫天大雨与翻涌的海浪里。"
+    tomori lol2 "我的声音顺着海风冲出了喉咙，不再发颤，也不再躲闪，笔直地撞进漫天大雨与翻涌的海浪里。"
     hide anon with dissolve
     tomori calm "海浪中这千万种声音，今天听来显得格外新奇——我已经不能再区别这无数种声音，区别不出哭泣声中的欢笑声、绝境中的狂喜声。{w=0.2}{nw}"
     tomori soft "过去排练室里的争吵声、病房里的叹气声、天台上的呼喊声，愤怒的尖叫，濒死者的悲叹，在这一刻全都紧密联结在一起，一切都浑然一体，千百次地互相交错、消融在同一片轰鸣的海潮里。"
@@ -456,7 +460,7 @@ label ch11_proposal:
     show anon hosp 09 confess at standee_step_in
     anon "小灯，我爱你。"
     tomori soft "我喜欢您。{w=0.2}{nw}"
-    extend smile "我也爱您，只爱您一个。"
+    extend "我也爱您，只爱您一个。"
 
     hide anon with slow_dissolve
     "白光吞没了我们的脚踝，{w=0.15}{nw}"

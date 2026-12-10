@@ -1,4 +1,4 @@
-## ch06_verdict.rpy - 第六章：体检日病房与七天宣判
+﻿## ch06_verdict.rpy - 第六章：体检日病房与七天宣判
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_bed_02_blue / hospital_bed_01_blue / hospital_bed_02_orange
 ## 立绘规范：anon hosp 01~10 规范病房立绘
@@ -18,7 +18,7 @@ label ch06_verdict:
     anon "高松同学。{w=0.3}醒醒。"
 
     "我迷迷糊糊地晃了下脑袋，{w=0.3}把脸在臂弯里埋得更深了。"
-    tomori an2 "……不干。{w=0.3}我哪儿也不去。"
+    tomori pout "……不干。{w=0.3}我哪儿也不去。"
 
     anon "别犯傻了，不是护士。{w=0.3}醒醒吧，小灯。"
 
@@ -33,7 +33,7 @@ label ch06_verdict:
     extend "\n我又拉起被单蒙住半张脸。"
 
     show anon hosp 07 normal_2 at center_standee with dissolve
-    tomori an2 "……几点了？"
+    tomori calm "……几点了？"
     anon "四点四十。"
 
     tomori calm "……天怎么这么暗。"
@@ -43,7 +43,7 @@ label ch06_verdict:
     extend "\n刚才你睡得很沉，我叫了你三声。"
 
     tomori sadaway "我喜欢蒙着被单说话。{w=0.2}{nw}"
-    extend calm "在被单底下比较暖和。"
+    extend "在被单底下比较暖和。"
 
     # 【无头像，仅展示对方立绘动作】
     play sound sfx_glass_clink
@@ -163,23 +163,23 @@ label ch06_verdict:
     "爱音把脸埋在手心里。我看着她。"
 
     tomori calm "胸口原本沉重的地方，忽然变得很空。{w=0.2}{nw}"
-    extend bitter "\n既然不再有任何希望，我反而感到解脱。这不过叫人难受罢了，没必要哭，现在谁也还没有死啊。"
+    extend "\n既然不再有任何希望，我反而感到解脱。这不过叫人难受罢了，没必要哭，现在谁也还没有死啊。"
 
     tomori calm "原来……{w=0.2}{nw}"
-    extend bitter "只有七天了。"
+    extend "只有七天了。"
 
     tomori sadaway "十六年里，我一直在向所有人道歉。{w=0.2}{nw}"
-    extend bitter "\n向叹气的父母道歉，向觉得我怪异的老师道歉，向在雨里解散的乐队道歉。{w=0.2}{nw}"
-    extend sad "\n我每天醒来，都在为了自己不能成为一个正常人类而难过。"
+    extend "\n向叹气的父母道歉，向觉得我怪异的老师道歉，向在雨里解散的乐队道歉。{w=0.2}{nw}"
+    extend "\n我每天醒来，都在为了自己不能成为一个正常人类而难过。"
     tomori calm "但如果只剩下一百六十八个小时。{w=0.2}{nw}"
-    extend soft "\n这个世界就再也没有理由要求我去变好了。"
+    extend "\n这个世界就再也没有理由要求我去变好了。"
     tomori calm "再也没有人会逼我回到教室，也没有人会对我露出失望的样子。{w=0.2}{nw}"
-    extend smile "\n我拿到了一张可以提前离场的票。{w=0.2}{nw}"
-    extend calm "\n死这个字，我已经无法把它和我的生命两相分开。它免除了我几乎所有的责任。"
+    extend "\n我拿到了一张可以提前离场的票。{w=0.2}{nw}"
+    extend "\n死这个字，我已经无法把它和我的生命两相分开。它免除了我几乎所有的责任。"
 
     tomori soft "爱音……{w=0.2}{nw}"
-    extend calm "不用说对不起的。{w=0.2}{nw}"
-    extend smile "\n谢谢你把这个消息带给我。"
+    extend "不用说对不起的。{w=0.2}{nw}"
+    extend "\n谢谢你把这个消息带给我。"
 
     show anon hosp 03 curious_1 at center_standee
     "爱音把脸抬起来，样子是疑惑的。{w=0.2}{nw}"
@@ -188,20 +188,20 @@ label ch06_verdict:
     anon "……为什么要谢我啊。"
 
     tomori calm "因为……{w=0.2}{nw}"
-    extend sadaway "已经没有力气再去变好了。"
+    extend "已经没有力气再去变好了。"
 
     show anon hosp 07 normal_2 at center_standee
     anon "……什么？"
 
     tomori calm "不用再回学校了。{w=0.2}{nw}"
-    extend bitter "\n也不用再试着……去当一个合格的人了。{w=0.2}{nw}"
-    extend calm "\n躺在这里就可以。我们什么也不等了。"
+    extend "\n也不用再试着……去当一个合格的人了。{w=0.2}{nw}"
+    extend "\n躺在这里就可以。我们什么也不等了。"
 
     show anon hosp 10 tears at standee_tremble
     anon "……高松灯。"
 
     tomori sadaway "我一直……做不好那些事。{w=0.2}{nw}"
-    extend smile "\n现在终于不用做了。"
+    extend "\n现在终于不用做了。"
 
     show anon hosp 05 annoyed_2 at standee_jump
     anon "{cps=*1.6}笨蛋！大笨蛋！谁要你认错谁要你合格了啊！{/cps}" with shake_h
@@ -211,8 +211,8 @@ label ch06_verdict:
     "爱音胡乱用毛衣袖子抹掉脸上的眼泪。"
 
     tomori calm "下午，晚些时候。我一点也不想再坚持了。{w=0.2}{nw}"
-    extend bitter "\n我认为谁也不能说出这种恐慌。还不能。{w=0.2}{nw}"
-    extend soft "\n我想叫住你，对你说，把你的嘴凑过来。快来，好走得更快。"
+    extend "\n我认为谁也不能说出这种恐慌。还不能。{w=0.2}{nw}"
+    extend "\n我想叫住你，对你说，把你的嘴凑过来。快来，好走得更快。"
 
     show anon hosp 10 tears at standee_step_in
     anon "{cps=*1.5}只有七天了！{/cps}{w=0.1}{nw}"
@@ -220,26 +220,26 @@ label ch06_verdict:
     tomori calm "……嗯，我知道。"
 
     tomori calm "快。就这样。{w=0.2}{nw}"
-    extend soft "\n我不会再做任何事来限制或扩展你的生活。"
+    extend "\n我不会再做任何事来限制或扩展你的生活。"
 
     show anon hosp 10 tears at standee_shake_h
     anon "{cps=*1.5}你难道真的要在这里乖乖数着墙缝等死吗？！{/cps}"
 
     "我望着她被泪水浸湿的眼睛。"
     tomori soft "自从我们有了这事儿，我以为我的生活开始了。这是我平生第一次。{w=0.2}{nw}"
-    extend bitter "\n我怎么知道的？我从这个，从我有时候想死，想受苦，想为了能爱她、能为她而痛苦，也为了想我将来还没做完的事情。"
+    extend "\n我怎么知道的？我从这个，从我有时候想死，想受苦，想为了能爱她、能为她而痛苦，也为了想我将来还没做完的事情。"
     tomori calm "有一天我们会死的。棺材里将有爱情和尸体。{w=0.2}{nw}"
-    extend soft "\n而棺材外面，要放着我们写下的歌。{w=0.2}{nw}"
-    extend smile "不可能不是这样的。"
+    extend "\n而棺材外面，要放着我们写下的歌。{w=0.2}{nw}"
+    extend "不可能不是这样的。"
 
     # 3. 出逃决意与两个请求
     play sound sfx_heartbeat
     camera:
         warp ease_in_out_cubic 1.2 zoom 1.04 pos (0.5, 0.48)
     tomori calm "我不想留在这里。{w=0.2}{nw}"
-    extend soft "\n我想在七天结束之前……做一件事。"
+    extend "\n我想在七天结束之前……做一件事。"
     tomori calm "……唯一的一件事。{w=0.2}{nw}"
-    extend soft "\n我想把没有写完的那首歌……完整地唱给爱音听。"
+    extend "\n我想把没有写完的那首歌……完整地唱给爱音听。"
 
     show anon hosp 03 curious_2 at standee_step_in
     anon "……歌？那本写满歌词的日记本？"
@@ -258,20 +258,19 @@ label ch06_verdict:
 
     tomori ah "……逃跑？"
 
-    tomori calm "那扇门通哪儿？通另一条街。逃跑用的。一扇用来逃跑的门。{w=0.2}{nw}"
-    extend bitter "\n不能像你一样，这是让我遗憾的地方。{w=0.2}{nw}"
-    extend soft "\n不过，既然爱音都说没关系了，那在这个世界上，就是真的再也没有任何关系了。"
+    tomori calm "那扇门通哪儿？通另一条街。逃跑用的。一扇用来逃跑的门。{w=0.2}不能像你一样，这是让我遗憾的地方。{w=0.2}"
+    tomori calm "不过，既然爱音都说没关系了，那在这个世界上，就是真的再也没有任何关系了。"
     tomori calm "你就照这样活下去，永远不再听他们的话。我在心里对自己说，我答应你，永不。{w=0.2}{nw}"
-    extend soft "\n我们还有那么漫长的几天，我们还有太多太多可以并肩去做的事情。"
+    extend "\n我们还有那么漫长的几天，我们还有太多太多可以并肩去做的事情。"
     tomori smile "上天在最后收回了全部的苛责，并把千早爱音送到了我空无一人的病床前。{w=0.2}{nw}"
-    extend soft "\n我在这荒芜的人世间，再也找不到比这更加浩大、更加纯粹的至高幸福了。{w=0.2}{nw}"
-    extend smile "\n谢谢你。真的无尽感谢。无言以表。"
+    extend "\n我在这荒芜的人世间，再也找不到比这更加浩大、更加纯粹的至高幸福了。{w=0.2}{nw}"
+    extend "\n谢谢你。真的无尽感谢。无言以表。"
 
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.5}把手环扯掉，把难看的病号服扔了，坐上最早一班电车，去哪里都可以！{/cps}"
 
     tomori calm "去……{w=0.2}{nw}"
-    extend soft "能看到海的地方。"
+    extend "能看到海的地方。"
 
     "大海是没有证件、没有登记簿的地方。只有在海边或海上，一个没有归宿的人才感到最自在。"
 
@@ -281,8 +280,8 @@ label ch06_verdict:
     anon "你说。别说两个，一百个我也答应你。"
 
     tomori calm "第一，帮我找一点能提神的药，或者苦一点的黑咖啡，怎么都可以……{w=0.2}{nw}"
-    extend sadaway "\n只要能让我一直醒着，只要能让我利用好我生命中最后的每一分钟就行。{w=0.2}{nw}"
-    extend uff "我现在好困，爱音，可我不想再去睡觉了，我还有太多太多的事情要做。"
+    extend "\n只要能让我一直醒着，只要能让我利用好我生命中最后的每一分钟就行。{w=0.2}{nw}"
+    extend "我现在好困，爱音，可我不想再去睡觉了，我还有太多太多的事情要做。"
 
     show anon hosp 08 gentle at standee_nod
     anon "我明白。我不会让你睡过去的，我会一直在你耳边说话。{w=0.2}{nw}"
@@ -290,7 +289,7 @@ label ch06_verdict:
     extend "\n那……第二个请求呢？"
 
     tomori calm "就像你刚才说的那样——带我离开这里，我要死在外面。{w=0.2}{nw}"
-    extend soft "我需要再去一次那座人行天桥，再去一次阳光城的水族馆。以前我总是低着头匆匆走过那里，可却从来没有产生过要贴在玻璃上、从近处仔细看看那些水母和鱼群的好奇心。"
+    extend "我需要再去一次那座人行天桥，再去一次阳光城的水族馆。以前我总是低着头匆匆走过那里，可却从来没有产生过要贴在玻璃上、从近处仔细看看那些水母和鱼群的好奇心。"
 
     show anon hosp 01 smug at standee_jump
     anon "{cps=*1.5}好，我们明天一早就去！{/cps}"
