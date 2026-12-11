@@ -439,19 +439,19 @@ label ch09_haruhikage:
     anon "呐，小灯……刚才你唱的那首歌，我还有几个地方没听懂呢。"
 
     tomori ehh "……哪里没听懂？"
-    "爱音没有去拿本子。"
+    "爱音吻上我的手。"
+    tomori shy "……千早同学？"
 
     show anon hosp 08 gentle at standee_step_in
-    anon "你看，这一句——“每次相撞都会作痛，却也因此浮现出轮廓”。{w=0.2}{nw}"
-    extend "\n小灯写这一句的时候，脑子里想的到底是什么呀？"
+    anon "别抽回去呀。{w=0.2}{nw}"
+    extend "\n不这样按着你的手，小灯等会儿又要找借口逃跑了。"
+
+    anon "你看，这一句，还有这些——{w=0.2}{nw}"
+    extend "\n小灯写的时候，脑子里想的到底是什么呀？"
 
     tomori sadaway "唔……想的是，不知道该怎么和别人靠近……{w=0.2}{nw}"
     extend "\n每次靠近，都会把彼此弄疼……"
 
-    play sound sfx_clothes_rustle
-    show anon hosp 01 smug at standee_step_in
-    "爱音低低地笑了一声。她贴着我的唇边和耳朵轻声耳语。{w=0.2}{nw}"
-    extend "\n手指顺着我的衣领边缘探进去，轻轻摩挲着我颈窝下方凸起的肩线。"
 
     show anon hosp 04 shy_2 at standee_step_in
     anon "骗人。刚才我扑过来抱住你的时候，小灯明明就没有躲开。{w=0.2}{nw}"
@@ -470,7 +470,7 @@ label ch09_haruhikage:
     anon "……哪半句？"
 
     tomori soft "啊，找到了。{w=0.2}{nw}"
-    extend "\n我不藏了，爱音。你刚才听到的每一个字……全都是因为想要触碰你，才写出来的。"
+    extend "\n你刚才听到的每一个字……全都是因为想要触碰你，才写出来的。"
 
     play sound sfx_heartbeat
     camera at camera_heartbeat
