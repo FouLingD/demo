@@ -6,6 +6,7 @@
 
 label ch07_escape:
     $ current_chapter = 7
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # 1. 清晨五点病房醒来

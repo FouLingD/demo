@@ -4,9 +4,7 @@
 ##   · 唤出（↑ / 上滚轮）：书本摩擦声响起的同时开始淡入，淡入时长 == 音效时长
 ##   · 退出（右键 / 空格 / ESC）：瞬间切回游戏，不淡出 + 一声"咔"
 ##   · 已经滚到最下方时继续"往下"（↓ / 下滚轮 / PgDn）：同样直接回到游戏
-##   · 页内每一次滚动（滚轮 / ↑↓ / PgUp·PgDn / 拖滚动条）：一声打字机拨片，
-##     多个通道轮转播放，连着滚也不会互相打断/吞声；滚太快时按最小间隔限频，
-##     多出来的请求直接丢掉，声音压成一个稳定节奏（不重叠、不发糊）
+##   · 历史页中每次鼠标滚轮事件立即播放一声；键盘、内容拖动和滚动条拖动静音。
 ##
 ## 音效全部走 sfx 混音通道，受设置里的"音效音量"控制。
 
@@ -30,25 +28,88 @@ define HIST_ENTER_DISSOLVE_FALLBACK = 0.7
 ## HIST_DUCK_VOLUME，所以两者叠加后这一声是很清楚的）
 define HIST_TICK_VOLUME = 3
 
-## 滚动音效轮转使用的通道（在 01_config.rpy 里注册）
-define HIST_TICK_CHANNELS = ("ui_tick_0", "ui_tick_1", "ui_tick_2")
+## 滚动音效使用单独的 UI 音轨，每次滚轮事件立即播放，不排队。
+define HIST_TICK_CHANNEL = "ui_tick_0"
 
 ## 唤出（书本声）的增益：1.0 = 原始音量。翻页声本身偏响，压到 0.6 左右更不抢戏
 define HIST_OPEN_VOLUME = 0.6
-
-## 滚动音效的最小间隔（秒）：None = 自动取"音效长度 + 一点点"。
-## 快速连滚时滚动请求来得比这密得多，多出来的请求会被直接丢掉（不排队），
-## 于是声音被压成一个稳定的节奏：既不会一声没播完就被下一声顶掉（重叠/发糊），
-## 也不会因为密集触发而破音、卡顿。
-define HIST_TICK_MIN_GAP = None
-
-## 读不出滚动音效长度时的兜底值（秒）
-define HIST_TICK_SFX_FALLBACK = 0.052
 
 init -1 python:
 
     import struct
     import time
+    import uuid
+
+    _hist_last_cached_entry = [None]
+
+    def hist_cache_entry(entry):
+        """把刚产生的对白历史条目放进当前章节的历史页缓存。"""
+
+        ## 同一个 HistoryEntry 如果因脚本重载导致回调重复注册，只缓存一次。
+        if _hist_last_cached_entry[0] is entry:
+            return
+        _hist_last_cached_entry[0] = entry
+
+        ## 兼容更新前的存档：首次在旧存档继续推进时，从当前章开始建立缓存。
+        if store.hist_page_chapter != store.current_chapter:
+            store.hist_page_cache = []
+            store.hist_page_chapter = store.current_chapter
+            store.hist_page_cache_version = 2
+
+        if getattr(store, "hist_page_cache_version", 0) < 2:
+            hist_normalize_cache()
+
+        source_token = getattr(entry, "_hist_page_token", None)
+        if source_token is None:
+            source_token = uuid.uuid4().hex
+            entry._hist_page_token = source_token
+
+        if (store.hist_page_cache
+                and isinstance(store.hist_page_cache[-1], dict)
+                and store.hist_page_cache[-1].get("source_token") == source_token):
+            return
+
+        ## Ren'Py 在 extend / 当前对白替换时会先从原生历史中移除上一条。
+        ## 用条目令牌同步这个移除，避免缓存把半句和完整句都留着。
+        live_tokens = {
+            getattr(item, "_hist_page_token", None)
+            for item in getattr(store, "_history_list", [])
+        }
+        while store.hist_page_cache:
+            last = store.hist_page_cache[-1]
+            last_token = (last.get("source_token")
+                          if isinstance(last, dict)
+                          else getattr(last, "_hist_page_token", None))
+            if last_token is None or last_token in live_tokens:
+                break
+            store.hist_page_cache.pop()
+
+        store.hist_page_cache.append(
+            hist_make_entry(entry.who, entry.what, source_token)
+        )
+
+    def hist_make_entry(who, what, source_token=None):
+        """缓存已处理的显示文本，避免打开历史页时再解析 Ren'Py 标签。"""
+
+        try:
+            display_what = renpy.filter_text_tags(
+                what or "", allow=gui.history_allow_tags
+            )
+        except Exception:
+            display_what = what or ""
+
+        return {
+            "who": who or "旁白",
+            "display_what": display_what,
+            "source_token": source_token,
+        }
+
+    ## 保留其他回调，并清掉脚本重载前留下的同名旧函数，确保只注册一次。
+    config.history_callbacks[:] = [
+        callback for callback in config.history_callbacks
+        if getattr(callback, "__name__", None) != "hist_cache_entry"
+    ]
+    config.history_callbacks.append(hist_cache_entry)
 
     ## ---- 音效长度 ---------------------------------------------------------
     ## 淡入要跟音效等长，所以直接读文件头算时长。
@@ -148,14 +209,10 @@ init -1 python:
     ## 因为页面第一帧可能要排版好几百条历史，慢的时候要几百毫秒）
     _hist_enter_active = [False]
 
-    ## 滚动音效通道轮转游标
-    _hist_tick_cursor = [0]
+    def hist_stop_ticks():
+        """离开历史页时停止当前滚动音效。"""
 
-    ## 上一次真正播响滚动音效的时刻（time.monotonic 秒），用于限频
-    _hist_tick_last = [None]
-
-    ## 缓存算出来的最小间隔
-    _hist_tick_gap = []
+        renpy.sound.stop(channel=HIST_TICK_CHANNEL)
 
     def hist_reset_open():
         """下一次显示历史页时要重新播放书本声。"""
@@ -239,51 +296,38 @@ init -1 python:
                 time_warp=hist_enter_time_warp,
             )
 
-    def hist_tick_gap():
-        """滚动音效的最小间隔：比音效本身略长，保证一声播完才允许下一声。"""
-
-        if HIST_TICK_MIN_GAP is not None:
-            return HIST_TICK_MIN_GAP
-
-        if _hist_tick_gap:
-            return _hist_tick_gap[0]
-
-        length = audio_file_length(HIST_SFX_TICK) or HIST_TICK_SFX_FALLBACK
-        gap = max(length + 0.004, 0.052)
-        _hist_tick_gap.append(gap)
-        return gap
-
     def hist_play_tick():
-        """滚一下的打字机声（限频 + 多通道轮转）。"""
-
-        now = time.monotonic()
-        last = _hist_tick_last[0]
-
-        ## 滚太快：这一声直接跳过（不排队、不延后），保持"一拍一声"的稳定节奏
-        if last is not None and now - last < hist_tick_gap():
-            return False
-
-        _hist_tick_last[0] = now
-
-        i = _hist_tick_cursor[0]
-        _hist_tick_cursor[0] = (i + 1) % len(HIST_TICK_CHANNELS)
+        """立即播放一声鼠标滚轮音效，不排队。"""
 
         renpy.sound.play(
             HIST_SFX_TICK,
-            channel=HIST_TICK_CHANNELS[i],
+            channel=HIST_TICK_CHANNEL,
             relative_volume=HIST_TICK_VOLUME,
         )
-
         return True
 
     def hist_tick(value):
         """
-        历史页滚动时的打字机声（由 viewport 的 yadjustment 回调触发）。
+        历史页滚动位置变化时同步滚动条，并在到顶时追加更早文本。
 
         滚到顶端还继续往上时，顺手把更早的历史追加进来（拖动滚动条也走这里）。
         """
 
-        hist_play_tick()
+        ## 追加旧条目时的自动补偿不应触发滚动音效；玩家手动操作则取消动画。
+        if _hist_scroll_anim_active[0]:
+            if _hist_scroll_anim_writing[0]:
+                return
+            _hist_scroll_anim_active[0] = False
+            _hist_scroll_anim_ready[0] = False
+            hist_bar_sync()
+        else:
+            hist_bar_sync()
+
+        ## 新分页内容刚插入时，viewport 可能会先校正一次范围；那不是玩家滚动。
+        if _hist_pending_comp[0]:
+            return
+
+        _hist_bottom_on_ranged[0] = False
 
         if value <= 0.5:
             hist_page_more()
@@ -369,13 +413,14 @@ init -1 python:
 
     ## ---- 增量渲染 --------------------------------------------------------
 
-    ## 历史页一次只排这么多条（从最新的一句往前数）。首帧只排 HIST_LOAD_FIRST，
-    ## 玩家往上翻到顶了再追加 HIST_LOAD_MORE 条。
+    ## 历史页一次只排这么多条（从本章最新的一句往前数）。首帧只排
+    ## HIST_LOAD_FIRST，玩家往上翻到顶了再追加 HIST_LOAD_MORE 条。
     ## 为什么：viewport 里的 vbox 会把每条历史都建成 text 显示对象，条数越多
     ## 首帧排版越慢；而玩家进历史页总是先看最近的几句，所以没必要一上来就把
     ## 几百条全排出来（那会把唤出历史页的第一帧拖长）。
-    HIST_LOAD_FIRST = 30
-    HIST_LOAD_MORE = 30
+    HIST_LOAD_FIRST = 15
+    HIST_LOAD_MORE = 15
+    HIST_VIEWPORT_PAGE = 796
 
     ## 当前渲染了多少条（从末尾往前数）
     _hist_loaded = [HIST_LOAD_FIRST]
@@ -384,20 +429,232 @@ init -1 python:
     _hist_pending_comp = [False]
     _hist_range_before = [0.0]
 
-    def hist_page_entries():
-        """这一屏要渲染的历史条目：最新的 _hist_loaded 条。"""
+    ## 新增旧记录后，快速平滑地补偿滚动距离，保持原来看到的那条记录在视口内。
+    HIST_SCROLL_COMP_TIME = 0.16
+    _hist_scroll_anim_active = [False]
+    _hist_scroll_anim_ready = [False]
+    _hist_scroll_anim_writing = [False]
+    _hist_scroll_anim_from = [0.0]
+    _hist_scroll_anim_to = [0.0]
+    _hist_scroll_anim_range_from = [0.0]
+    _hist_scroll_anim_range_to = [0.0]
+    _hist_scroll_anim_bar_from = [0.0]
+    _hist_scroll_anim_bar_to = [0.0]
+    _hist_scroll_anim_started = [0.0]
+    _hist_bottom_on_ranged = [False]
 
-        return _history_list[-_hist_loaded[0]:]
+    def hist_scroll_anim_running():
+        return _hist_scroll_anim_active[0]
+
+    def hist_scroll_anim_tick():
+        """推进分页补偿动画；手动滚动时由 hist_tick 取消。"""
+
+        if not _hist_scroll_anim_active[0]:
+            ## 动画被用户打断后，重建屏幕以移除重复计时器。
+            renpy.restart_interaction()
+            return
+
+        if not _hist_scroll_anim_ready[0]:
+            return
+
+        elapsed = max(time.monotonic() - _hist_scroll_anim_started[0], 0.0)
+        progress = min(elapsed / HIST_SCROLL_COMP_TIME, 1.0)
+        eased = 1.0 - pow(1.0 - progress, 3.0)
+        value = (_hist_scroll_anim_from[0]
+                 + (_hist_scroll_anim_to[0] - _hist_scroll_anim_from[0]) * eased)
+        visual_range = (_hist_scroll_anim_range_from[0]
+                        + (_hist_scroll_anim_range_to[0]
+                           - _hist_scroll_anim_range_from[0]) * eased)
+        visual_value = (_hist_scroll_anim_bar_from[0]
+                        + (_hist_scroll_anim_bar_to[0]
+                           - _hist_scroll_anim_bar_from[0]) * eased)
+
+        _hist_scroll_anim_writing[0] = True
+        hist_yadj.change(value)
+        hist_bar_adj._range = visual_range
+        hist_bar_adj._page = HIST_VIEWPORT_PAGE
+        hist_bar_adj._value = visual_value
+        hist_bar_adj.update()
+
+        if progress >= 1.0:
+            hist_yadj.change(_hist_scroll_anim_to[0])
+            _hist_scroll_anim_active[0] = False
+            _hist_scroll_anim_ready[0] = False
+            hist_bar_sync()
+            ## 动画结束后移除屏幕上的重复计时器。
+            renpy.restart_interaction()
+
+        _hist_scroll_anim_writing[0] = False
+
+    def hist_page_entries():
+        """这一屏要渲染的历史条目：本章缓存中最新的 _hist_loaded 条。"""
+
+        count = max(_hist_loaded[0], 0)
+        if count == 0:
+            return []
+
+        ## 旧存档里可能保存的是 Ren'Py HistoryEntry；只迁移当前正在显示的一页。
+        start = max(len(store.hist_page_cache) - count, 0)
+        for i in range(start, len(store.hist_page_cache)):
+            entry = store.hist_page_cache[i]
+            if isinstance(entry, dict) and "display_what" in entry:
+                continue
+
+            store.hist_page_cache[i] = hist_make_entry(
+                getattr(entry, "who", None), getattr(entry, "what", "")
+            )
+
+        return store.hist_page_cache[start:]
+
+    _hist_bar_syncing = [False]
+
+    def hist_bar_sync():
+        """让显示用滚动条追上 viewport，避免两边的回调互相触发。"""
+
+        if _hist_bar_syncing[0]:
+            return
+
+        _hist_bar_syncing[0] = True
+        hist_bar_adj._range = max(hist_yadj.range, 0.0)
+        hist_bar_adj._page = HIST_VIEWPORT_PAGE
+        hist_bar_adj._value = min(max(hist_yadj.value, 0.0), hist_yadj.range)
+        hist_bar_adj.update()
+        _hist_bar_syncing[0] = False
+
+    def hist_bar_changed(value):
+        """把独立滚动条的拖动位置映射回历史文本 viewport。"""
+
+        if _hist_bar_syncing[0]:
+            return
+
+        if _hist_scroll_anim_active[0]:
+            _hist_scroll_anim_active[0] = False
+            _hist_scroll_anim_ready[0] = False
+
+        visual_range = max(hist_bar_adj.range, 1.0)
+        fraction = min(max(value / visual_range, 0.0), 1.0)
+        hist_yadj.change(fraction * hist_yadj.range)
+
+    def hist_chapter_begin():
+        """章节开头清空历史页缓存，并准备从本章第一条对白开始记录。"""
+
+        store.hist_page_cache = []
+        store.hist_page_chapter = store.current_chapter
+        store.hist_page_cache_version = 2
+        _hist_loaded[0] = 0
+        _hist_pending_comp[0] = False
+        _hist_scroll_anim_active[0] = False
+        _hist_scroll_anim_ready[0] = False
+        _hist_bottom_on_ranged[0] = False
+        hist_stop_ticks()
+        hist_yadj._value = 1e9
+
+    def hist_normalize_cache():
+        """迁移旧缓存，清理重复回调记录，并与 Ren'Py 原生历史对齐。"""
+
+        cleaned = []
+        previous = None
+
+        for entry in store.hist_page_cache:
+            if isinstance(entry, dict) and "display_what" in entry:
+                normalized = entry
+            else:
+                source_token = getattr(entry, "_hist_page_token", None)
+                if source_token is None:
+                    source_token = uuid.uuid4().hex
+                    try:
+                        entry._hist_page_token = source_token
+                    except Exception:
+                        pass
+                normalized = hist_make_entry(
+                    getattr(entry, "who", None), getattr(entry, "what", ""),
+                    source_token,
+                )
+
+            key = (normalized.get("who"), normalized.get("display_what"))
+            if key != previous:
+                cleaned.append(normalized)
+            previous = key
+
+        native = []
+        for item in getattr(store, "_history_list", []):
+            token = getattr(item, "_hist_page_token", None)
+            if token is None:
+                token = uuid.uuid4().hex
+                try:
+                    item._hist_page_token = token
+                except Exception:
+                    pass
+            native.append(hist_make_entry(item.who, item.what, token))
+
+        ## 从末尾对应，删除旧版 extend 缓存里被原生历史替换掉的半句。
+        matched = []
+        ci = len(cleaned) - 1
+        ni = len(native) - 1
+
+        while ci >= 0 and ni >= 0:
+            cached = cleaned[ci]
+            actual = native[ni]
+            cached_key = (cached.get("who"), cached.get("display_what"))
+            actual_key = (actual.get("who"), actual.get("display_what"))
+
+            if cached_key == actual_key:
+                cached["source_token"] = actual["source_token"]
+                matched.append(actual)
+                ci -= 1
+
+                ## 同一扩展句前面的片段不是独立历史；若原生列表也有该句则保留。
+                while ci >= 0:
+                    earlier = cleaned[ci]
+                    earlier_text = earlier.get("display_what") or ""
+                    actual_text = actual.get("display_what") or ""
+                    earlier_key = (earlier.get("who"), earlier_text)
+                    previous_actual = native[ni - 1] if ni > 0 else None
+                    if (earlier.get("who") != actual.get("who")
+                            or not earlier_text
+                            or earlier_text == actual_text
+                            or not actual_text.startswith(earlier_text)
+                            or (previous_actual is not None
+                                and earlier_key == (
+                                    previous_actual.get("who"),
+                                    previous_actual.get("display_what")
+                                ))):
+                        break
+                    ci -= 1
+
+                ni -= 1
+
+            elif (cached.get("who") == actual.get("who")
+                  and (actual.get("display_what") or "").startswith(
+                      cached.get("display_what") or "\x00"
+                  )):
+                ## 匹配到 extend 的旧片段；原生完整句仍留在 ni 等待匹配。
+                ci -= 1
+
+            else:
+                break
+
+        store.hist_page_cache = cleaned[:ci + 1] + list(reversed(matched))
+        store.hist_page_cache_version = 2
 
     def hist_page_begin():
-        """新开一次历史页：回到"只排最新的几十条"并停在最底部。"""
+        """新开一次历史页：显示本章最近 15 条并停在最底部。"""
 
-        _hist_loaded[0] = HIST_LOAD_FIRST
+        hist_stop_ticks()
+
+        if getattr(store, "hist_page_cache_version", 0) < 2:
+            hist_normalize_cache()
+
+        _hist_loaded[0] = min(HIST_LOAD_FIRST, len(store.hist_page_cache))
         _hist_pending_comp[0] = False
+        _hist_scroll_anim_active[0] = False
+        _hist_scroll_anim_ready[0] = False
+        _hist_bottom_on_ranged[0] = True
 
         ## 先给一个远超内容高度的值，viewport 读 value 时会自己钳到 range 上，
         ## 于是第一帧就停在最底部（不依赖 yinitial，屏幕重建也不会被拉回顶部）。
         hist_yadj._value = 1e9
+        hist_yadj.update()
 
     def hist_page_more():
         """往上翻到头了：再放一段更早的历史进来。"""
@@ -405,14 +662,18 @@ init -1 python:
         if _hist_pending_comp[0]:
             return False
 
-        total = len(_history_list)
+        total = len(store.hist_page_cache)
 
         if _hist_loaded[0] >= total:
             return False
 
+        _hist_bottom_on_ranged[0] = False
         _hist_range_before[0] = hist_yadj.range
         _hist_pending_comp[0] = True
         _hist_loaded[0] = min(total, _hist_loaded[0] + HIST_LOAD_MORE)
+        ## 提前让重建后的屏幕挂上计时器；新内容的高度稍后由 ranged 回调给出。
+        _hist_scroll_anim_active[0] = True
+        _hist_scroll_anim_ready[0] = False
 
         ## 重新走一遍屏幕，让 hist_page_entries() 的返回值生效
         renpy.restart_interaction()
@@ -422,17 +683,39 @@ init -1 python:
         """
         viewport 算出新的 range 时被调用（由 yadjustment 的 ranged 参数转发）。
 
-        追加条目之后内容变高了 H 像素，滚动值也往上推 H 像素：原本贴着视口
-        顶端的那一条仍然贴着顶端，所以加载更早的历史不会让画面跳一下。
+        追加条目之后内容变高了 H 像素，把滚动值在短时间内平滑推高 H 像素，
+        让原本在视口顶部附近的那条记录顺畅地接回原位。
         """
 
+        if not _hist_pending_comp[0] and _hist_bottom_on_ranged[0]:
+            _hist_bottom_on_ranged[0] = False
+            adj._value = adj.range
+            adj.update()
+            hist_bar_sync()
+            return
+
         if not _hist_pending_comp[0]:
+            if not _hist_scroll_anim_active[0]:
+                hist_bar_sync()
             return
 
         _hist_pending_comp[0] = False
 
         added = max(adj.range - _hist_range_before[0], 0.0)
-        adj.value = adj.value + added
+        if added <= 0.0:
+            _hist_scroll_anim_active[0] = False
+            _hist_scroll_anim_ready[0] = False
+            hist_bar_sync()
+            return
+
+        _hist_scroll_anim_from[0] = adj.value
+        _hist_scroll_anim_to[0] = min(adj.value + added, adj.range)
+        _hist_scroll_anim_range_from[0] = hist_bar_adj.range
+        _hist_scroll_anim_range_to[0] = adj.range
+        _hist_scroll_anim_bar_from[0] = hist_bar_adj.value
+        _hist_scroll_anim_bar_to[0] = _hist_scroll_anim_to[0]
+        _hist_scroll_anim_started[0] = time.monotonic()
+        _hist_scroll_anim_ready[0] = True
 
     ## 全局唯一的滚动值对象。放在这里（而不是屏幕里的 default），是因为
     ## 加载更早的历史要重建屏幕，屏幕重建不该把滚动位置或滚动条重置掉。
@@ -441,6 +724,20 @@ init -1 python:
         0,
         changed=hist_tick,
         ranged=hist_page_ranged,
+    )
+
+    ## 独立显示滚动条可在分页时平滑改变滑块长度；viewport 仍使用 hist_yadj。
+    hist_bar_adj = renpy.display.behavior.Adjustment(
+        1,
+        0,
+        changed=hist_bar_changed,
+    )
+    hist_vbar = renpy.display.behavior.Bar(
+        adjustment=hist_bar_adj,
+        style="ui_hist_vbar",
+        vertical=True,
+        width=10,
+        height=796,
     )
 
     ## ---- 动作 ------------------------------------------------------------
@@ -482,6 +779,7 @@ init -1 python:
 
         def __call__(self):
             renpy.sound.play(HIST_SFX_CLOSE, channel="sound")
+            hist_stop_ticks()
             hist_reset_open()
 
             ## Return() 在菜单里是靠返回 True 结束交互的，必须把返回值往上抛，
@@ -500,11 +798,13 @@ init -1 python:
         如果给了 on_close（临时菜单里的历史栏），就只收起那一栏。
         """
 
-        def __init__(self, yadj=None, delta=-1, page=False, on_close=None):
+        def __init__(self, yadj=None, delta=-1, page=False, on_close=None,
+                     wheel=False):
             self.yadj = yadj
             self.delta = delta
             self.page = page
             self.on_close = on_close
+            self.wheel = wheel
 
         def __call__(self):
 
@@ -520,14 +820,13 @@ init -1 python:
                     return renpy.run(self.on_close)
                 return renpy.run(CloseHistory())
 
-            ## 已经在最上方还继续往上 → 把更早的历史追加进来（真加载了才响一声）
-            if self.delta < 0 and yadj.value <= 0.5 and hist_page_more():
+            ## 每个实际翻动历史页的鼠标滚轮事件只播放一次，不进入队列。
+            if self.wheel:
                 hist_play_tick()
-                return
 
-            ## 先响再滚：声音在事件进来的这一刻就排进音频队列，
-            ## 不等 adjustment 的 changed 回调（那次调用会被限频挡掉，不会响两下）
-            hist_play_tick()
+        ## 已经在最上方还继续往上 → 把更早的历史追加进来。
+            if self.delta < 0 and yadj.value <= 0.5 and hist_page_more():
+                return
 
             amount = yadj.page if self.page else yadj.step
             yadj.change(yadj.value + self.delta * amount)

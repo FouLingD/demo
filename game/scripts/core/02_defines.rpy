@@ -1003,44 +1003,44 @@ image anon hosp 08 gentle = Transform("images/cha/Anon Hospital/anon-H-08-gentle
 image anon hosp 09 confess = Transform("images/cha/Anon Hospital/anon-H-09-confess.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image anon hosp 10 tears = Transform("images/cha/Anon Hospital/anon-H-10-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 ## 2. 椎名立希（Taki）立绘差分
-image taki 01 glare = Placeholder("girl", text="椎名立希")
-image taki 02 normal_1 = Placeholder("girl", text="椎名立希")
-image taki 02 normal_2 = Placeholder("girl", text="椎名立希")
-image taki 03 sad = Placeholder("girl", text="椎名立希")
+image taki 01 glare = Transform("images/cha/Taki/Taki-glare.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 02 normal_1 = Transform("images/cha/Taki/Taki-normal-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 02 normal_2 = Transform("images/cha/Taki/Taki-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 03 sad = Transform("images/cha/Taki/Taki-sad.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 
 ## 3. 长崎素世（Soyo）立绘差分
-image soyo 01 smile = Placeholder("girl", text="长崎素世")
-image soyo 01 normal = Placeholder("girl", text="长崎素世")
+image soyo 01 smile = Transform("images/cha/Soyo/Soyo-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image soyo 01 normal = Transform("images/cha/Soyo/Soyo-normal.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 
 ## 4. 高松灯（Tomori）主视角 Side Image 头像差分（18 组情绪）
-image side tomori = "images/cha/side/Side calm.png"
-image side tomori ah = "images/cha/side/Side ah.png"
-image side tomori ah2 = "images/cha/side/Side ah2.png"
-image side tomori annoyed = "images/cha/side/Side annoyed.png"
-image side tomori awkward = "images/cha/side/Side awkward.png"
-image side tomori babble = "images/cha/side/Side babble.png"
-image side tomori babble2 = "images/cha/side/Side babble2.png"
-image side tomori bitter = "images/cha/side/Side bitter.png"
-image side tomori calm = "images/cha/side/Side calm.png"
-image side tomori concern = "images/cha/side/Side concern.png"
-image side tomori shy = "images/cha/side/Side shy.png"
-image side tomori shy2 = "images/cha/side/Side shy2.png"
-image side tomori ehh = "images/cha/side/Side ehh.png"
-image side tomori hmm = "images/cha/side/Side hmm.png"
-image side tomori pout = "images/cha/side/Side pout.png"
-image side tomori smile = "images/cha/side/Side smile.png"
-image side tomori smile2 = "images/cha/side/Side smile2.png"
-image side tomori pain = "images/cha/side/Side pain.png"
-image side tomori pain2 = "images/cha/side/Side pain2.png"
-image side tomori tears = "images/cha/side/Side tears.png"
-image side tomori tears2 = "images/cha/side/Side tears2.png"
-image side tomori surprised = "images/cha/side/Side surprised.png"
-image side tomori ramble = "images/cha/side/Side ramble.png"
-image side tomori sadaway = "images/cha/side/Side sadaway.png"
-image side tomori sullen = "images/cha/side/Side sullen.png"
-image side tomori sullen2 = "images/cha/side/Side sullen2.png"
-image side tomori soft = "images/cha/side/Side soft.png"
-image side tomori wtf = "images/cha/side/Side wtf.png"
-image side tomori hm = "images/cha/side/Side hm.png"
-image side tomori lol = "images/cha/side/Side lol.png"
-image side tomori lol2 = "images/cha/side/Side lol2.png"
+image side tomori = "images/cha/Side/Side calm.png"
+image side tomori ah = "images/cha/Side/Side ah.png"
+image side tomori ah2 = "images/cha/Side/Side ah2.png"
+image side tomori annoyed = "images/cha/Side/Side annoyed.png"
+image side tomori awkward = "images/cha/Side/Side awkward.png"
+image side tomori babble = "images/cha/Side/Side babble.png"
+image side tomori babble2 = "images/cha/Side/Side babble2.png"
+image side tomori bitter = "images/cha/Side/Side bitter.png"
+image side tomori calm = "images/cha/Side/Side calm.png"
+image side tomori concern = "images/cha/Side/Side concern.png"
+image side tomori shy = "images/cha/Side/Side shy.png"
+image side tomori shy2 = "images/cha/Side/Side shy2.png"
+image side tomori ehh = "images/cha/Side/Side ehh.png"
+image side tomori hmm = "images/cha/Side/Side hmm.png"
+image side tomori pout = "images/cha/Side/Side pout.png"
+image side tomori smile = "images/cha/Side/Side smile.png"
+image side tomori smile2 = "images/cha/Side/Side smile2.png"
+image side tomori pain = "images/cha/Side/Side pain.png"
+image side tomori pain2 = "images/cha/Side/Side pain2.png"
+image side tomori tears = "images/cha/Side/Side tears.png"
+image side tomori tears2 = "images/cha/Side/Side tears2.png"
+image side tomori surprised = "images/cha/Side/Side surprised.png"
+image side tomori ramble = "images/cha/Side/Side ramble.png"
+image side tomori sadaway = "images/cha/Side/Side sadaway.png"
+image side tomori sullen = "images/cha/Side/Side sullen.png"
+image side tomori sullen2 = "images/cha/Side/Side sullen2.png"
+image side tomori soft = "images/cha/Side/Side soft.png"
+image side tomori wtf = "images/cha/Side/Side wtf.png"
+image side tomori hm = "images/cha/Side/Side hm.png"
+image side tomori lol = "images/cha/Side/Side lol.png"
+image side tomori lol2 = "images/cha/Side/Side lol2.png"

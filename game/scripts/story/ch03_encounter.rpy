@@ -6,6 +6,7 @@
 
 label ch03_encounter:
     $ current_chapter = 3
+    $ hist_chapter_begin()
 
     # 一开始先是全黑与环境音
     scene black

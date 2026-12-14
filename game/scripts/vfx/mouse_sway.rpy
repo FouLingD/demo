@@ -57,6 +57,7 @@ init python:
 
     ## 调试用：设成 (nx, ny)（各 -1..1）可以强制鼠标位置，方便截图比对。
     _SWAY_OVERRIDE = None
+    _SWAY_PAUSED = [False]
 
     def _mouse_norm():
         """返回鼠标相对屏幕中心的归一化位置，-1 最左/最上，+1 最右/最下。"""
@@ -96,6 +97,13 @@ init python:
             return (1.0 - self.edge) * shaped + self.edge * t
 
         def __call__(self, trans, st, at):
+            if _SWAY_PAUSED[0]:
+                ## 保留当前偏移并继续低频回调；菜单期间不追随鼠标，关闭后可立即恢复。
+                self.t = time.time()
+                trans.xoffset = int(round(self.x))
+                trans.yoffset = self.base_y + int(round(self.y))
+                return 0.05
+
             if not persistent.mouse_sway:
                 self.x = self.y = 0.0
                 trans.xoffset = 0
@@ -190,6 +198,32 @@ init python:
                          -UI_SWAY_Y * UI_FRONT_SIGN * UI_BACK_RATIO,
                          curve=UI_CURVE, edge=UI_CURVE_EDGE,
                          stiff=UI_STIFF, damp=UI_DAMP)
+
+    def mouse_sway_pause():
+        """菜单显示期间冻结背景、立绘与对话 UI 的鼠标视差。"""
+
+        if _SWAY_PAUSED[0]:
+            return
+
+        _SWAY_PAUSED[0] = True
+        now = time.time()
+
+        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back):
+            sway.vx = 0.0
+            sway.vy = 0.0
+            sway.t = now
+
+    def mouse_sway_resume():
+        """菜单关闭后恢复鼠标视差。"""
+
+        if not _SWAY_PAUSED[0]:
+            return
+
+        _SWAY_PAUSED[0] = False
+        now = time.time()
+
+        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back):
+            sway.t = now
 
 
 transform bg_parallax:

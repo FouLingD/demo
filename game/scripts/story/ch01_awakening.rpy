@@ -5,6 +5,7 @@
 
 label ch01_awakening:
     $ current_chapter = 1
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # --------------------------------------------------------------------------
@@ -154,18 +155,19 @@ label ch01_awakening:
     extend "又是拿手电筒照瞳孔又是抽管子的，{w=0.1}{nw}"
     extend "未免也太不讲礼貌了吧？"
 
-    tomori calm "我还活着。{w=0.1}{nw}"
-    extend "我当然会这样想。"
+    tomori calm "我还活着。"
+    tomori calm "我当然会这样想。"
 
-    tomori calm "一切都会重新开始，{w=0.1}{nw}"
-    extend "我会在这里呆上一段时间，直到医生认为我完全康复。"
+    tomori calm "一切都会重新开始。"
+    tomori calm "我会在这里呆上一段时间，直到医生认为我完全康复。"
 
-    tomori calm "我会再次出院，{w=0.1}{nw}"
-    extend "再次看到东京都的大街小巷、它的广场、车站、在路上上学放学的学生。"
+    tomori calm "我会再次出院。"
+    tomori calm "再次看到东京都的大街小巷、它的广场、车站、在路上上学放学的学生。"
 
-    tomori sadaway "接着我也会继续重新开始，我会继续，过着一种充满耻辱的生活。{w=0.1}{nw}"
-    extend "{alpha=0.6}那种对我而言{/alpha}，{w=0.1}{nw}"
-    extend "{alpha=0.4}从来就不可捉摸的人类的生活。{/alpha}"
+    tomori sadaway "接着我也会继续重新开始。"
+    tomori sadaway "我会继续，过着一种充满耻辱的生活。"
+    tomori sadaway "{alpha=0.6}那种对我而言{/alpha}，"
+    tomori sadaway "{alpha=0.4}从来就不可捉摸的人类的生活。{/alpha}"
 
     doctor "高松同学，{w=0.4}右手不要用力，针头会鼓包的。"
 

@@ -16,10 +16,9 @@ init -1 python:
     renpy.music.register_channel("ambient_sfx", mixer="sfx", loop=False)
 
     # UI 界面音效通道（历史页滚动打字声等）。
-    # 与 blip 分开：翻历史时不会打断对话框正在循环的打字机拨片。
-    # 用了 3 个通道轮转（见 07_history_fx.rpy 的 HIST_TICK_CHANNELS）：
-    # 一次快速连滚里相邻两声落在不同通道上，就不会后一声把前一声掐掉。
+    # 与 blip 分开；历史页每次鼠标滚轮事件在此直接播放一声。
     renpy.music.register_channel("ui_tick_0", mixer="sfx", loop=False)
+    # 旧版轮转通道保留注册，避免已有脚本或存档依赖。
     renpy.music.register_channel("ui_tick_1", mixer="sfx", loop=False)
     renpy.music.register_channel("ui_tick_2", mixer="sfx", loop=False)
 

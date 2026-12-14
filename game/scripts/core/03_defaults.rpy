@@ -3,6 +3,9 @@
 
 default current_chapter = 1
 default player_route = "main"
+default hist_page_cache = []
+default hist_page_chapter = None
+default hist_page_cache_version = 0
 
 # 情感与互动状态
 default tomori_hope_value = 10

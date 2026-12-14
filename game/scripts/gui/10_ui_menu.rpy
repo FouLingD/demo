@@ -244,6 +244,9 @@ init python:
                 ui_close(ui_store, "page" if ui_store["page"] else "menu")
             return
 
+        ## 从按键开始就冻结游戏场景的视差，避免截图和菜单入场时背景继续漂移。
+        mouse_sway_pause()
+
         job = ui_find_say()
 
         ## 打字机拨片是循环播的，进了菜单要先掐掉，否则会一直响
@@ -1038,6 +1041,17 @@ style ui_hist_text is text:
     color "#262626"
     line_spacing 5
 
+style ui_hist_vbar is vbar:
+    bar_vertical True
+    bar_invert True
+    bar_resizing True
+    xsize 10
+    base_bar Solid("#e0e0e0")
+    fore_bar Solid("#e0e0e0")
+    aft_bar Solid("#e0e0e0")
+    thumb Solid("#8f8f8f")
+    unscrollable "hide"
+
 
 ################################################################################
 ## 菜单主体
@@ -1770,10 +1784,12 @@ screen ui_confirm_dialog(message, yes_action, no_action=None):
 ## 历史列表主体（临时菜单右侧、以及游戏内直接唤出的历史页共用）
 screen ui_history_body():
 
-    ## 只有最近若干条会被排版（HIST_LOAD_FIRST 条），往上翻到顶再追加。
-    ## 一次排完 250 条的话首帧要 0.6 秒，按 ↑ 之后要等这么久页面才看得见。
+    ## 首屏排本章最近 15 条；往上翻到顶再追加更早的 15 条。
     $ _ui_entries = hist_page_entries()
-    $ _ui_base = len(_history_list) - len(_ui_entries)
+    $ _ui_base = len(hist_page_cache) - len(_ui_entries)
+
+    if hist_scroll_anim_running():
+        timer 0.016 repeat True action Function(hist_scroll_anim_tick)
 
     text "历史文本":
         style "ui_pane_title"
@@ -1792,17 +1808,10 @@ screen ui_history_body():
     viewport:
         yadjustment hist_yadj
         draggable True
-        scrollbars "vertical"
-        side_yfill True
         xpos UI_PAD
         ypos (UI_BODY_Y + 8)
         xsize 1400
         ysize 796
-
-        ## 滚动条用中性灰，别用模板自带的褐色主题条
-        vscrollbar_xsize 10
-        vscrollbar_base_bar Solid("#e0e0e0")
-        vscrollbar_thumb Solid("#8f8f8f")
 
         vbox:
             spacing 12
@@ -1834,14 +1843,14 @@ screen ui_history_body():
 
                                     frame:
                                         style "ui_hist_chip_fill"
-                                        text (_h.who or "旁白"):
+                                        text _h["who"]:
                                             style "ui_hist_name"
 
                                 text ("第 %03d 条" % (_ui_base + _i + 1)):
                                     style "ui_hist_meta"
                                     yalign 0.5
 
-                            text renpy.filter_text_tags(_h.what, allow=gui.history_allow_tags):
+                            text _h["display_what"]:
                                 substitute False
                                 style "ui_hist_text"
                                 xsize 1280
@@ -1850,6 +1859,9 @@ screen ui_history_body():
                 text "还没有任何对话记录。":
                     style "ui_hint_text"
                     color "#c8c8c8"
+
+    ## 独立滚动条可在加载更早记录时平滑改变滑块长度和位置。
+    add hist_vbar xpos (UI_PAD + 1390) ypos (UI_BODY_Y + 8)
 
     text "↑↓ / 滚轮 / PgUp·PgDn 翻阅　·　贴底继续往下 或 右键、空格、ESC 返回":
         style "ui_hint_text"
@@ -1908,7 +1920,12 @@ screen ui_game_menu(start_page=None, start_ptab="display"):
     tag menu
 
     ## ESC 打开时响唤醒音；快捷菜单按钮打开时点击音已经响过，跳过这一声
-    on "show" action [Function(ui_reset_state, start_page, start_ptab), Function(ui_menu_shown)]
+    on "show" action [
+        Function(mouse_sway_pause),
+        Function(ui_reset_state, start_page, start_ptab),
+        Function(ui_menu_shown),
+    ]
+    on "hide" action Function(mouse_sway_resume)
 
     use ui_menu("game", start_page, start_ptab)
 

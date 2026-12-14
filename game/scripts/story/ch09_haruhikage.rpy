@@ -6,6 +6,7 @@
 
 label ch09_haruhikage:
     $ current_chapter = 9
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # ==========================================

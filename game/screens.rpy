@@ -1058,8 +1058,7 @@ screen history():
     ## Avoid predicting this screen, as it can be very large.
     predict False
 
-    ## 历史页自己的滚动条：滚动值一变就响一声打字机（见 07_history_fx.rpy）。
-    ## 滚轮、方向键、PgUp/PgDn、拖动滚动条都走这同一个回调。
+    ## 鼠标滚轮专用按键单独处理并播放一声；键盘和拖动不播放翻页音效。
     ## 这个滚动值对象是全局的（为了加载更早历史时屏幕重建不丢位置），
     ## 所以这里不再用 default 声明，直接引用 hist_yadj。
 
@@ -1076,14 +1075,18 @@ screen history():
     key "K_SPACE" action CloseHistory()
     key "game_menu" action CloseHistory()
 
-    ## 滚动：滚轮、↑↓、PgUp/PgDn（长按连续触发）
+    ## 鼠标滚轮：每个滚轮事件直接播放一声，不排队。
+    key "mousedown_4" action HistoryScroll(hist_yadj, -1, wheel=True)
+    key "mousedown_5" action HistoryScroll(hist_yadj, 1, wheel=True)
+
+    ## 键盘翻页不播放滚轮音效。
     key "hist_up" action HistoryScroll(hist_yadj, -1)
     key "hist_down" action HistoryScroll(hist_yadj, 1)
     key "hist_pageup" action HistoryScroll(hist_yadj, -1, page=True)
     key "hist_pagedown" action HistoryScroll(hist_yadj, 1, page=True)
 
     ## 版面在 10_ui_menu.rpy 里：黑色遮罩 + 右侧面板从右滑出 + 历史卡片列表。
-    ## 滚动值 hist_yadj、分片加载、音效限频、BGM 闪避全部沿用 07_history_fx.rpy。
+    ## 滚动值 hist_yadj、分片加载、滚轮音效、BGM 闪避全部沿用 07_history_fx.rpy。
     use ui_history_panel
 
 ## 历史界面的排版全部写在 ui_history_body() 里，故不再保留模板里的

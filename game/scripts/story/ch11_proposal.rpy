@@ -6,6 +6,7 @@
 
 label ch11_proposal:
     $ current_chapter = 11
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # ==========================================
@@ -35,9 +36,11 @@ label ch11_proposal:
     extend "\n和你在一起就没有那种感觉。"
 
     show anon hosp 01 smug at standee_nod
-    anon "你真是个坏孩子。不过我会好好照顾你的。{w=0.2}{nw}"
+    anon "你真是个坏孩子。不过我会好好照顾你的。{w=0.2}"
     show anon hosp 09 confess at standee_step_in
-    extend "\n你不明白自己遇到了一个多好的妻子。但我不在乎，我会把你带到她们谁也无法抓捕你的地方，那样我们就会过上幸福的生活了。"
+    anon "你不明白自己遇到了一个多好的妻子。"
+    anon "但我不在乎，我会把你带到她们谁也无法抓捕你的地方。"
+    anon "那样我们就会过上幸福的生活了。"
 
     tomori soft "让我们去那里吧。"
     show anon hosp 08 gentle at standee_nod
@@ -133,8 +136,11 @@ label ch11_proposal:
     scene bg white with dissolve
     nvl clear
 
-    vn_black "我忽然意识到，无论是立希、千早还是我，我们都在使用二手词汇生活。"
-    vn_black "用别人用过的词，表达别人感受过的痛苦，甚至连我们所经历的心碎、告别与爱，也像是从别人那里借来的。"
+    vn_black "在那一瞬间，我忽然意识到："
+    vn_black "无论是立希、千早还是我，我们都在使用二手词汇生活。"
+    vn_black "用别人用过的词，表达别人感受过的痛苦。"
+    vn_black "甚至连我们所经历的心碎、背叛与爱，"
+    vn_black "也全都是二手的。"
     vn_black "过去那支乐队早就在那个暴雨天散开了。我们站在淋湿的台阶上，两手空空，试图用剩下的零碎物件拼凑出自己的日子。"
     vn_black "时间仿佛不再是向前的洪流，而是一座安静的旧货市场——我们在里面翻找着旧唱片、旧吉他、磨毛了边的歌词本和别人穿剩下的白婚纱。"
     vn_black "我们以为自己在开始一段全新的生活，可在第一个音符弹响时，空气里回荡的依然是昨天的回音。"
@@ -244,7 +250,9 @@ label ch11_proposal:
 
     tomori ah "我看着她，大脑变得晕头转向的。{w=0.2}{nw}"
     extend "两步之前还显而易见的事，现在却成了谜。似乎有太多的东西正在滑落，滑落，滑落，滑落——以前的乐队、学校的名字、刚才哭过的理由，全都从指缝里溜走了。{w=0.2}{nw}"
-    tomori smile "但唯独胸口那种感觉一点都没有减弱。那些不断形成的空缺地方并不会空置太久，因为那种温暖、美好的感觉会立刻涌进来，将它们填得满满当当。"
+    tomori smile "但唯独胸口那种感觉一点都没有减弱。"
+    tomori smile "那些不断形成的空白区域并不会空置太久，"
+    tomori smile "因为那种温暖、美好的感觉会立刻涌进来，将它们填得满满当当。"
 
     show anon hosp 08 gentle at center_standee with dissolve
     "我歪过头，认真地问她："
@@ -320,7 +328,10 @@ label ch11_proposal:
 
     tomori calm "没有。忘在房间里了。{w=0.2}"
     tomori calm "不过我不需要歌词本。纸和笔没那么重要，它们只是载体。{w=0.2}"
-    tomori calm "当淹没我的情感如此强烈时，我确信，就算没有麦克风，就算没有音箱，我的声音也能击穿大气层，抵达终点。"
+    "雨声砸在海面上，千早没有催促，只安静地等着我抬起头。"
+    tomori calm "当淹没我的情感如此强烈时，我确信，"
+    tomori calm "就算没有麦克风，就算没有音箱，"
+    tomori calm "我的声音也能击穿大气层，抵达终点。"
 
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.6}说得对！本小姐也没有带吉他，但我的手还记得所有的和弦！{/cps}{w=0.1}{nw}"
@@ -458,9 +469,9 @@ label ch11_proposal:
     anon "抓紧我。别松手。"
     tomori smile "不松手。一辈子。"
     show anon hosp 09 confess at standee_step_in
-    anon "小灯，我爱你。"
-    tomori soft "我喜欢您。{w=0.2}{nw}"
-    extend "我也爱您，只爱您一个。"
+    anon "灯，我爱你。"
+    tomori soft "我也爱你。{w=0.2}{nw}"
+    extend "只爱你一个。"
 
     hide anon with slow_dissolve
     "白光吞没了我们的脚踝，{w=0.15}{nw}"

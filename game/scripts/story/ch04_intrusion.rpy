@@ -6,6 +6,7 @@
 
 label ch04_intrusion:
     $ current_chapter = 4
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # 阴天病房，爱音的越界闯入（hospital_bed_01_blue）

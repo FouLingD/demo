@@ -6,6 +6,7 @@
 
 label ch06_verdict:
     $ current_chapter = 6
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # 1. 四点四十阴天病房：被摇醒与细碎无助的对话（海明威式留白）

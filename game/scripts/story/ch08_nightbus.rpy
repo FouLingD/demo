@@ -6,6 +6,7 @@
 
 label ch08_nightbus:
     $ current_chapter = 8
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # ==========================================

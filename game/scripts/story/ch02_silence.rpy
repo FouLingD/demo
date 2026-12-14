@@ -6,6 +6,7 @@
 
 label ch02_silence:
     $ current_chapter = 2
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # 五楼单人病房，医院环境音与沉郁音乐（hospital_bed_01_blue）
@@ -34,8 +35,9 @@ label ch02_silence:
 
     tomori calm "周围的人都在劝我活下去，医生向我解释各种药物的作用，护士轻声哄我进食。"
 
-    tomori calm "但是，他们根本就不明白。{w=0.1}{nw}"
-    extend "我并不是在同某个具体的人作对，我也不是在冲什么人发脾气，借此来缓和本来就不存在的女女情谊。"
+    tomori calm "但是，他们根本就不明白。"
+    tomori calm "我并不是在同某个具体的人作对。"
+    tomori calm "我也不是在冲什么人发脾气，借此来缓和本来就不存在的女女情谊。"
 
     tomori sadaway "如果要发脾气，感到委屈了，我多可以有其他方式来排解。{w=0.1}{nw}"
     extend "比如摔碎什么东西，{w=0.1}{nw}"
@@ -44,8 +46,11 @@ label ch02_silence:
     tomori hm "灯管亮得晃眼，把我弄得昏昏沉沉的。{w=0.1}{nw}"
     extend "那些委屈现在只是别人的，而我只想在这张病床上耗尽最后一点力气，和接下来可能的一切说一声无声的再也不见。"
 
-    tomori calm "有时候我长时间发空。我没有身份。{w=0.1}{nw}"
-    extend "一开始会让人感到害怕。后来会变成一种幸福。仿佛我说话的时候我已经不在了。"
+    tomori calm "有时候我长时间感到空虚。"
+    tomori calm "我没有身份。"
+    tomori calm "一开始会让人感到害怕。"
+    tomori calm "后来会变成一种幸福。"
+    tomori calm "仿佛我说话的时候，我已经不在了。"
 
     nurse "医生说你今天的血糖指标又降了，胃一直空着会出问题的。"
     nurse "哪怕……{w=0.4}喝两口牛奶呢？"
@@ -334,8 +339,8 @@ label ch02_silence:
     mutsumi "……{w=0.4}对不起。"
 
     voice "audio/voice/vo_tomori_02_01.ogg"
-    tomori sadaway "那个……{w=0.4}睦不用道歉的。{w=0.1}{nw}"
-    extend "跳下去是我自己的决定。"
+    tomori sadaway "那个……睦不用道歉的。"
+    tomori sadaway "跳下去是我自己的决定。"
 
     play sound sfx_bell
     nurse "探视时间已经过了哦。"

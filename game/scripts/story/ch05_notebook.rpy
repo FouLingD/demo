@@ -6,6 +6,7 @@
 
 label ch05_notebook:
     $ current_chapter = 5
+    $ hist_chapter_begin()
     $ quick_menu = True
 
     # 医院活动室，雨后黄昏（hospital_interior_01_blue）

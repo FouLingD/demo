@@ -57,11 +57,9 @@ init -100 python:
     _bind("roll_forward", "mousedown_5", add=False)
     _bind("dismiss", "mousedown_5")
 
-    ## 7) 历史记录页内部的滚动键位。这里用 anyrepeat，长按会连续触发，
-    ##    配合滚动音效就是打字机连续敲击的效果。
-    _bind("hist_up", "mousedown_4")
+    ## 7) 历史页键盘滚动键位。鼠标滚轮在 history screen 单独处理，
+    ##    以便每次滚轮事件只发一声、不让键盘和拖动触发音效。
     _bind("hist_up", "anyrepeat_K_UP")
-    _bind("hist_down", "mousedown_5")
     _bind("hist_down", "anyrepeat_K_DOWN")
     _bind("hist_pageup", "anyrepeat_K_PAGEUP")
     _bind("hist_pageup", "anyrepeat_KP_PAGEUP")
