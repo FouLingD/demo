@@ -1,4 +1,4 @@
-﻿## 02_defines.rpy - 角色声明、立绘映射、头像（Side Image）、传说之下拨片音效回调与转场
+## 02_defines.rpy - 角色声明、立绘映射、头像（Side Image）、传说之下拨片音效回调与转场
 ## 严格对标 Lemma Soft 规范与 01_renpy_basic_style_guide.md
 
 ## 立绘统一尺寸：原始 PNG 是 3000x4000，直接上屏会把整个画面撑满。
@@ -24,7 +24,47 @@ init python:
     if not hasattr(store, "_blip_sound"):
         store._blip_sound = None
 
-    def make_blip_callback(blip_sound):
+    ## 立绘嘴型差分：每对 (闭嘴属性, 张嘴属性)，说话者切张嘴，其余立绘一律闭嘴。
+    ## 只切换同一表情内部的嘴型差分；没有嘴型差分的表情保持原样（神态/情绪优先）。
+    ## 注：soyo 的 smile↔normal 按闭嘴/张嘴处理（用户确认）：不说话 smile，说话 normal。
+    _MOUTH_PAIRS = {
+        "anon": [
+            (("hosp", "03", "curious_2"), ("hosp", "03", "curious_3")),
+            (("hosp", "05", "annoyed_2"), ("hosp", "05", "annoyed_1")),
+            (("hosp", "07", "normal_1"), ("hosp", "07", "normal_2")),
+            (("hosp", "07", "normal_1"), ("hosp", "07", "normal_3")),
+        ],
+        "taki": [
+            (("01", "glare"), ("01", "glare_2")),
+            (("01", "glare_1"), ("01", "glare_2")),
+            (("02", "normal_1"), ("02", "normal_2")),
+        ],
+        "soyo": [
+            (("01", "smile"), ("01", "normal")),
+        ],
+    }
+
+    def _mouth_sync(speaker_tag=None):
+        """
+        按当前说话者切换场上立绘的嘴型差分。
+        只用 renpy.show 替换属性：at_list 为空且 zorder=None，既保留正在运行的
+        transform（聚焦/退焦、zorder 都不受影响），也不会重播 ATL。
+        """
+        for tag, pairs in _MOUTH_PAIRS.items():
+            attrs = renpy.get_attributes(tag)
+            if not attrs:
+                continue
+            current = frozenset(attrs)
+            new = None
+            for closed, opened in pairs:
+                if current == frozenset(closed) or current == frozenset(opened):
+                    new = opened if tag == speaker_tag else closed
+                    break
+            if new is None or current == frozenset(new):
+                continue
+            renpy.show(" ".join((tag,) + new))
+
+    def make_blip_callback(blip_sound, mouth_tag=None):
         def _blip_cb(event, interact=True, **kwargs):
             if not interact:
                 return
@@ -32,20 +72,25 @@ init python:
                 store._blip_typing = True
                 store._blip_sound = blip_sound
                 renpy.sound.play(blip_sound, channel="blip", loop=True)
+                _mouth_sync(mouth_tag)
             elif event in ("slow_done", "end"):
                 store._blip_typing = False
                 renpy.sound.stop(channel="blip")
+                if event == "end":
+                    _mouth_sync(None)
         return _blip_cb
 
     blip_cb_tomori = make_blip_callback("audio/sfx/blip_tomori.ogg")
-    blip_cb_anon = make_blip_callback("audio/sfx/blip_anon.ogg")
-    blip_cb_soyo = make_blip_callback("audio/sfx/blip_soyo.ogg")
+    blip_cb_anon = make_blip_callback("audio/sfx/blip_anon.ogg", "anon")
+    blip_cb_soyo = make_blip_callback("audio/sfx/blip_soyo.ogg", "soyo")
     blip_cb_sakiko = make_blip_callback("audio/sfx/blip_sakiko.ogg")
-    blip_cb_taki = make_blip_callback("audio/sfx/blip_default.ogg")
+    blip_cb_taki = make_blip_callback("audio/sfx/blip_default.ogg", "taki")
     blip_cb_mutsumi = make_blip_callback("audio/sfx/blip_default.ogg")
     blip_cb_doctor = make_blip_callback("audio/sfx/blip_default.ogg")
     blip_cb_nurse = make_blip_callback("audio/sfx/blip_default.ogg")
     blip_cb_default = make_blip_callback("audio/sfx/blip_default.ogg")
+    # 声线是 anon 但不代表千早爱音本人（未知角色/粉发少女），不驱动 anon 立绘张嘴
+    blip_cb_anon_voice = make_blip_callback("audio/sfx/blip_anon.ogg")
 
 ## 角色定义 ####################################################################
 
@@ -145,8 +190,8 @@ define father = Character("灯的父亲", who_color="#000000", what_color="#0000
 define grandpa = Character("老爷爷", who_color="#000000", what_color="#000000", callback=blip_cb_default, what_prefix="“", what_suffix="”")
 
 # 未知角色阶段过渡
-define unknown = Character("？？？", who_color="#000000", what_color="#000000", callback=blip_cb_anon, what_prefix="“", what_suffix="”")
-define pink_girl = Character("粉发少女", who_color="#000000", what_color="#000000", callback=blip_cb_anon, what_prefix="“", what_suffix="”")
+define unknown = Character("？？？", who_color="#000000", what_color="#000000", callback=blip_cb_anon_voice, what_prefix="“", what_suffix="”")
+define pink_girl = Character("粉发少女", who_color="#000000", what_color="#000000", callback=blip_cb_anon_voice, what_prefix="“", what_suffix="”")
 
 ## NVL 全屏小说模式专属角色（纯黑/纯白背景，优雅留白，不显底部对话底框）
 define vn_white = Character(
@@ -262,43 +307,47 @@ image standee_block_soyo = Composite(
 )
 
 # 站位与镜头焦点动态流转变换
+# 双人同框开场：两人一开始都是未激活态（加深、落下）
 transform standee_duo_init_left:
     xalign 0.22
     yalign 0.0
-    yoffset -50
-    zoom 1.0
+    yoffset -15
+    zoom 0.98
     alpha 1.0
-    matrixcolor BrightnessMatrix(0.0)
+    matrixcolor BrightnessMatrix(-0.22)
 
 transform standee_duo_init_right:
     xalign 0.78
     yalign 0.0
-    yoffset -50
-    zoom 1.0
+    yoffset -15
+    zoom 0.98
     alpha 1.0
-    matrixcolor BrightnessMatrix(0.0)
+    matrixcolor BrightnessMatrix(-0.22)
 
-# 视线/镜头平移至左侧角色（左说话居中高亮，右侧避让暗淡）
+# 对话轮替：说话的立绘略微抬高提亮，不说话的立绘回落并压暗（站位不动、保持不透明）
 transform focus_standee_left(d=0.55):
-    warp ease_in_out_cubic d xalign 0.36 zoom 1.04 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
+    xalign 0.22
+    warp ease_in_out_cubic d yoffset -95 zoom 1.02 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
 
 transform unfocus_standee_right(d=0.55):
-    warp ease_in_out_cubic d xalign 0.86 zoom 0.94 alpha 0.55 matrixcolor BrightnessMatrix(-0.22)
+    xalign 0.78
+    warp ease_in_out_cubic d yoffset -15 zoom 0.98 alpha 1.0 matrixcolor BrightnessMatrix(-0.22)
 
-# 视线/镜头平移至右侧角色（右说话居中高亮，左侧避让暗淡）
 transform focus_standee_right(d=0.55):
-    warp ease_in_out_cubic d xalign 0.64 zoom 1.04 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
+    xalign 0.78
+    warp ease_in_out_cubic d yoffset -95 zoom 1.02 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
 
 transform unfocus_standee_left(d=0.55):
-    warp ease_in_out_cubic d xalign 0.14 zoom 0.94 alpha 0.55 matrixcolor BrightnessMatrix(-0.22)
+    xalign 0.22
+    warp ease_in_out_cubic d yoffset -15 zoom 0.98 alpha 1.0 matrixcolor BrightnessMatrix(-0.22)
 
-# 左侧迫近质问
+# 左侧迫近质问（上前者略高于对方、略大于对方）
 transform standee_left_press(d=0.45):
-    warp ease_out_quart d xalign 0.44 zoom 1.10 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
+    warp ease_out_quart d xalign 0.44 yoffset -105 zoom 1.10 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
 
-# 右侧厉声喝止
+# 右侧厉声喝止（比左侧上前者再略高一点、略大一点）
 transform standee_right_burst(d=0.35):
-    warp ease_out_quart d xalign 0.66 zoom 1.08 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
+    warp ease_out_quart d xalign 0.66 yoffset -122 zoom 1.12 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
 
 ## 第三章与单人叙事角色站位与动效 (基于 easings.net 非线性曲线，固定坐标锚点) ##############
 transform anon_center:
@@ -405,7 +454,8 @@ transform waking_camera_intro:
     rotate_pad False
     anchor (0.5, 0.5)
     pos (0.5, 0.5)
-    zoom 1.05
+    # 旋转 -3° 时若要完全盖住 16:9 画面，理论上至少需要约 1.092 倍；在原来 1.05 的基础上再放大 10%（1.05*1.10）
+    zoom 1.155
     rotate -3.0
     # 阶段一：初醒时完全模糊 (50.0 彻底失焦，仅能隐约感知大片粉色色块)
     blur 50.0
@@ -430,7 +480,7 @@ transform waking_tilt_blur:
     rotate_pad False
     anchor (0.5, 0.5)
     pos (0.5, 0.5)
-    zoom 1.05
+    zoom 1.155
     rotate -3.0
     blur 10.0
     block:
@@ -1003,7 +1053,9 @@ image anon hosp 08 gentle = Transform("images/cha/Anon Hospital/anon-H-08-gentle
 image anon hosp 09 confess = Transform("images/cha/Anon Hospital/anon-H-09-confess.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image anon hosp 10 tears = Transform("images/cha/Anon Hospital/anon-H-10-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 ## 2. 椎名立希（Taki）立绘差分
-image taki 01 glare = Transform("images/cha/Taki/Taki-glare.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 01 glare = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 01 glare_1 = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 01 glare_2 = Transform("images/cha/Taki/Taki-glare-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image taki 02 normal_1 = Transform("images/cha/Taki/Taki-normal-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image taki 02 normal_2 = Transform("images/cha/Taki/Taki-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image taki 03 sad = Transform("images/cha/Taki/Taki-sad.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)

@@ -255,10 +255,11 @@ label ch08_nightbus:
     stop bgs
     stop sound
     scene bg restaurant_01_blue
-    show anon hosp 03 curious_2 at unfocus_standee_right
-    show taki 01 glare at standee_duo_init_left, focus_standee_left(0.0)
+    show anon hosp 03 curious_2 at standee_duo_init_right
+    show taki 01 glare at standee_duo_init_left
     play sound sfx_strike volume 0.55
 
+    show taki 01 glare at focus_standee_left
     taki "……灯？"
 
     $ renpy.pause(0.8, hard=True)
@@ -299,7 +300,7 @@ label ch08_nightbus:
 
     tomori sadaway "对不起。"
 
-    show taki 01 glare at standee_left_press
+    show taki 01 glare at standee_left_press zorder 2
     taki "为什么是你道歉？{w=0.15}{nw}"
     extend "\n那天在练习室，说了重话的人是我。擅自发火的人也是我。"
 
@@ -315,14 +316,14 @@ label ch08_nightbus:
     extend "\n宽大的防风夹克袖口往上滑了一截，露出了底下还没有剪掉的医院塑料手环，还有里头条纹病号服的领口。"
 
     play sound sfx_table_slam
-    show taki 01 glare at standee_left_press, standee_shake_h
+    show taki 01 glare at standee_left_press, standee_shake_h zorder 2
     taki "{cps=*1.5}……你这手环是怎么回事？{/cps}{w=0.15}{nw}"
     extend "\n{cps=*1.6}你不是应该还在五楼住院吗？！{/cps}" with shake_h
 
     play sound sfx_clothes_rustle
     "立希脸一沉，一把搁下托盘，伸手就要来抓我的手腕。{w=0.15}{nw}"
-    show anon hosp 02 boast at standee_right_burst
-    show taki 01 glare at unfocus_standee_left
+    show anon hosp 02 boast at standee_right_burst zorder 3
+    show taki 01 glare at unfocus_standee_left zorder 0
     extend "\n爱音眼疾手快地一步跨到桌前，抓起卡座上的小企鹅玩偶塞进我怀里，把我的手挡在身后，笑嘻嘻地打断她："
 
     anon "{cps=*1.6}哎呀，那是刚才三楼游乐场套票送的入场手环啦！{/cps}{w=0.1}{nw}"
@@ -365,6 +366,7 @@ label ch08_nightbus:
     extend "\n她端着她的杏仁豆腐和熊猫饮料走了，走之前对我说了一句话。"
 
     show taki 02 normal_1 at focus_standee_left
+    show anon hosp 01 smug at unfocus_standee_right
     taki "在学校遇到的话，打个招呼也没关系。"
 
     tomori soft "……嗯。"

@@ -1,4 +1,4 @@
-﻿## ch02_silence.rpy - 第二章：无风的走廊与静止的尘埃
+## ch02_silence.rpy - 第二章：无风的走廊与静止的尘埃
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_bed_01_blue / corridor_01_blue
 ## 立绘规范：taki 01 glare / taki 02 normal_1 / soyo 01 smile / soyo 01 normal
@@ -161,45 +161,64 @@ label ch02_silence:
     play sound sfx_door_slide
     play music bgm_daily fadein 2.0 loop
 
-    show taki 02 normal_1 at left_standee
-    show soyo 01 smile at right_standee
+    show taki 02 normal_1 at standee_duo_init_left
+    show soyo 01 smile at standee_duo_init_right
     with dissolve
 
+    show taki 02 normal_1 at focus_standee_left
     taki "……{w=0.4}灯。"
 
     tomori ah "啊！{w=0.1}{nw}"
     extend "她们来了。我才注意到走廊的声儿。似乎方才就有了，只是我没注意。"
 
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "打扰了……{w=0.4}"
     tomori smile "没事。{w=0.4}正好我也没干什么。"
 
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "……{w=0.4}这房间还挺大。"
     taki "切……{w=0.4}五楼只有这一间是单人的吧？"
     tomori calm "那个……{w=0.4}不知道。"
 
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "那个……{w=0.4}我们在楼下问了护士台，{w=0.3}护士说在最里面这间。"
     soyo "电梯今天好像在检修，{w=0.3}我们走楼梯上来的。"
     soyo "有点热呢，{w=0.3}外面的风停了。"
 
     tomori calm "雨已经停了吗？"
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "哈？{w=0.4}今天早上就停了，{w=0.4}你该不会刚醒没多久吧？"
 
     tomori calm "换做平常，我早就会说，我已经醒了很长时间了。或者，我才不会睡那么长时间。{w=0.1}{nw}"
     extend "但是即使是解释的话，也不可能会冰释前嫌对吗？所以，还不如节省点力气，在床上多蜷缩一会。"
 
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "灯不想说话，{w=0.4}让她安静一会吧。"
     "爽世在一旁帮腔。她注意到了只能打开一个窄缝的窗户。"
 
     soyo "哎呀……{w=0.4}这窗户怎么只开这么一点？{w=0.4}房间里有点闷呢。"
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "切……{w=0.4}医院为了安全吧。"
     taki "高层病房都这样。"
 
     "素世把抱在怀里的花拿在手上，向前伸出。"
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "那个……{w=0.4}花店的阿姨说百合花开得最久了。"
     "她的头偏向立希那儿去。"
     soyo "其实……{w=0.4}本来立希想买向日葵的。"
     soyo "不过……{w=0.4}这个季节的向日葵不太新鲜，{w=0.3}叶子都发黑了。"
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "嘛……{w=0.4}向日葵颜色亮一点。"
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "不过……{w=0.4}病房里放太刺眼的颜色不太好吧？"
     soyo "白色的比较柔和，让人心情平静。"
     soyo "对吧，灯？"
@@ -211,6 +230,8 @@ label ch02_silence:
     extend "她们不再争论花的颜色了。也许是因为累了，也许是因为她们突然意识到，无论放什么花，这个房间都不会有任何改变。"
 
     "素世把花给安放到床头的花瓶里。这时，立希把一直拿在手上的袋子抬了起来。"
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "顺路在车站前面的便利店买的。"
     taki "两个装的草莓布丁。"
     taki "我说……{w=0.4}我记得你以前排练完了喜欢吃这个。"
@@ -227,6 +248,8 @@ label ch02_silence:
     tomori pout "你不知道，现在就算是喝水也要不少废我力气呢！"
 
     taki "行吧……{w=0.4}那就等会儿饿了再吃。"
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "学校那边的事，{w=0.3}灯完全不用担心哦。"
     "爽世依旧是令人感到安心。"
     soyo "今天早上我和立希去羽丘交了请假申请单……{w=0.4}"
@@ -237,9 +260,13 @@ label ch02_silence:
 
     tomori soft "说到这句话时，她的眼睫毛微微颤着，那是被上下摆动的眼皮带动的。她笑着，眼中透露出关怀和浅浅的忧虑。"
 
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "……{w=0.4}对了。"
     taki "月之森那边的乐器室，借用期延后了。"
     extend "老板说可以保留到下个月。"
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "对呀……{w=0.4}所以灯酱只要安心养病就好了。"
     extend "等身体养好了，出院了，我们再去合练。"
 
@@ -256,11 +283,12 @@ label ch02_silence:
 
     # 【双人争吵镜头流转系统】
     # 使用标准立绘：taki 01 glare / soyo 01 normal（素世撕下温柔假面）
-    show taki 01 glare at focus_standee_left(0.8)
-    show soyo 01 normal at unfocus_standee_right(0.8)
+    show taki 01 glare at standee_duo_init_left
+    show soyo 01 normal at standee_duo_init_right
     with dissolve
 
     tomori concern "她的眉头紧锁，鼓起来的嘴唇是隐瞒不了她现在的心情的。"
+    show taki 01 glare at focus_standee_left
     taki "……{w=0.4}爽世，别说了。"
 
     # 视线移向爽世（爽世进中景亮起，立希退避暗淡）
@@ -284,21 +312,21 @@ label ch02_silence:
     tomori concern "有点出乎意料。听起来像是某种不痛不痒的责备。她的眼睛想要告诉立希一些什么，但是立希压根不想往她那儿看。立希好像没听到那样，继续说了下去。"
 
     # 立希迫近病床质问灯
-    show taki 01 glare at standee_left_press
+    show taki 01 glare at standee_left_press zorder 2
     taki "……{w=0.4}灯。"
     taki "我就问一句话……{w=0.4}"
     taki "那天在天台上……{w=0.4}到底是为什么？" with shake_h
     tomori calm "……{w=0.4}"
 
     # 爽世厉声喝止
-    show soyo 01 normal at standee_right_burst with shake_h
+    show soyo 01 normal at standee_right_burst zorder 3 with shake_h
     soyo "{size=*1.2}椎名立希！{/size}" with shake_h
     soyo "医生说了绝对不能刺激病人！"
     stop sound
 
     # 两人情绪平复回落，立希拿出歌词本
-    show taki 02 normal_1 at focus_standee_left
-    show soyo 01 normal at unfocus_standee_right
+    show taki 02 normal_1 at focus_standee_left zorder 0
+    show soyo 01 normal at unfocus_standee_right zorder 0
     taki "……{w=0.4}给。"
 
     tomori ah "……！{w=0.4}"
@@ -347,13 +375,17 @@ label ch02_silence:
     nurse "病人需要休息了，{w=0.4}同学们请先离开吧。"
 
     "爽世如释重负般松了口气，转过头看着我，挤出一个微笑。立希也从床边撤了半步，伸手要干什么。"
-    show soyo 01 smile at right_standee
-    show taki 02 normal_1 at left_standee
+    show soyo 01 smile at standee_duo_init_right
+    show taki 02 normal_1 at standee_duo_init_left
     with dissolve
 
+    show soyo 01 smile at focus_standee_right
+    show taki 02 normal_1 at unfocus_standee_left
     soyo "灯，那我们先回去了。"
     soyo "明天……{w=0.4}或者后天，等你有精神了，我们再来看你。"
     soyo "布丁记得吃哦……{w=0.4}"
+    show taki 02 normal_1 at focus_standee_left
+    show soyo 01 smile at unfocus_standee_right
     taki "……{w=0.4}走了。"
 
     "一直在一旁没开口的睦终于出声了。"

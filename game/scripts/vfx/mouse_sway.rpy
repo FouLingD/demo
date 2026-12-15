@@ -45,6 +45,8 @@ define CHAR_DAMP = 0.78
 define UI_STIFF = 450.0
 define UI_DAMP = 0.92
 
+## 编辑排版场景（全屏书籍排版）：背景沿用背景层缓惯性；文字不做视差
+
 ## 兜底默认值（没单独指定的层用这个）
 define MOUSE_STIFF = 60.0
 define MOUSE_DAMP_RATIO = 0.72
@@ -198,6 +200,8 @@ init python:
                          -UI_SWAY_Y * UI_FRONT_SIGN * UI_BACK_RATIO,
                          curve=UI_CURVE, edge=UI_CURVE_EDGE,
                          stiff=UI_STIFF, damp=UI_DAMP)
+    ## 编辑排版场景：只有背景跟随鼠标，文字保持不动
+    _ed_bg_sway = BgSway(0.0, 0.0, stiff=BG_STIFF, damp=BG_DAMP)
 
     def mouse_sway_pause():
         """菜单显示期间冻结背景、立绘与对话 UI 的鼠标视差。"""
@@ -208,7 +212,7 @@ init python:
         _SWAY_PAUSED[0] = True
         now = time.time()
 
-        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back):
+        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back, _ed_bg_sway):
             sway.vx = 0.0
             sway.vy = 0.0
             sway.t = now
@@ -222,7 +226,7 @@ init python:
         _SWAY_PAUSED[0] = False
         now = time.time()
 
-        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back):
+        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back, _ed_bg_sway):
             sway.t = now
 
 
@@ -236,3 +240,7 @@ transform ui_sway_front:
 
 transform ui_sway_back:
     function _ui_back
+
+
+transform ed_bg_sway:
+    function _ed_bg_sway

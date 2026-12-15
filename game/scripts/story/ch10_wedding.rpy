@@ -1,4 +1,4 @@
-﻿## ch10_wedding.rpy - 第十章：白色的二手婚纱与死刑的真相
+## ch10_wedding.rpy - 第十章：白色的二手婚纱与死刑的真相
 ## 严格对标《素材与视觉资产规范.md》与《图片.rtf》视觉素材规范
 ## 视角说明：本章为千早爱音第一人称视角（“我”=千早爱音）
 ## 背景规范：bedroom_01_blue~magenta~purple~rose~red~orange / corridor_04_blue~orange / corridor_01_orange / rehearsal_room_01_blue~orange / station_01_blue~orange / station_02_orange~blue / cloud_01_orange / bg black
@@ -334,11 +334,12 @@ label ch10_wedding:
     taki "{size=*1.15}{cps=*1.6}……千早爱音？！你是干什么来的，你？！{/cps}{/size}" with shake_h
 
     show taki 01 glare at unfocus_standee_left
-    show anon hosp 07 normal_2 at focus_standee_right with dissolve
+    show anon hosp 07 normal_2 at standee_duo_init_right with dissolve
+    show anon hosp 07 normal_2 at focus_standee_right
     anon "我以为你是知道的。事关高松灯。"
 
-    show taki 01 glare at standee_left_press, standee_shake_h
-    show anon hosp 07 normal_2 at unfocus_standee_right
+    show taki 01 glare at standee_left_press, standee_shake_h zorder 2
+    show anon hosp 07 normal_2 at unfocus_standee_right zorder 0
     taki "{cps=*1.5}灯？！你把灯拐到哪里去了？！她才刚从医院抢救过来，你这个突然冒出来的家伙到底对她灌了什么迷魂汤？！{/cps}{w=0.1}{nw}"
     extend "\n{cps=*1.6}我警告你，你要是敢耍什么花样——说到动手，我随时奉陪！{/cps}" with shake_h
 
@@ -369,15 +370,15 @@ label ch10_wedding:
     show anon hosp 07 normal_2 at unfocus_standee_right
     "立希怔住了，像是被这句话迎面击中，攥紧的拳头僵在半空。{w=0.2}{nw}"
     play sound sfx_footsteps
-    show anon hosp 07 normal_3 at standee_right_burst
-    show taki 02 normal_2 at unfocus_standee_left
+    show anon hosp 07 normal_3 at standee_right_burst zorder 3
+    show taki 02 normal_2 at unfocus_standee_left zorder 0
     extend "\n我走近一步，目不转睛地盯着她："
 
     anon "我要你对我说真话，事关小灯……{w=0.15}{nw}"
     extend "\n在之前的乐队里，你们是不是有时候在折磨她？"
 
-    show taki 01 glare at standee_left_press, standee_shake_h
-    show anon hosp 07 normal_3 at unfocus_standee_right
+    show taki 01 glare at standee_left_press, standee_shake_h zorder 2
+    show anon hosp 07 normal_3 at unfocus_standee_right zorder 0
     taki "{cps=*1.5}胡说八道什么！谁会折磨她！我一直都在保护她！{/cps}{w=0.1}{nw}"
     show taki 03 sad at focus_standee_left, standee_tremble
     extend "\n{cps=*1.4}是祥子那家伙……是那场荒唐的解散把她逼成这样的！如果我不看着她，她那种人根本没法在普通人堆里活下去！{/cps}"
@@ -399,8 +400,8 @@ label ch10_wedding:
     extend "我成了她的情人。"
 
     play sound sfx_strike
-    show taki 01 glare at standee_left_press, standee_shake_h
-    show anon hosp 09 confess at unfocus_standee_right
+    show taki 01 glare at standee_left_press, standee_shake_h zorder 2
+    show anon hosp 09 confess at unfocus_standee_right zorder 0
     taki "{cps=*1.6}你疯了？！她才多大，而且她刚从鬼门关回来，脑子根本不清醒！{/cps}{w=0.1}{nw}"
     extend "\n{cps=*1.5}你这种轻浮的家伙，根本不知道她有多脆弱，她随时都会——{/cps}" with shake_h
 
@@ -515,11 +516,11 @@ label ch10_wedding:
     taki "{cps=*1.5}既然不是真的，那你为什么欺骗她？！{/cps}{w=0.1}{nw}"
     extend "\n{cps=*1.5}你知不知道她每天都在数着钟表过日子？！你竟然拿死刑这种混账话去骗一个刚从天台上跳下来的病人，你到底安的什么心？！{/cps}"
 
-    show taki 01 glare at unfocus_standee_left
-    show anon hosp 10 tears at standee_right_burst, standee_shake_h with dissolve
+    show taki 01 glare at unfocus_standee_left zorder 0
+    show anon hosp 10 tears at standee_right_burst, standee_shake_h zorder 3 with dissolve
     anon "{cps=*1.6}对不起……对不起，我没有其他办法！！{/cps}"
-    show taki 01 glare at standee_left_press, standee_shake_h
-    show anon hosp 10 tears at unfocus_standee_right
+    show taki 01 glare at standee_left_press, standee_shake_h zorder 2
+    show anon hosp 10 tears at unfocus_standee_right zorder 0
     taki "{cps=*1.6}你说什么？！{/cps}"
 
     show anon hosp 10 tears at focus_standee_right, standee_shake_h
@@ -537,7 +538,7 @@ label ch10_wedding:
     show anon hosp 10 tears at focus_standee_right
     extend "\n可是，立希。"
     "我大吸一口气，好把我最脆弱最不堪的想法一次性吐露出来。"
-    show anon hosp 10 tears at standee_right_burst
+    show anon hosp 10 tears at standee_right_burst zorder 3
     anon "{cps=*1.6}对不起，我真的没有其他办法了！{/cps}{w=0.1}{nw}"
     extend "\n{cps=*1.5}如果不把这个谎撒到底，我们两个人都会烂死在五楼的病房里的！{/cps}"
 
@@ -556,9 +557,11 @@ label ch10_wedding:
     extend "她的肩膀松懈下去了。虽然依旧是那副凶狠模样，不过想必她肯定认真地想过我说的那些，灯的下场。"
 
     scene bg rehearsal_room_01_blue with dissolve
-    show taki 03 sad at unfocus_standee_left
-    show anon hosp 08 gentle at focus_standee_right with dissolve
+    show taki 03 sad at focus_standee_left
+    show anon hosp 08 gentle at unfocus_standee_right with dissolve
     taki "……那等这七天过去呢？"
+    show anon hosp 08 gentle at focus_standee_right
+    show taki 03 sad at unfocus_standee_left
     anon "今晚我就带她去九十九里滨的海边。{w=0.2}{nw}"
     show anon hosp 09 confess at focus_standee_right
     "等她把那首新歌唱给大海听，等最后的一秒钟走完……{w=0.2}"

@@ -51,25 +51,25 @@ init -5 python:
 # ==============================================================================
 # 1. 背景与剪影图层注册（1920x1080）
 # ==============================================================================
-image ed_corridor_right        = "images/editorial/ed_corridor_right.png"
-image ed_bed_left              = "images/editorial/ed_bed_left.png"
-image ed_hospital_right        = "images/editorial/ed_hospital_right.png"
-image ed_bedroom_right         = "images/editorial/ed_bedroom_right.png"
-image ed_bedroom_blender_left  = "images/editorial/ed_bedroom_blender_left.png"
-image ed_rehearsal_left        = "images/editorial/ed_rehearsal_left.png"
-image ed_station_right         = "images/editorial/ed_station_right.png"
-image ed_sea_wide_right        = "images/editorial/ed_sea_wide_right.png"
-image ed_sea_close_left        = "images/editorial/ed_sea_close_left.png"
+image ed_corridor_right        = Transform("images/editorial/ed_corridor_right.png", function=_ed_bg_sway)
+image ed_bed_left              = Transform("images/editorial/ed_bed_left.png", function=_ed_bg_sway)
+image ed_hospital_right        = Transform("images/editorial/ed_hospital_right.png", function=_ed_bg_sway)
+image ed_bedroom_right         = Transform("images/editorial/ed_bedroom_right.png", function=_ed_bg_sway)
+image ed_bedroom_blender_left  = Transform("images/editorial/ed_bedroom_blender_left.png", function=_ed_bg_sway)
+image ed_rehearsal_left        = Transform("images/editorial/ed_rehearsal_left.png", function=_ed_bg_sway)
+image ed_station_right         = Transform("images/editorial/ed_station_right.png", function=_ed_bg_sway)
+image ed_sea_wide_right        = Transform("images/editorial/ed_sea_wide_right.png", function=_ed_bg_sway)
+image ed_sea_close_left        = Transform("images/editorial/ed_sea_close_left.png", function=_ed_bg_sway)
 
-image ed_p2_anon_pink          = "images/editorial/ed_p2_anon_pink.png"
-image ed_p2_tomori_gray        = "images/editorial/ed_p2_tomori_gray.png"
+image ed_p2_anon_pink          = Transform("images/editorial/ed_p2_anon_pink.png", function=_ed_bg_sway)
+image ed_p2_tomori_gray        = Transform("images/editorial/ed_p2_tomori_gray.png", function=_ed_bg_sway)
 image ed_black_ink             = Solid("#050507")
 
 # A / C / D 拓展演出图层
-image ed_a_paper_white         = "images/editorial/ed_a_paper_white.png"
-image ed_a_pink_stain_1        = "images/editorial/ed_a_pink_stain_1.png"
-image ed_a_pink_stain_2        = "images/editorial/ed_a_pink_stain_2.png"
-image ed_a_pink_stain_3        = "images/editorial/ed_a_pink_stain_3.png"
+image ed_a_paper_white         = Transform("images/editorial/ed_a_paper_white.png", function=_ed_bg_sway)
+image ed_a_pink_stain_1        = Transform("images/editorial/ed_a_pink_stain_1.png", function=_ed_bg_sway)
+image ed_a_pink_stain_2        = Transform("images/editorial/ed_a_pink_stain_2.png", function=_ed_bg_sway)
+image ed_a_pink_stain_3        = Transform("images/editorial/ed_a_pink_stain_3.png", function=_ed_bg_sway)
 
 # A 升级版：逆向自《Oblivion 2666》第一章结尾的 35mm 摄影光晕 + 受损胶片叠层（无粉底，仅局部粉字）
 image ed_ob_lightleak          = Movie(play="video/editorial/ob_lightleak_flare.webm", size=(1920, 1080))
@@ -143,14 +143,14 @@ init python:
         renpy.pause(duration, hard=True)
         renpy.hide_screen("_ed_photoneg_cyan")
 
-image ed_c_bus_window_strip    = "images/editorial/ed_c_bus_window_strip.png"
+image ed_c_bus_window_strip    = Transform("images/editorial/ed_c_bus_window_strip.png", function=_ed_bg_sway)
 image ed_c_bus_poles_tile      = HBox(
     "images/editorial/ed_c_bus_poles_overlay.png",
     "images/editorial/ed_c_bus_poles_overlay.png"
 )
 
-image ed_d_dark_ink            = "images/editorial/ed_d_dark_ink.png"
-image ed_d_clinical_white      = "images/editorial/ed_d_clinical_white.png"
+image ed_d_dark_ink            = Transform("images/editorial/ed_d_dark_ink.png", function=_ed_bg_sway)
+image ed_d_clinical_white      = Transform("images/editorial/ed_d_clinical_white.png", function=_ed_bg_sway)
 
 # 大巴车窗内电线杆高速掠过动画（锁在 y=360 车窗条内循环）
 transform ed_c_poles_pass:
@@ -240,8 +240,11 @@ screen editorial_say(
             at ed_text_enter_left
 
             text display_what id "what":
+                xpos 0
+                ypos 0
                 font ed_font
                 size ed_size
+                xsize 740
                 color ed_color
                 bold False
                 line_leading ed_leading
@@ -263,8 +266,11 @@ screen editorial_say(
             at ed_text_enter_right
 
             text display_what id "what":
+                xpos 0
+                ypos 0
                 font ed_font
                 size ed_size
+                xsize 740
                 color ed_color
                 bold False
                 line_leading ed_leading
@@ -285,8 +291,11 @@ screen editorial_say(
             at ed_text_enter_left
 
             text display_what id "what":
+                xpos 0
+                ypos 0
                 font ed_font
                 size ed_size
+                xsize 1160
                 color ed_color
                 bold False
                 line_leading ed_leading
@@ -307,8 +316,11 @@ screen editorial_say(
             at ed_text_enter_right
 
             text display_what id "what":
+                xpos 0
+                ypos 0
                 font ed_font
                 size ed_size
+                xsize 1280
                 color ed_color
                 bold False
                 line_leading ed_leading
@@ -329,8 +341,10 @@ screen editorial_say(
             at ed_text_enter_center
 
             text display_what id "what":
+                ypos 0
                 font ed_font
                 size ed_size
+                xsize 880
                 color ed_color
                 bold False
                 text_align 0.5

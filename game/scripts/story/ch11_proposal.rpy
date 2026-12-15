@@ -1,4 +1,4 @@
-﻿## ch11_proposal.rpy - 第十一章：二手时间与创口贴的誓言
+## ch11_proposal.rpy - 第十一章：二手时间与创口贴的誓言
 ## 严格对标《素材与视觉资产规范.md》与《图片.rtf》视觉素材规范
 ## 背景规范：bedroom_01_orange~rose~blue~purple~magenta / station_02_blue / road_02_blue / sea_01_orange / sea_02_blue / sea_03_blue~orange / cloud_02_blue~orange / sea_04_blue~orange / bg white / bg black
 ## 立绘规范：anon hosp 01~10 全套差分 / taki 02 normal_1~02 normal_2~03 sad
@@ -68,8 +68,8 @@ label ch11_proposal:
     "就在这时，玄关的门被推开了。一股夹杂着潮湿水汽的穿堂风猛灌进来。{w=0.2}{nw}"
     extend "\n我抬起头，以为只是千早回来了，但站在玄关那里的，却是一个我无论如何也想不到会在此时此地出现的人。"
 
-    show taki 02 normal_2 at left_standee with dissolve
-    show anon hosp 06 pain at right_standee with dissolve
+    show taki 02 normal_2 at standee_duo_init_left with dissolve
+    show anon hosp 06 pain at standee_duo_init_right with dissolve
     "立希就站在走廊过道的暗影里，紧跟在千早身后。"
     tomori surprised "她怎么会在这里？{w=0.15}{nw}"
     extend "\n她是怎么找到这间房间的？{w=0.15}{nw}"
@@ -173,9 +173,10 @@ label ch11_proposal:
     extend "没有时间了。"
     tomori ehh "没有时间了？……"
 
-    show taki 02 normal_2 at focus_standee_left
-    show anon hosp 07 normal_2 at unfocus_standee_right with dissolve
+    show taki 02 normal_2 at unfocus_standee_left
+    show anon hosp 07 normal_2 at standee_duo_init_right with dissolve
     "她转过头，看了一眼百叶窗外愈发暗沉的天空，像是在提醒我，又像是在提醒靠在墙边的千早："
+    show taki 02 normal_2 at focus_standee_left
     taki "起风了。一会儿要下雨了。"
     show anon hosp 06 pain at focus_standee_right
     show taki 02 normal_2 at unfocus_standee_left
