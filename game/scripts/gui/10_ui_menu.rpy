@@ -123,7 +123,7 @@ default persistent.ui_low_cpu_unfocused = False
 
 ## 菜单的屏幕级状态（当前右侧内容 / 系统设置分类 / 退场状态 / 待办动作）。
 ## 用 define 而不是 default，免得被 rollback 卷回去；每次菜单显示时由 ui_reset_state() 重置。
-define ui_store = {"page": None, "ptab": "display", "closing": None, "pending": None}
+define ui_store = {"page": None, "ptab": "display", "closing": None, "pending": None, "starting": False}
 
 ## 当前鼠标停在"删除档案"上的槽位（同一时刻只可能有一个）
 default _ui_card_hot_slot = None
@@ -209,6 +209,8 @@ init python:
         ui_store["ptab"] = ptab
         ui_store["closing"] = None
         ui_store["pending"] = None
+        ui_store["starting"] = False
+        mm_parallax_set_paused(False)
 
     ## 打开某一页（二级界面）：只有按钮自己的点击音，这里不再叠别的音效
     def ui_open_page(state, page):
@@ -399,6 +401,31 @@ init python:
             ("退出游戏", "quit"),
             ]
 
+    def ui_main_menu_audio_start():
+        if renpy.music.get_playing("bgs") != "audio/bgs/bgs_beach_night.ogg":
+            renpy.music.play(
+                "audio/bgs/bgs_beach_night.ogg",
+                channel="bgs",
+                loop=True,
+                fadein=2.0,
+                relative_volume=0.45,
+            )
+
+    def ui_start_game_cinematic(state):
+        if state.get("starting"):
+            return
+        state["starting"] = True
+        state["page"] = None
+        mm_parallax_set_paused(True)
+        renpy.sound.play(
+            "audio/sfx/sfx_mm_shutter_roll.ogg",
+            channel="sound",
+            relative_volume=0.95,
+        )
+        renpy.music.stop(channel="music", fadeout=1.1)
+        renpy.music.stop(channel="bgs", fadeout=1.1)
+        renpy.restart_interaction()
+
     ## 菜单内部的"换页"状态：用一个可变 dict 存，按钮直接改它。
     ## 不用 SetScreenVariable —— 它在 use 出来的子屏幕里会乱掉（点不动）。
     def ui_set_state(state, key, value):
@@ -418,7 +445,7 @@ init python:
 
     def ui_nav_action(mode, key, state):
         if key == "start":
-            return Start()
+            return Function(ui_start_game_cinematic, state)
         if key == "resume":
             ## 返回游戏：和 ESC 完全同一条出口（弹回 + 退出音），不走向右渐隐
             return Function(ui_close, state, "menu")
@@ -806,6 +833,31 @@ style ui_nav_button_text is text:
     selected_idle_color UI_NAV_SELECTED_TEXT
     selected_hover_color UI_NAV_SELECTED_TEXT
 
+## 主菜单去 AI 化纯净文学排版左键
+style mm_nav_button is button:
+    xsize 240
+    ysize 50
+    padding (18, 0, 16, 0)
+    idle_background "images/main_menu/main_menu_key_idle.png"
+    hover_background "images/main_menu/main_menu_key_hover.png"
+    selected_background "images/main_menu/main_menu_key_selected.png"
+    activate_sound UI_SFX_CLICK
+
+style mm_nav_label is text:
+    font "fonts/ChillHuoSong_F_Regular.otf"
+    size 26
+    kerning 5
+    xalign 0.0
+    yalign 0.5
+    idle_color "#FFFBF4"
+    hover_color "#1A1310"
+    selected_idle_color "#1A1310"
+    selected_hover_color "#1A1310"
+    idle_outlines [(0, "#1A120DC4", 0, 2)]
+    hover_outlines []
+    selected_idle_outlines []
+    selected_hover_outlines []
+
 ## 右侧分类标签
 style ui_tab_button is button:
     ysize 44
@@ -1126,36 +1178,91 @@ screen ui_menu(mode, start_page=None, start_ptab="display"):
 
     else:
 
-        ## 主界面：ESC / 右键 / 空格 取消当前选中，回到"只有标题栏"的默认状态
-        if page:
-            key "game_menu" action Function(ui_reset_state)
-            key "mouseup_3" action Function(ui_reset_state)
-            key "K_SPACE" action Function(ui_reset_state)
+        $ _starting = bool(ui_state.get("starting", False))
 
-        else:
+        if _starting:
+
             key "game_menu" action NullAction()
             key "mouseup_3" action NullAction()
             key "K_SPACE" action NullAction()
 
-        ## 主界面：静态，左右两块直接摆着（不需要动画）
-        frame:
-            style "ui_left_panel"
-            use ui_left_content(mode, page, ui_state)
+            ## 开始游戏胶片转场期：隐藏文字，纯净画面冻结并执行快门橙曝+胶卷翻动
+            use main_menu_live_stage(blurred=False, freeze=True)
+            use mm_start_film_transition
 
-        frame:
-            style "ui_right_panel"
+        else:
 
-            if page is None:
-                use ui_pane_home
-
-            elif page == "about":
-                use ui_pane_about
-
-            elif page == "save" or page == "load":
-                use ui_pane_archive(page)
+            ## 主界面：ESC / 右键 / 空格 取消当前选中，回到首页默认状态
+            if page:
+                key "game_menu" action Function(ui_reset_state)
+                key "mouseup_3" action Function(ui_reset_state)
+                key "K_SPACE" action Function(ui_reset_state)
 
             else:
-                use ui_pane_preferences(ui_state)
+                key "game_menu" action NullAction()
+                key "mouseup_3" action NullAction()
+                key "K_SPACE" action NullAction()
+
+            ## 活体主菜单背景舞台（分层视差 + 海浪着色器 + 发丝衣带微风 + 暖金溢光 + 海风微尘）
+            use main_menu_live_stage(blurred=(page is not None), freeze=False)
+
+            if page is None:
+
+                ## 主界面首页：极细瑞士左竖线 + 纯净文字左栏 + 右下中英文标题
+                use mm_main_nav(page, ui_state, x_pos=120, y_pos=645, animate=True, show_rule=True)
+                use ui_pane_home
+
+            else:
+
+                ## 主界面子页（读取/设置/关于）：左侧半透明炭褐栏 + 右侧功能区
+                frame:
+                    background Solid("#16110fcc")
+                    xpos 0
+                    ypos 0
+                    xsize 380
+                    yfill True
+                    padding (0, 0)
+
+                    use mm_main_nav(page, ui_state, x_pos=70, y_pos=300, animate=False, show_rule=False)
+
+                frame:
+                    style "ui_right_panel"
+
+                    if page == "about":
+                        use ui_pane_about
+
+                    elif page == "save" or page == "load":
+                        use ui_pane_archive(page)
+
+                    else:
+                        use ui_pane_preferences(ui_state)
+
+
+## 主菜单瑞士网格左侧极简文学排版导航
+screen mm_main_nav(page, ui_state, x_pos=120, y_pos=645, animate=True, show_rule=True):
+
+    if show_rule:
+        add Solid("#FFF6E859") xpos (x_pos - 12) ypos (y_pos + 9) xsize 1 ysize 288
+
+    vbox:
+        xpos x_pos
+        ypos y_pos
+        spacing 14
+
+        for idx, (nav_label, nav_key) in enumerate(ui_nav_rows("main")):
+
+            button:
+                style "mm_nav_button"
+                action ui_nav_action("main", nav_key, ui_state)
+                selected (page == nav_key)
+                hovered Function(ui_hover_sound)
+                activate_sound (None if nav_key == "start" else UI_SFX_CLICK)
+                if animate:
+                    at mm_key_hover_fx, mm_item_fade_in(delay=0.08 + idx * 0.05)
+                else:
+                    at mm_key_hover_fx
+
+                text nav_label style "mm_nav_label"
 
 
 ## 左侧灰面板的内容（主界面 / 临时菜单共用）
@@ -1255,58 +1362,32 @@ screen ui_pane_preferences(ui_state):
 ## 右侧内容
 ################################################################################
 
-## 主界面首页：标题框 + 副标题框
+## 主界面首页：右下角极简双行中英文标题
 screen ui_pane_home():
 
-    frame:
-        style "ui_box"
-        xpos 70
-        ypos 40
-        xsize 1000
-        ysize 214
+    vbox:
+        xpos 1256
+        ypos 960
+        yanchor 1.0
+        xsize 544
+        spacing 8
+        at ui_title_in(dur=0.80, delay=0.08)
 
-        frame:
-            style "ui_box_fill"
-            background Solid("#ececec")
-            xfill True
-            yfill True
+        text "二手时间":
+            font "fonts/ChillHuoSong_F_Regular.otf"
+            size 76
+            kerning 12
+            color "#FFFDF8"
+            outlines [(0, "#1C120C8A", 0, 2)]
+            xalign 1.0
 
-            vbox:
-                xalign 0.5
-                yalign 0.5
-                spacing 14
-
-                text "二手时间":
-                    font "fonts/ChillHuoSong_F_ExBold.otf"
-                    size 96
-                    color UI_INK
-                    xalign 0.5
-
-                text "AFTER THE ROOFTOP":
-                    font "fonts/ChillHuoSong_F_Regular.otf"
-                    size 26
-                    color "#5c5c5c"
-                    xalign 0.5
-
-    frame:
-        style "ui_box"
-        xpos 70
-        ypos 276
-        xsize 1000
-        ysize 86
-
-        frame:
-            style "ui_box_fill"
-            background Solid("#ffffff")
-            xfill True
-            yfill True
-
-            text "yuanshen is not a good game.":
-                font gui.text_font
-                size 34
-                color UI_INK
-                xalign 0.5
-                yalign 0.5
+        text "Secondhand Time":
+            font "fonts/ShangguSerif-Light.ttf"
+            size 24
+            kerning 5
+            color "#FBEBD7"
+            outlines [(0, "#1C120C8A", 0, 2)]
+            xalign 1.0
 
 
 ## 关于作品
@@ -1908,7 +1989,7 @@ screen main_menu():
 
     tag menu
 
-    on "show" action Function(ui_reset_state)
+    on "show" action [Function(ui_reset_state), Function(ui_main_menu_audio_start)]
 
     use ui_menu("main")
 

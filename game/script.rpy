@@ -24,8 +24,9 @@ screen say_fullscreen(who, what):
 define n_fs = Character(None, screen="say_fullscreen")
 
 label start:
-    # 停止主菜单可能残留的音乐
+    # 停止主菜单可能残留的音乐与海浪环境音
     stop music fadeout 1.0
+    stop bgs fadeout 1.5
 
     # 初始化运行时变量
     $ current_chapter = 1
