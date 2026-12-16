@@ -18,9 +18,9 @@ label ch07_escape:
     extend "\n耳朵里反复响着昨天下午千早爱音说出的那句话。"
     "‘医生说……你只剩最后七天了。’"
 
-    tomori calm "主治医生让我老老实实待在病房里，去选择一个能够安静闭上双眼的地方。{w=0.2}{nw}"
+    tomori_thought calm "主治医生让我老老实实待在病房里，去选择一个能够安静闭上双眼的地方。{w=0.2}{nw}"
     extend "但是，当我在清晨看到千早爱音蜷缩在陪护椅上熟睡的时候，我彻底明白了什么是我离开这个世界时想要看到的画面——{w=0.2}{nw}"
-    tomori smile "千早爱音的那张脸。所以我决定不再消极等死了。"
+    tomori_thought smile "千早爱音的那张脸。所以我决定不再消极等死了。"
 
     voice "audio/voice/vo_tomori_06_01.ogg"
     tomori soft "……千早同学。"
@@ -38,16 +38,16 @@ label ch07_escape:
 
     play sound sfx_heartbeat
     camera at camera_heartbeat
-    tomori calm "当你在深夜疲惫入睡的时候，我的胸口又抽痛了一次，我真切地以为我的死期已经到了。{w=0.2}"
-    tomori calm "它不讲理地提前到来，就算它本身就不合理。心脏的疼不过是它大发慈悲地给我一点提醒。{w=0.2}"
-    tomori soft "我借着晨光看着你的脸，试图猜测出你隐瞒的所有委屈与孤单，并且准备平静地走向终点。"
+    tomori_thought calm "当你在深夜疲惫入睡的时候，我的胸口又抽痛了一次，我真切地以为我的死期已经到了。{w=0.2}"
+    tomori_thought calm "它不讲理地提前到来，就算它本身就不合理。心脏的疼不过是它大发慈悲地给我一点提醒。{w=0.2}"
+    tomori_thought soft "我借着晨光看着你的脸，试图猜测出你隐瞒的所有委屈与孤单，并且准备平静地走向终点。"
 
     tomori calm "现在就走吧。"
 
     show anon hosp 03 curious_2 at anon_lean_in
     anon "这就出发了？"
 
-    tomori calm "但是时间还在走动，我的心脏依然在胸膛里倔强地跳动着，也许是因为我心里还有未完成的愿望。"
+    tomori_thought calm "但是时间还在走动，我的心脏依然在胸膛里倔强地跳动着，也许是因为我心里还有未完成的愿望。"
     show anon hosp 07 normal_2 at center_standee
     "千早爱音低下了头。"
     tomori soft "你不要因为我的任性而感到为难。{w=0.2}{nw}"
@@ -160,7 +160,7 @@ label ch07_escape:
 
     scene bg hospital_exterior_01_blue with PushMove(0.40, "pushright")
 
-    tomori calm "推开医院侧门的时候，天还没有亮透。我不知道，也不曾想过上哪里去；{w=0.2}{nw}"
+    tomori_thought calm "推开医院侧门的时候，天还没有亮透。我不知道，也不曾想过上哪里去；{w=0.2}{nw}"
     extend "\n我只知道一点：这一切必须就在今天改变，一次性地改变，立即改变；否则我决不回那间病房，因为我不愿意如此死去。"
 
     scene bg road_01_blue with dissolve
@@ -174,7 +174,7 @@ label ch07_escape:
 
     "清晨的寒气在呼吸间化作白雾。{w=0.2}{nw}"
     extend "\n我顿了顿，环顾站台，然后转过身来朝拉着我的粉发少女点头。"
-    tomori calm "明摆着，我们是同伴。{w=0.2}{nw}"
+    tomori_thought calm "明摆着，我们是同伴。{w=0.2}{nw}"
     extend "两人都穿着宽大的外套，一样的狼狈。"
     show anon hosp 06 pain at standee_tremble
     "爱音套着一件深色防风夹克，而这衣服使她的肩膀显得单薄，有些发抖。{w=0.2}{nw}"
@@ -191,9 +191,9 @@ label ch07_escape:
     extend "\n拉着行李箱的爱音正走到底层车厢的正中央。"
     "我紧跟着走上前去，往前挪了几步，{w=0.2}{nw}"
     extend "停在离爱音半步的地方，看着车窗外的黑暗。"
-    tomori pain "我从检票口紧挨着走过来，朝千早爱音靠过去，在她背后停下来，像她一样喘息。{w=0.2}{nw}"
+    tomori_thought pain "我从检票口紧挨着走过来，朝千早爱音靠过去，在她背后停下来，像她一样喘息。{w=0.2}{nw}"
     extend "\n车窗玻璃上映出了我们的影子。"
-    tomori calm "这个女孩为什么拉着我？她要去哪里？谁也没有问。{w=0.2}{nw}"
+    tomori_thought calm "这个女孩为什么拉着我？她要去哪里？谁也没有问。{w=0.2}{nw}"
     extend "\n我看着她。千早爱音没有回过头来，她看着前路，等待着发车，像个赌徒一样站在昏黄车灯下。"
     "售票员朝我们走过来。我发凉的手指抓住了千早爱音的风衣衣角，一声不吭。{w=0.2}{nw}"
     extend "\n引擎声低吼着，又震动起来了。是一辆长途大巴，驶向海边。"
@@ -218,8 +218,8 @@ label ch07_escape:
     show anon hosp 08 gentle at standee_step_in
     anon "我想更多了解你。"
 
-    tomori ah "我愣在座位上。{w=0.2}"
-    tomori ah "在生命走到头时，在这个只剩下一百五十五个小时的早晨，我才突然反应过来：{w=0.2}我对身边的千早爱音，几乎一无所知。{w=0.2}而她却把自己的一切押在了一个快要死掉的人身上。"
+    tomori_thought ah "我愣在座位上。{w=0.2}"
+    tomori_thought ah "在生命走到头时，在这个只剩下一百五十五个小时的早晨，我才突然反应过来：{w=0.2}我对身边的千早爱音，几乎一无所知。{w=0.2}而她却把自己的一切押在了一个快要死掉的人身上。"
 
     show anon hosp 03 curious_2 at center_standee
     anon "昨晚你说的那个乐队……叫CRYCHIC对吧？{w=0.2}{nw}"
@@ -304,12 +304,12 @@ label ch07_escape:
     show anon hosp 08 gentle at standee_step_in with dissolve
 
     "我看着匀称呼吸着的爱音。这一百六十八个小时燃尽之前，我不打算再回到那张白色的病床上去了——一秒钟也不打算。"
-    tomori calm "打定主意，下定决心，不分日夜，我的脑海里只剩下这一个无比清晰的意念：{w=0.2}{nw}"
+    tomori_thought calm "打定主意，下定决心，不分日夜，我的脑海里只剩下这一个无比清晰的意念：{w=0.2}{nw}"
     extend "\n不要求向这个世界取得什么原谅，只求在天亮之前，牵着她的手从当前的处境中彻底脱身而去。"
 
     "那根细细的白色耳机线把我们的脑袋连在一起。{w=0.2}{nw}"
     extend "\n耳机里传出的微弱沙沙声仿佛是在说：放心好了，不会让你出事儿的。"
-    tomori soft "好像是她在说她知道有一个好地方，那里一年过两回圣诞节，从秋天起就过，而且过一整个冬天再过到春天和夏天——{w=0.2}{nw}"
+    tomori_thought soft "好像是她在说她知道有一个好地方，那里一年过两回圣诞节，从秋天起就过，而且过一整个冬天再过到春天和夏天——{w=0.2}{nw}"
     extend "\n只要我和她待在这根耳机线的两端，我是会平安无事的。"
 
     # 5. 车厢深处告白与“喜欢和你玩”
@@ -406,7 +406,7 @@ label ch07_escape:
 
     "我们俩就这样并排坐着，在一种幸福的迷雾中坐着。{w=0.2}{nw}"
     extend "\n她用一只手揽着我的肩膀，另一只手握着我的手，在宽大的风衣口袋里，我通过那只手感触到整个的她。"
-    tomori soft "我的灵魂又开始在胸腔里呼吸，我的眼睛又明亮了。时间只属于我们，只为我们两个人的逃亡而存在。"
+    tomori_thought soft "我的灵魂又开始在胸腔里呼吸，我的眼睛又明亮了。时间只属于我们，只为我们两个人的逃亡而存在。"
     tomori calm "“我喜欢……”"
     "你转过头来看我了。"
     tomori smile "……我喜欢和你玩。一个将要把我留在原地的女孩。{w=0.2}{nw}"

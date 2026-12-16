@@ -30,11 +30,11 @@ label ch09_haruhikage:
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.5}年卡？好呀！只要来三次就回本了呢！{/cps}"
 
-    tomori sadaway "但其实我心里清楚，好像已经没机会再来第二次了。"
+    tomori_thought sadaway "但其实我心里清楚，好像已经没机会再来第二次了。"
     play sound sfx_clothes_rustle
     show anon hosp 08 gentle at standee_step_in
     "我把头靠在她的肩膀上。"
-    tomori calm "为什么呢？我也说不清是怎样的想法。{w=0.15}{nw}"
+    tomori_thought calm "为什么呢？我也说不清是怎样的想法。{w=0.15}{nw}"
     extend "\n只是觉得如果不靠着点什么，身体就会在列车到站前彻底散架。"
     "夜里十一点半。"
 
@@ -71,7 +71,7 @@ label ch09_haruhikage:
     "就在挪动笔筒的时候，我的指尖碰到了压在桌垫底下的一本粉色硬壳笔记本。{w=0.2}{nw}"
     extend "\n封皮上贴着伦敦巴士的贴纸。那是爱音的本子。"
     play sound sfx_page_turn
-    tomori concern "我鬼使神差地伸出手，翻开了第一页。"
+    tomori_thought concern "我鬼使神差地伸出手，翻开了第一页。"
 
     play sound sfx_running_corridor
     show anon hosp 05 annoyed_2 at anon_burst_in
@@ -92,7 +92,7 @@ label ch09_haruhikage:
     "她笑得比平时更欢。"
     play sound sfx_heartbeat
     camera at camera_heartbeat
-    tomori sadaway "末了我发现，我胸口闷得没法，{w=0.15}{nw}"
+    tomori_thought sadaway "末了我发现，我胸口闷得没法，{w=0.15}{nw}"
     extend "眼睛里都噙满了眼泪。"
 
     # NVL 文学独白：陀思妥耶夫斯基《涅朵奇卡》式的狂热初恋剖析
@@ -145,8 +145,8 @@ label ch09_haruhikage:
     anon "什么事？说呀，什么事？"
 
     tomori sadaway "为什么我们俩这么多时间一直……{w=0.3}一直……{w=0.1}"
-    tomori sadaway "{cps=*1.5}我没把这句话说完。为什么呢？为什么说不出来呢？是因为太多了吗？"
-    tomori sadaway "{/cps}{w=0.05}{cps=*1.6}那不是，更应该，像在公交车上时那样，拼尽全力地一口气通通说出来呢？这是要做什么？我在做什么？为什么呢？{/cps}"
+    tomori_thought sadaway "{cps=*1.5}我没把这句话说完。为什么呢？为什么说不出来呢？是因为太多了吗？"
+    tomori_thought sadaway "{/cps}{w=0.05}{cps=*1.6}那不是，更应该，像在公交车上时那样，拼尽全力地一口气通通说出来呢？这是要做什么？我在做什么？为什么呢？{/cps}"
 
     play sound sfx_clothes_rustle
     scene bg bedroom_01_rose with flash_warm
@@ -280,47 +280,47 @@ label ch09_haruhikage:
     centered "{size=+6}{color=#ffffff}人知れず\n肩落としてる君がいるのに\n碧すぎてる空ばかりが眩しい\n僕はどんな言葉を君に\n言えばいいのか\n君に何を{/color}{/size}"
 
     "窗帘边缘漏进来的夜空繁星闪烁，清新透明。{w=0.2}{nw}"
-    tomori soft "举目一望，人会情不自禁地反问自己：在这样的天空底下，在这样澄净的黑夜里，难道还会有人怒气冲冲、喜怒无常吗？"
+    tomori_thought soft "举目一望，人会情不自禁地反问自己：在这样的天空底下，在这样澄净的黑夜里，难道还会有人怒气冲冲、喜怒无常吗？"
 
     centered "{size=+6}{color=#ffffff}脆くやわい こころで生きる\n僕らは 傷つく生き物で\nなのに 今日だって\n頑張ってる 十分 君はもう\n躓いて 転んだって\n立ち上がり来たんだ{/color}{/size}"
 
-    tomori calm "这也是一个幼稚的问题，非常幼稚，但它总会在寂静中触动人的灵魂。{w=0.2}{nw}"
+    tomori_thought calm "这也是一个幼稚的问题，非常幼稚，但它总会在寂静中触动人的灵魂。{w=0.2}{nw}"
     extend "\n既然提到那些怒气冲冲、喜怒无常的同伴，我就不能不回想起自己在这一整天里的所作所为。"
-    tomori sadaway "打从大清早跟着爱音翻出医院大门起，我就受到一种说不清的苦恼的折磨。{w=0.2}{nw}"
+    tomori_thought sadaway "打从大清早跟着爱音翻出医院大门起，我就受到一种说不清的苦恼的折磨。{w=0.2}{nw}"
     extend "\n我忽然觉得：我孤零零的，正在受到所有人的抛弃，所有的人都在离我而去。"
-    tomori calm "当然，任何人都有权发问：这所有的人究竟是些什么人呢？{w=0.2}{nw}"
+    tomori_thought calm "当然，任何人都有权发问：这所有的人究竟是些什么人呢？{w=0.2}{nw}"
     extend "\n因为我在东京都生活了十六年，并没有结识过几个真正亲近的人。"
 
     centered "{size=+6}{color=#ffffff}頑張ってる いつでも\nここに立ってるだけで\n必死なんだから\nジタバタで ラクじゃないけれど\n迷っても 君と進んでみたいよ\nいいかな{/color}{/size}"
 
-    tomori calm "不过，话得说回来，我要结识那么多人干什么呢？不结识我也熟悉东京的站台与天桥呀。{w=0.2}"
-    tomori calm "所以，一旦旧乐队的同伴各自散去、不再回头，我就觉得所有的人都要抛弃我了。{w=0.2}我觉得一个人孤单单地留下来，是很可怕的。"
-    tomori sadaway "我怀着深深的忧伤，在从天台跌落后的日子里整整恍惚了几个月，根本不明白我到底出了什么事。{w=0.2}{nw}"
-    tomori bitter "去学校的长廊也好，去月之森附近的茶馆也好，在平日经常路过的电车道口漫步也好，我惯常在某一时间、某一地点见到的那些旧同伴，一个也没有再见到。"
+    tomori_thought calm "不过，话得说回来，我要结识那么多人干什么呢？不结识我也熟悉东京的站台与天桥呀。{w=0.2}"
+    tomori_thought calm "所以，一旦旧乐队的同伴各自散去、不再回头，我就觉得所有的人都要抛弃我了。{w=0.2}我觉得一个人孤单单地留下来，是很可怕的。"
+    tomori_thought sadaway "我怀着深深的忧伤，在从天台跌落后的日子里整整恍惚了几个月，根本不明白我到底出了什么事。{w=0.2}{nw}"
+    tomori_thought bitter "去学校的长廊也好，去月之森附近的茶馆也好，在平日经常路过的电车道口漫步也好，我惯常在某一时间、某一地点见到的那些旧同伴，一个也没有再见到。"
 
     centered "{size=+6}{color=#ffffff}誰かには\nちっぽけなものだったとしても\n君にとっては\nなにより大事なこと\n壊さないで 失わないで\n守りたいから\nとなりにいる{/color}{/size}"
 
     scene bg station_02_blue with dissolve
     "窗外远处的电车轨道与干线公路像一条发光的河流。{w=0.2}{nw}"
     extend "\n在东京生活的人们，按照各自的风格，围绕着城市里的河流与轨道打发时日。"
-    tomori calm "有的仅仅是悠闲地漫步，有的则是遛狗。有人骑自行车，有人慢跑，或是愉快地踩着滑板在桥下穿行——{w=0.2}{nw}"
+    tomori_thought calm "有的仅仅是悠闲地漫步，有的则是遛狗。有人骑自行车，有人慢跑，或是愉快地踩着滑板在桥下穿行——{w=0.2}{nw}"
     extend "\n那样容易摔伤的东西如何能愉快地玩，老实说，我从来百思不得其解。"
-    tomori calm "人们简直就像被某种磁力吸引来的一般，集中到这些亮着车灯的河畔。{w=0.2}{nw}"
+    tomori_thought calm "人们简直就像被某种磁力吸引来的一般，集中到这些亮着车灯的河畔。{w=0.2}{nw}"
     extend "\n也许，每天看见许多流动的水，或者看见像河流一样的车流，对人类具有重大意义。{w=0.2}{nw}"
     extend "啊啊，也许有点夸大其词，但对我来说算是一件重大的事情。"
 
     scene bg bedroom_01_purple with dissolve
     centered "{size=+6}{color=#ffffff}頑張ったよ 昨日の 君だって\n思うようにいかない\nそんな毎日だって\n頑張ったと 知ってる\n僕は知ってる だから{/color}{/size}"
 
-    tomori calm "若是一段时间没有看到水，我便有一种渐渐失去生命力的干瘪心情。{w=0.2}{nw}"
+    tomori_thought calm "若是一段时间没有看到水，我便有一种渐渐失去生命力的干瘪心情。{w=0.2}{nw}"
     extend "\n同酷爱音乐的人却因了某种缘故长期远离乐器，感觉多少有些相似。{w=0.2}{nw}"
     extend "与我自幼喜欢收集水滴与湿润石头这一事实，或许多少也有干系。"
     "水面每天微妙地变化，改变颜色、波浪的形状和水流的流速。季节则确确实实地改变着环拥河川的植物和沿岸街景的众相。{w=0.2}{nw}"
     extend "\n大小不同形状各异的夜云随兴所至，突然现身遂又逝去。{w=0.2}{nw}"
     "光带承受着深夜高架桥的灯，将那白色车影的去来忽而鲜明忽而暖味地映在公寓天花板上。"
-    tomori calm "根据季节的不同，简直有如切换开关，风向会发生变化。而根据触感、气味和风向，我们能明确地感受到季节推移的刻度。{w=0.2}{nw}"
+    tomori_thought calm "根据季节的不同，简直有如切换开关，风向会发生变化。而根据触感、气味和风向，我们能明确地感受到季节推移的刻度。{w=0.2}{nw}"
     extend "在这样一种伴随着实感的流移变幻之中，我认识到自己在城市这巨大的马赛克当中，只不过一块微小的彩片；{w=0.2}{nw}"
-    tomori calm "亦如河里的水，不过是流过桥下奔向大海的、随时可以被置换的一部分。{w=0.2}{nw}"
+    tomori_thought calm "亦如河里的水，不过是流过桥下奔向大海的、随时可以被置换的一部分。{w=0.2}{nw}"
     scene bg bedroom_01_rose with flash_warm
     show anon hosp 08 gentle at center_standee with dissolve
     extend smile "\n但这块微小的彩片，此刻在这个房间里，被另一块彩片握住了手心。"
@@ -355,14 +355,14 @@ label ch09_haruhikage:
     "“现在那些老宅子已经没意义了。”祥子恼怒地说。"
     "“过去的时候总是更体面的。”爽世低声说。"
     hide soyo with dissolve
-    tomori calm "我知道爽世又要谈这个话题了，每隔几天，她就会绕到这上面来，就像准点的列车。{w=0.2}"
-    tomori calm "我知道沿途每一个交叉口，也知道在哪一点上，祥子最后的结论一定会庄严地滑进车站：{w=0.2}"
-    tomori bitter "“荒诞。根本就不现实。用不用天生的嗓子唱下去，是你的自由；有些人试图跨过界限，这没错，但她们应该站在篱笆旁属于她们自己的那一侧。”"
+    tomori_thought calm "我知道爽世又要谈这个话题了，每隔几天，她就会绕到这上面来，就像准点的列车。{w=0.2}"
+    tomori_thought calm "我知道沿途每一个交叉口，也知道在哪一点上，祥子最后的结论一定会庄严地滑进车站：{w=0.2}"
+    tomori_thought bitter "“荒诞。根本就不现实。用不用天生的嗓子唱下去，是你的自由；有些人试图跨过界限，这没错，但她们应该站在篱笆旁属于她们自己的那一侧。”"
 
     scene bg rehearsal_room_01_orange with flash_warm
     centered "{size=+6}{color=#ffffff}頑張ってる いつでも\nここに立ってるだけで\nたたかってるよ\n逃げてもいい 道が見えなくても\n迷っても 君と走っていたいんだよ\n一緒に{/color}{/size}"
 
-    tomori calm "有些篱笆从一开始就在那里。"
+    tomori_thought calm "有些篱笆从一开始就在那里。"
 
     # ==========================================
     # 4. 破音与黑暗被窝里的相拥痛哭、畅想二十年
@@ -405,18 +405,18 @@ label ch09_haruhikage:
 
     "于是我们并排躺在被窝里，扯了近两个钟头。{w=0.2}{nw}"
     extend "\n天知道还有什么我们没谈到。"
-    tomori soft "爱音兴高采烈地向我介绍她对未来的全部设想，简直把我们今后二十年的生活都筹划好了。{w=0.2}{nw}"
-    tomori smile "按照爱音出的点子，我们将这样过日子：一天由她这个队长向我发号施令，穿什么演出服、唱什么歌，我样样照办；"
-    tomori smile "第二天倒过来——由我发号施令，她百依百从，陪我去捡一整天的石头；以后我们俩平分秋色指挥对方；"
-    tomori smile "将来要是有人故意不服从命令，那时我们先吵一架做做姿态，然后赶快和解。{w=0.2}"
-    tomori smile2 "总括为一句话：我们的未来无限幸福。"
+    tomori_thought soft "爱音兴高采烈地向我介绍她对未来的全部设想，简直把我们今后二十年的生活都筹划好了。{w=0.2}{nw}"
+    tomori_thought smile "按照爱音出的点子，我们将这样过日子：一天由她这个队长向我发号施令，穿什么演出服、唱什么歌，我样样照办；"
+    tomori_thought smile "第二天倒过来——由我发号施令，她百依百从，陪我去捡一整天的石头；以后我们俩平分秋色指挥对方；"
+    tomori_thought smile "将来要是有人故意不服从命令，那时我们先吵一架做做姿态，然后赶快和解。{w=0.2}"
+    tomori_thought smile2 "总括为一句话：我们的未来无限幸福。"
 
     play sound sfx_heartbeat
     camera at camera_heartbeat
-    tomori calm "二十年。{w=0.3}{nw}"
+    tomori_thought calm "二十年。{w=0.3}{nw}"
     extend "\n她说明天，说后天，说二十年。{w=0.2}{nw}"
     extend "\n而我的口袋里，只剩下不到一百四十个小时了。"
-    tomori calm "这毫无意义。{w=0.2}{nw}"
+    tomori_thought calm "这毫无意义。{w=0.2}{nw}"
     extend soft "\n但此刻躺在这里，听着她的声音，我竟然像个白痴一样完完全全地相信了。{w=0.2}{nw}"
     extend "\n为了让生活更甜美？谁也不知道。应该努力活着。{w=0.2}{nw}"
     extend "\n就这样。"
@@ -509,7 +509,7 @@ label ch09_haruhikage:
     window hide
 
     show anon hosp 04 shy_2 at center_standee with dissolve
-    tomori soft "爱音挺漂亮的。"
+    tomori_thought soft "爱音挺漂亮的。"
 
     play sound sfx_clothes_rustle
     show anon hosp 08 gentle at standee_step_in
@@ -579,7 +579,7 @@ label ch09_haruhikage:
 
     "她望着我。我看到了。我垂下眼睛。{w=0.2}{nw}"
     extend "\n我也望着她。我看到她。我后退。我望着她瘦长、灵活、完美的身躯，与她的双手同样具有某种奇妙之美的身躯。"
-    tomori smile "我从未见过你这么美。"
+    tomori_thought smile "我从未见过你这么美。"
 
     "爱音盯着我看，好像我什么也没说似的。{w=0.15}{nw}"
     extend "\n她望着我，她只顾得上做这件事，望着我，以便日后，在她自己身上，保留一些属于这个站在她面前的女孩的东西。"
@@ -678,11 +678,11 @@ label ch09_haruhikage:
     # ==========================================
     scene bg bedroom_01_magenta with dissolve
 
-    tomori calm "我听到一片海洋的声音，就在我身旁，只隔着爱音这间卧室的一道薄墙与砂堤。{w=0.2}{nw}"
+    tomori_thought calm "我听到一片海洋的声音，就在我身旁，只隔着爱音这间卧室的一道薄墙与砂堤。{w=0.2}{nw}"
     extend "\n这片海洋到底是什么东西，之后要怎样摆布我，我连一点头绪都没有。{w=0.2}{nw}"
-    tomori soft "我意识到，这片巨大的海浪早晚要从堤岸上翻涌过来，把一切淹没——那时……啊，那时才好呢，我就可以彻底快乐了。"
-    tomori calm "只要静静听着它，给它宏大的声音催眠着，这几个月以来积压在胸口的零星悲痛与耻辱，就全都能平复下来；{w=0.2}{nw}"
-    tomori soft "固然初中乐队散开的记忆依然使我伤心，可是再也没有那种被人唾弃的可耻与难堪的意味：在这间屋子里，一切都显得那么自然，差不多称得上是甜美的了。"
+    tomori_thought soft "我意识到，这片巨大的海浪早晚要从堤岸上翻涌过来，把一切淹没——那时……啊，那时才好呢，我就可以彻底快乐了。"
+    tomori_thought calm "只要静静听着它，给它宏大的声音催眠着，这几个月以来积压在胸口的零星悲痛与耻辱，就全都能平复下来；{w=0.2}{nw}"
+    tomori_thought soft "固然初中乐队散开的记忆依然使我伤心，可是再也没有那种被人唾弃的可耻与难堪的意味：在这间屋子里，一切都显得那么自然，差不多称得上是甜美的了。"
 
     tomori soft "我们一定要去海边一次，可以吗？"
     show anon hosp 08 gentle at center_standee with dissolve

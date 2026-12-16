@@ -116,6 +116,19 @@ define tomori = Character(
     what_slow_cps=32
 )
 
+# 高松灯的心理描写（内心独白）：对话仍用 tomori（“”），心理用 tomori_thought（（））
+define tomori_thought = Character(
+    "高松灯",
+    image="tomori",
+    who_color="#000000",
+    who_outlines=[],
+    what_color="#000000",
+    callback=blip_cb_tomori,
+    what_prefix="（",
+    what_suffix="）",
+    what_slow_cps=32
+)
+
 define anon = Character(
     "千早爱音",
     image="anon",
@@ -252,6 +265,22 @@ screen eyes_opening():
     add Solid("#000000") at eye_upper
     add Solid("#000000") at eye_lower
 
+## 闭眼效果 (Eyelids Closing)：上下眼皮由两侧合拢，盖满整屏
+transform eye_close_upper:
+    xsize 1920 ysize 560
+    xpos 0 ypos -560 yanchor 0.0
+    warp ease_in_quad 0.5 ypos 0
+
+transform eye_close_lower:
+    xsize 1920 ysize 560
+    xpos 0 ypos 1640 yanchor 1.0
+    warp ease_in_quad 0.5 ypos 1080
+
+screen eyes_closing():
+    zorder 180
+    add Solid("#000000") at eye_close_upper
+    add Solid("#000000") at eye_close_lower
+
 
 ## 转场与变换 ##################################################################
 
@@ -349,6 +378,106 @@ transform standee_left_press(d=0.45):
 transform standee_right_burst(d=0.35):
     warp ease_out_quart d xalign 0.66 yoffset -122 zoom 1.12 alpha 1.0 matrixcolor BrightnessMatrix(0.0)
 
+## 第二章离场行走演出：卡通式上下起伏行走 ###################################
+## 每步步幅固定为 stride，水平匀速移动；每步一次明显的上下起伏（前 58% 上升、
+## 后 42% 下降，向上缓、向下快）；fade=True 时最后一步随进度渐隐离开。
+init python:
+    import math as _walk_math
+
+    def _walk_bob(f, up_frac=0.58):
+        """一步之内 0..1 的起伏值：上升缓、下降快。"""
+        if f < up_frac:
+            return 0.5 * (1.0 - _walk_math.cos(_walk_math.pi * f / up_frac))
+        return 0.5 * (1.0 + _walk_math.cos(_walk_math.pi * (f - up_frac) / (1.0 - up_frac)))
+
+    def _walk_fn(steps, stride, step_time, base_y, bob, delay=0.0, fade=False, base_x=0.0):
+        total = steps * step_time
+
+        def _fn(trans, st, at):
+            if st < delay:
+                trans.xoffset = base_x
+                trans.yoffset = base_y
+                if fade:
+                    trans.alpha = 1.0
+                return 0.016
+
+            t = st - delay
+            if t >= total:
+                trans.xoffset = base_x + steps * stride
+                trans.yoffset = base_y
+                if fade:
+                    trans.alpha = 0.0
+                return None
+
+            p = t / step_time
+            i = min(int(p), steps - 1)
+            f = p - i
+
+            trans.xoffset = base_x + p * stride
+            trans.yoffset = base_y - bob * _walk_bob(f)
+
+            if fade:
+                if i == steps - 1:
+                    trans.alpha = 1.0 - (f * f * (3.0 - 2.0 * f))
+                else:
+                    trans.alpha = 1.0
+
+            return 0.016
+
+        return _fn
+
+    def _walk_total(steps, step_time, delay=0.0):
+        """行走动画总时长（含起始延迟）。"""
+        return delay + steps * step_time
+
+    # 统一步幅：每一步都走同样的距离
+    WALK_STRIDE = 130.0
+
+    # 爽世走错方向：未激活态，向右缓缓两下（速度慢、起步稍迟）
+    SOYO_WRONG_STEPS = 2
+    SOYO_WRONG_STRIDE = WALK_STRIDE
+    SOYO_WRONG_STEP_TIME = 0.85
+    SOYO_WRONG_DELAY = 0.20
+    SOYO_WRONG_BOB = 34.0
+    SOYO_WRONG_END_OFFSET = SOYO_WRONG_STEPS * SOYO_WRONG_STRIDE
+
+    # 立希向左快步三下（立即起步、速度快）；爽世稍迟片刻紧跟，向左快步五下（更快）
+    EXIT_TAKI_STEPS = 3
+    EXIT_TAKI_STRIDE = -WALK_STRIDE
+    EXIT_TAKI_STEP_TIME = 0.36
+    EXIT_TAKI_DELAY = 0.0
+    EXIT_TAKI_BOB = 42.0
+
+    EXIT_SOYO_STEPS = 5
+    EXIT_SOYO_STRIDE = -WALK_STRIDE
+    EXIT_SOYO_STEP_TIME = 0.30
+    EXIT_SOYO_DELAY = 0.22
+    EXIT_SOYO_BOB = 42.0
+
+transform soyo_wrong_way_pace:
+    xalign 0.78
+    yalign 0.0
+    zoom 0.98
+    alpha 1.0
+    matrixcolor BrightnessMatrix(-0.22)
+    function _walk_fn(SOYO_WRONG_STEPS, SOYO_WRONG_STRIDE, SOYO_WRONG_STEP_TIME, -15.0, SOYO_WRONG_BOB, SOYO_WRONG_DELAY, False)
+
+transform exit_taki_pace:
+    xalign 0.22
+    yalign 0.0
+    zoom 1.02
+    alpha 1.0
+    matrixcolor BrightnessMatrix(0.0)
+    function _walk_fn(EXIT_TAKI_STEPS, EXIT_TAKI_STRIDE, EXIT_TAKI_STEP_TIME, -95.0, EXIT_TAKI_BOB, EXIT_TAKI_DELAY, True)
+
+transform exit_soyo_pace:
+    xalign 0.78
+    yalign 0.0
+    zoom 0.98
+    alpha 1.0
+    matrixcolor BrightnessMatrix(-0.22)
+    function _walk_fn(EXIT_SOYO_STEPS, EXIT_SOYO_STRIDE, EXIT_SOYO_STEP_TIME, -15.0, EXIT_SOYO_BOB, EXIT_SOYO_DELAY, True, SOYO_WRONG_END_OFFSET)
+
 ## 第三章与单人叙事角色站位与动效 (基于 easings.net 非线性曲线，固定坐标锚点) ##############
 transform anon_center:
     warp ease_in_out_cubic 0.6 xalign 0.50 yalign 0.0 yoffset -60 zoom 1.0
@@ -390,6 +519,18 @@ transform anon_burst_in:
     easeout 0.10 xoffset 10
     easein 0.08 xoffset -5
     easeout 0.08 xoffset 0
+
+## 爱音被戳穿后的焦躁演出：以原位置(0.58)为中心左右对称连晃六下，最后回到屏幕中央
+## 总时长 1.98s：左-右-左-右-左-右，每下幅度相同（±0.10），最后 0.32s 收中
+transform anon_panic_fidget:
+    xalign 0.58 yalign 0.0 yoffset -60 zoom 0.98
+    warp ease_out_quart 0.26 xalign 0.48 yoffset -80 zoom 1.03
+    warp ease_in_out_cubic 0.28 xalign 0.68 yoffset -48 zoom 0.97
+    warp ease_in_out_cubic 0.28 xalign 0.48 yoffset -84 zoom 1.03
+    warp ease_in_out_cubic 0.28 xalign 0.68 yoffset -46 zoom 0.97
+    warp ease_in_out_cubic 0.28 xalign 0.48 yoffset -82 zoom 1.02
+    warp ease_in_out_cubic 0.28 xalign 0.68 yoffset -48 zoom 0.98
+    warp ease_in_out_cubic 0.32 xalign 0.50 yoffset -60 zoom 1.0
 
 transform stand_up_stagger:
     easein 0.22 yoffset -30

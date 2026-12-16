@@ -115,7 +115,7 @@ label ch06_verdict:
     show anon hosp 10 tears at standee_tremble
     anon "最多只能再维持一百六十八个小时。"
 
-    tomori ah "……"
+    tomori_thought ah "……"
 
     play music bgm_back_to_start fadein 1.0 loop
     play sound sfx_strike
@@ -163,18 +163,18 @@ label ch06_verdict:
     show anon hosp 06 pain at standee_tremble
     "爱音把脸埋在手心里。我看着她。"
 
-    tomori calm "胸口原本沉重的地方，忽然变得很空。{w=0.2}{nw}"
+    tomori_thought calm "胸口原本沉重的地方，忽然变得很空。{w=0.2}{nw}"
     extend "\n既然不再有任何希望，我反而感到解脱。这不过叫人难受罢了，没必要哭，现在谁也还没有死啊。"
 
-    tomori calm "原来……{w=0.2}{nw}"
+    tomori_thought calm "原来……{w=0.2}{nw}"
     extend "只有七天了。"
 
-    tomori sadaway "十六年里，我一直在向所有人道歉。{w=0.2}{nw}"
+    tomori_thought sadaway "十六年里，我一直在向所有人道歉。{w=0.2}{nw}"
     extend "\n向叹气的父母道歉，向觉得我怪异的老师道歉，向在雨里解散的乐队道歉。{w=0.2}{nw}"
     extend "\n我每天醒来，都在为了自己不能成为一个正常人类而难过。"
-    tomori calm "但如果只剩下一百六十八个小时。{w=0.2}{nw}"
+    tomori_thought calm "但如果只剩下一百六十八个小时。{w=0.2}{nw}"
     extend "\n这个世界就再也没有理由要求我去变好了。"
-    tomori calm "再也没有人会逼我回到教室，也没有人会对我露出失望的样子。{w=0.2}{nw}"
+    tomori_thought calm "再也没有人会逼我回到教室，也没有人会对我露出失望的样子。{w=0.2}{nw}"
     extend "\n我拿到了一张可以提前离场的票。{w=0.2}{nw}"
     extend "\n死这个字，我已经无法把它和我的生命两相分开。它免除了我几乎所有的责任。"
 
@@ -211,7 +211,7 @@ label ch06_verdict:
     show anon hosp 06 pain at anon_lean_in
     "爱音胡乱用毛衣袖子抹掉脸上的眼泪。"
 
-    tomori calm "下午，晚些时候。我一点也不想再坚持了。{w=0.2}{nw}"
+    tomori_thought calm "下午，晚些时候。我一点也不想再坚持了。{w=0.2}{nw}"
     extend "\n我认为谁也不能说出这种恐慌。还不能。{w=0.2}{nw}"
     extend "\n我想叫住你，对你说，把你的嘴凑过来。快来，好走得更快。"
 
@@ -220,16 +220,16 @@ label ch06_verdict:
 
     tomori calm "……嗯，我知道。"
 
-    tomori calm "快。就这样。{w=0.2}{nw}"
+    tomori_thought calm "快。就这样。{w=0.2}{nw}"
     extend "\n我不会再做任何事来限制或扩展你的生活。"
 
     show anon hosp 10 tears at standee_shake_h
     anon "{cps=*1.5}你难道真的要在这里乖乖数着墙缝等死吗？！{/cps}"
 
     "我望着她被泪水浸湿的眼睛。"
-    tomori soft "自从我们有了这事儿，我以为我的生活开始了。这是我平生第一次。{w=0.2}{nw}"
+    tomori_thought soft "自从我们有了这事儿，我以为我的生活开始了。这是我平生第一次。{w=0.2}{nw}"
     extend "\n我怎么知道的？我从这个，从我有时候想死，想受苦，想为了能爱她、能为她而痛苦，也为了想我将来还没做完的事情。"
-    tomori calm "有一天我们会死的。棺材里将有爱情和尸体。{w=0.2}{nw}"
+    tomori_thought calm "有一天我们会死的。棺材里将有爱情和尸体。{w=0.2}{nw}"
     extend "\n而棺材外面，要放着我们写下的歌。{w=0.2}{nw}"
     extend "不可能不是这样的。"
 
@@ -237,7 +237,7 @@ label ch06_verdict:
     play sound sfx_heartbeat
     camera:
         warp ease_in_out_cubic 1.2 zoom 1.04 pos (0.5, 0.48)
-    tomori calm "我不想留在这里。{w=0.2}{nw}"
+    tomori_thought calm "我不想留在这里。{w=0.2}{nw}"
     extend "\n我想在七天结束之前……做一件事。"
     tomori calm "……唯一的一件事。{w=0.2}{nw}"
     extend "\n我想把没有写完的那首歌……完整地唱给爱音听。"
@@ -259,11 +259,11 @@ label ch06_verdict:
 
     tomori ah "……逃跑？"
 
-    tomori calm "那扇门通哪儿？通另一条街。逃跑用的。一扇用来逃跑的门。{w=0.2}不能像你一样，这是让我遗憾的地方。{w=0.2}"
-    tomori calm "不过，既然爱音都说没关系了，那在这个世界上，就是真的再也没有任何关系了。"
-    tomori calm "你就照这样活下去，永远不再听他们的话。我在心里对自己说，我答应你，永不。{w=0.2}{nw}"
+    tomori_thought calm "那扇门通哪儿？通另一条街。逃跑用的。一扇用来逃跑的门。{w=0.2}不能像你一样，这是让我遗憾的地方。{w=0.2}"
+    tomori_thought calm "不过，既然爱音都说没关系了，那在这个世界上，就是真的再也没有任何关系了。"
+    tomori_thought calm "你就照这样活下去，永远不再听他们的话。我在心里对自己说，我答应你，永不。{w=0.2}{nw}"
     extend "\n我们还有那么漫长的几天，我们还有太多太多可以并肩去做的事情。"
-    tomori smile "上天在最后收回了全部的苛责，并把千早爱音送到了我空无一人的病床前。{w=0.2}{nw}"
+    tomori_thought smile "上天在最后收回了全部的苛责，并把千早爱音送到了我空无一人的病床前。{w=0.2}{nw}"
     extend "\n我在这荒芜的人世间，再也找不到比这更加浩大、更加纯粹的至高幸福了。{w=0.2}{nw}"
     extend "\n谢谢你。真的无尽感谢。无言以表。"
 

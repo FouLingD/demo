@@ -28,7 +28,7 @@ label ch08_nightbus:
     play sound sfx_footsteps
     show anon hosp 08 gentle at center_standee with dissolve
     "千早爱音拉着我的风衣袖子，我们两人走在空无一人的走廊正中央。{w=0.15}{nw}"
-    tomori smile "现在，爱音来了。{w=0.15}{nw}"
+    tomori_thought smile "现在，爱音来了。{w=0.15}{nw}"
     extend "\n我们要活下去，把剩下的时间全部烧成灰烬。"
 
     stop bgs fadeout 1.5
@@ -99,7 +99,7 @@ label ch08_nightbus:
     "咔嚓。{w=0.15}{nw}"
     extend "咬碎了。"
     play sound sfx_candy_jar
-    tomori soft "我把糖罐放进风衣内袋，贴着肋骨。{w=0.15}{nw}"
+    tomori_thought soft "我把糖罐放进风衣内袋，贴着肋骨。{w=0.15}{nw}"
     extend "\n叮当，叮当。走动时有轻微的响动。"
 
     tomori soft "……很甜。"
@@ -177,7 +177,7 @@ label ch08_nightbus:
     camera:
         easein 0.8 zoom 1.08 yoffset 12
     "爱音从背后握住我的手，带着我的手指一起握紧了黑色的塑料摇杆。"
-    tomori calm "我会变成什么。我害怕。{w=0.15}{nw}"
+    tomori_thought calm "我会变成什么。我害怕。{w=0.15}{nw}"
     extend "\n快来。快来我身边。快，给我一点您的力量。{w=0.15}{nw}"
     extend "\n我松开手。"
 
@@ -358,9 +358,9 @@ label ch08_nightbus:
 
     "她们开始说话了。{w=0.15}{nw}"
     extend "\n准确地说，是爱音在说，立希皱着眉头偶尔冷淡地回敬一两句。"
-    tomori calm "立希离我远着呢。{w=0.15}{nw}"
+    tomori_thought calm "立希离我远着呢。{w=0.15}{nw}"
     extend "\n就像我小时候掉进水池里，眼前漆黑一片，不管怎么挣扎，什么也抓不住。那时候岸上的人，不知道在什么遥远的地方。"
-    tomori sadaway "练习室也好，祥子也好，现在我想起来，反倒难过。{w=0.15}{nw}"
+    tomori_thought sadaway "练习室也好，祥子也好，现在我想起来，反倒难过。{w=0.15}{nw}"
     extend "\n我们俩都是无辜之人。只是我现在已经时日无多了。"
     "立希最后还是没有坐下。{w=0.15}{nw}"
     extend "\n她端着她的杏仁豆腐和熊猫饮料走了，走之前对我说了一句话。"
@@ -376,16 +376,16 @@ label ch08_nightbus:
     show anon hosp 07 normal_1 at center_standee with dissolve
     "我点点头。{w=0.15}{nw}"
     extend "什么都没有解决。"
-    tomori soft "我又感到幸福。{w=0.15}{nw}"
+    tomori_thought soft "我又感到幸福。{w=0.15}{nw}"
     extend "这真是不可思议。"
-    tomori calm "明明时间还在从地板缝里往上漫，明明那个致命的日子还在前面的某处等着我。{w=0.15}{nw}"
+    tomori_thought calm "明明时间还在从地板缝里往上漫，明明那个致命的日子还在前面的某处等着我。{w=0.15}{nw}"
     extend "\n我还是那个不会呼吸的怪物，还是那个连一句完整的道歉都说不明白的人。"
-    tomori soft "但我刚才抓到了一只企鹅。{w=0.15}{nw}"
+    tomori_thought soft "但我刚才抓到了一只企鹅。{w=0.15}{nw}"
     extend "\n我喝到了热牛奶。{w=0.15}{nw}"
     extend "我把爱音介绍给了立希。"
-    tomori calm "哪怕明天就要迎来休止符。{w=0.15}{nw}"
+    tomori_thought calm "哪怕明天就要迎来休止符。{w=0.15}{nw}"
     extend "\n我热爱生活，哪怕它已经到了这个份上。"
-    tomori calm "很好，我找到合适的词了。{w=0.15}{nw}"
+    tomori_thought calm "很好，我找到合适的词了。{w=0.15}{nw}"
     extend "\n热牛奶。红色的按钮。塑料桌布。{w=0.15}{nw}"
     extend "\n这毫无意义，但最终，我们相信了。{w=0.15}{nw}"
     extend soft "\n别管我。让我再在这个梦里多走几步。"
@@ -410,7 +410,7 @@ label ch08_nightbus:
     show anon hosp 08 gentle at center_standee, standee_step_in with dissolve
     play sound sfx_running_corridor
     "她转过身，抓住我的手。"
-    tomori calm "快来，好走得更快。{w=0.15}{nw}"
+    tomori_thought calm "快来，好走得更快。{w=0.15}{nw}"
     extend "快。就这样。快。{w=0.15}{nw}"
     extend "\n我们一起跑过了白色的斑马线。"
 
