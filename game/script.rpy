@@ -73,12 +73,32 @@ label chapter_select_menu:
             jump start
 
 label game_credits:
+    $ _credits_prev_skip = _skipping
+    $ quick_menu = False
+    window hide
     scene black with fade
-    play music bgm_dialogue_warm fadein 2.0 loop
 
-    centered "{size=48}《二手时间 - After the Rooftop》{/size}\n\n{size=28}全剧终{/size}"
-    centered "{size=28}原案：BanG Dream! It's MyGO!!!!!\n角色：高松灯 · 千早爱音 · 长崎素世 · 丰川祥子 · 椎名立希 · 若叶睦{/size}"
-    centered "{size=28}感谢您的阅读。{/size}"
+    ## 若工程中放置了片尾 ED 视频（video/ed.webm 或 video/ed.mp4），优先播放；
+    ## 无论是正常播完还是点击/按键跳过，之后均必触手写信收尾演出。
+    python:
+        _ed_video = None
+        for _cand in ("video/ed.webm", "video/ed.mp4"):
+            if renpy.loadable(_cand):
+                _ed_video = _cand
+                break
 
-    stop music fadeout 2.0
+    if _ed_video:
+        stop music fadeout 1.0
+        $ renpy.movie_cutscene(_ed_video)
+    else:
+        play music bgm_dialogue_warm fadein 2.0 loop
+        centered "{size=48}《二手时间 - After the Rooftop》{/size}\n\n{size=28}全剧终{/size}"
+        centered "{size=28}原案：BanG Dream! It's MyGO!!!!!\n角色：高松灯 · 千早爱音 · 长崎素世 · 丰川祥子 · 椎名立希 · 若叶睦{/size}"
+        centered "{size=28}感谢您的阅读。{/size}"
+        stop music fadeout 2.0
+
+    ## 无论是否跳过 ED，均重置快进状态并进入必触手写信结局
+    $ _skipping = False
+    call ending_letter
+    $ _skipping = _credits_prev_skip
     return
