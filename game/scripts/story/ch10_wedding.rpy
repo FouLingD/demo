@@ -51,6 +51,7 @@ label ch10_wedding:
     window hide
     scene ed_d_dark_ink with dissolve
 
+    show vow_corridor at vow_gap(1440, 4, 586, 3.8)
     ed_d_black "被我用“只剩七天”的谎言哄骗着、此刻熟睡得不省人事的小灯，就算不是停止，也是被我亲手截断了原本正常的时间，沉入了只属于我一个人的暗井里，难道不是吗？"
     ed_d_black "对走投无路的我来说，也许她就是生命本身，是可以放心地去触摸、去独占的生命。"
     ed_d_black "当看见她颈窝与侧腹上残留的微红印记时，我终于翻然觉悟到了那种从不曾拥有过的对存在的确信。"
@@ -63,6 +64,7 @@ label ch10_wedding:
     ed_d_black "看着她熟睡的脸庞，听着她轻浅的呼吸，一想到只要这个谎言被戳穿，我就再也看不见这双黄褐色的眼睛毫无阴霾地对我睁开了，"
     ed_d_black "再也听不见她对我说“喜欢”了，这多痛心啊！多让人胆寒啊！"
     ed_d_black "如果一切都按照理智进行就好了，可是相反，好像一切都不由我们，而是由着某种疯狂的惯性在进行着。"
+    show vow_corridor at vow_gap(1440, 586, 6, 2.2)
     ed_d_black "就仿佛我用一张假死刑判决书偷窃了她的生命和爱情——是的，不要否认，所有人准都会这样谴责我的。"
     ed_d_black "我这十六年里做了不少蠢事、逃避了不少丢脸的丑事，但是其中只有拐走高松灯这一件，我不后悔，而且死也不可能后悔。"
     ed_d_black "哪怕从定义上说，那“最后七天”就是彻头彻尾的谎言，是一种非实在的伪装现实，是一场类似马戏团或剧场里蹩脚魔术师制造的海市蜃楼；可为了留住她，我已经接纳了来自内心的恶念，并且心甘情愿按照自己的全部实力为这个恶念服务。"
@@ -79,7 +81,7 @@ label ch10_wedding:
     play sound sfx_strike
     $ photosnap(duration=0.22)
     scene ed_d_clinical_white with flash_white
-    ed_d_white "“高松太太，您放心，501床的复查结果没有任何问题，\n那孩子只是贫血和神经性低热，身体已经完全康复了。”"
+    ed_d_white "“高松太太，您放心，501床的复查结果没有任何问题，\n那孩子只是贫血和神经性低热，身体已经{color=#a3312e}完全康复{/color}了。”" (screen="vow_report")
 
     window auto
     scene bg corridor_04_blue with ed_cut
@@ -142,6 +144,7 @@ label ch10_wedding:
     # 2. 晨光百叶窗与“我想为你穿一次婚纱”
     # ==========================================
     scene bg bedroom_01_orange with dissolve
+    show vow_slats
     play music bgm_dialogue_warm fadein 2.0 loop
 
     "晨光透过百叶窗缝落在床单上。这像是旋转过后的监狱栏杆。{w=0.2}{nw}"
@@ -167,9 +170,10 @@ label ch10_wedding:
     show anon hosp 08 gentle at standee_nod
     anon "是的。"
 
-    tomori smile "我想为你穿一次婚纱。"
+    show anon hosp 08 gentle at vow_listen
+    tomori smile "我想为你穿一次婚纱。" (screen="vow_aside", what_color="#fff6ed")
 
-    show anon hosp 03 curious_3 at standee_jump
+    show anon hosp 03 curious_3 at center_standee, standee_jump
     "……出于某种本能，我的身子往前微微弯了一下，而我仿佛下一秒就要脱口而出一声“哈？！”。{w=0.2}{nw}"
     show anon hosp 08 gentle at center_standee
     extend "\n但是，没有。现在不需要表演那些东西。"
@@ -494,6 +498,7 @@ label ch10_wedding:
     camera at default
     show taki 03 sad at unfocus_standee_left
     show anon hosp 06 pain at focus_standee_right with dissolve
+    show vow_fault behind anon, taki at vow_divide
     anon "……我多么希望这是真的。{w=0.3}{nw}"
     show anon hosp 10 tears at focus_standee_right
     extend "\n可是并不是。"
@@ -505,6 +510,7 @@ label ch10_wedding:
     show anon hosp 06 pain at focus_standee_right
     show taki 02 normal_2 at unfocus_standee_left
     anon "我说，根本没有什么后遗症。{w=0.2}{nw}"
+    show vow_fault behind anon, taki at vow_break
     extend "\n医院的复查报告单现在就揣在我的口袋里——上面写着她只是贫血和神经性低热，身体早就康复了。{w=0.2}{nw}"
     show anon hosp 10 tears at focus_standee_right
     extend "我多么希望她真的只剩下最后六天，那样她就永远只属于我一个人了……可是并不是。"
@@ -648,6 +654,7 @@ label ch10_wedding:
     anon "我请你原谅。"
 
     hide taki with dissolve
+    show vow_train
     "继之以沉默。{w=0.2}"
     "我在城里是孤独的，在生活里也是。我满心爱着那个女孩，而女孩将要走了，永远离开我，远离我的身体。{w=0.2}我心里像在居丧。而站在我对面的立希知道这个。"
 
@@ -702,6 +709,7 @@ label ch10_wedding:
     extend "千早，虽然我还是很难喜欢你……但至少你让她活过来了。哪怕只有这几天。"
 
     scene bg cloud_01_orange with dissolve
+    show vow_train
     "她望着远处的铁路线。列车正进站。{w=0.2}{nw}"
     extend "\n立希忽然问我："
 

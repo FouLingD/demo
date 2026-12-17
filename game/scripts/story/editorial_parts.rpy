@@ -280,7 +280,9 @@ label editorial_part5a:
     ed_tomori_l "“我需要你保证。或者是、您的保证。我需要您保证不会嫌弃我。否则我就把你也拉到海里。”"
     ed_anon_r "“我保证，小灯，我从来没有对你说过谎话。我不忍心欺骗你，如果之前曾经说过谎，请原谅我，绝对不会再有这样的事情了。我想吻一下您。时间要到了，我们要动身了。”"
 
-    ed_beat_c "亲吻无始无终。"
+    show vow_sea at vow_horizon(404, 226)
+    ed_beat_c "亲吻无始无终。" (screen="vow_beat")
+    hide vow_sea
     ed_sub_l "我们是两个背着大人偷跑出来的孩子，在拿一整座汪洋大海当我们的玩具。"
 
     scene black with ed_fade
@@ -315,10 +317,13 @@ label editorial_part5b_taki:
     ed_anon_l "请你理解，我现在没必要去见以前的人，我何苦要把这一袋子旧纸片背在身上、替你们转交呢？那是你们以前的事，而别人的事我总是忘，也做不好。别了，椎名同学。很高兴认识你——尽管只有这一个下午。”"
 
     scene ed_black_ink with ed_cut
+    show vow_corridor at vow_gap(1440, 2, 486, 1.0)
     ed_sub_l "她站起来，立希也起身。她伸出一只贴着创可贴的瘦手，立希握了一下。"
     ed_taki_r "“别了，优等生小姐。很高兴认识你——尽管只有这几天。”"
     ed_anon_l "“再见。”"
+    show vow_corridor at vow_gap(1440, 486, 2, 0.82)
     ed_l "椎名立希转身穿过玄关走了出去。我看着铁门合拢。我听着她的帆布鞋走过铺着仿大理石地砖的公寓长廊。过了一会儿，擦地声渐小，最后归于安静。"
+    hide vow_corridor with ed_fade
     ed_l "我还在听，为什么？莫非指望她突然停步，转身回来，把我和爱音从这间屋子里拽出去吗？好吧，她没有，那是我们在去海边前最后一次见她。"
     ed_l "我再也没有见到以前乐队里的那些人——除了车站的检票员。和她们说再见的方法还没有被发明出来。"
 
@@ -343,6 +348,9 @@ label editorial_part6_sea_vow:
     ed_sub_l "她睁开眼，但没有看我。她只是坐在那里，看着玻璃窗。"
     ed_anon_l "“丰川祥子！”"
     ed_l "她说了一声。但我知道这不是因为祥子。祥子什么都不是，那只不过是个名字。"
+    show expression Solid("#050507") as vow_curtain:
+        xoffset 1920
+        easein 0.52 xoffset 0
     ed_l "爱音站起来，拉上了遮光布窗帘，就这样，一下子，海就没了。我起身去小厨房热晚饭。小冰箱里还有两盒草莓布丁。别的就没什么了。"
     ed_l "我想，那就是结束了吧。今晚我们会把这间屋子打扫干净。"
 
@@ -358,6 +366,7 @@ label editorial_part6_sea_vow:
 
     ed_anon_l "“我记得我第一次拉住你的手，也是在这样的平交道前面。你记得吗？”"
     ed_tomori_l "“记得。那时候刚下过雨，你的手心全是汗。”"
+    show vow_train
     ed_anon_l "“那天我刚从医院偷跑出来，你也刚从五楼下来。火车开过去的时候声音特别大，我怕你走丢，就一把拽住你的袖子，后来干脆握住你的手。"
     ed_anon_l "真没想到，明明才过了不到一个礼拜，我再去牵你的手，却觉得好像已经隔了好几十年一样。只不过地方不一样，天气不一样，我们剩下的时间也不一样了。”"
     ed_tomori_l "“第一次演出结束那天，祥子很开心，爽世很开心，立希也很开心。连台下那些我不认识的人都在鼓掌，都很开心。而我呢？我站在麦克风后面，反而是最悲哀的人。”"
@@ -387,6 +396,7 @@ label editorial_part6_sea_vow:
     ed_anon_l "“你那时候为什么不试着叫我？”"
     ed_tomori_l "“由于那个词当时还不存在，我就一直闭着嘴。"
     ed_tomori_l "那是一个缺词，一个空词，在这个词正中间挖了一个大窟窿，所有别的词都会掉进这个窟窿里被埋掉。"
+    show vow_corridor at vow_gap(1440, 2, 680, 2.0)
     ed_tomori_l "我没办法说出它来，但我可以让它装满响动。直到你推开501的房门，这个词才有了四个音节：千早爱音。”"
 
     scene ed_sea_wide_right at ed_bg_breath with ed_cut
@@ -397,8 +407,8 @@ label editorial_part6_sea_vow:
     ed_tomori_l "“这里，直到那条干涸的河床，叫什么名字？”"
     ed_anon_l "“九十九里滨。河床那边，还是九十九里滨。一切，这里的一切，都是我们的海滩。”"
     ed_tomori_l "“我已经把自己叫什么名字忘得一干二净了。那么你呢？你叫什么名字？”"
-    ed_anon_l "“千——早——爱——音。这是我的名字。”"
-    ed_tomori_l "“千——早——爱——音。这是你的名字。”"
+    ed_anon_l "{size=58}{color=#FFB3C9}“千——早——爱——音。{/color}{/size}\n这是我的名字。”" (screen="vow_name")
+    ed_tomori_l "{size=58}{color=#9BE3F7}“千——早——爱——音。{/color}{/size}\n这是你的名字。”" (screen="vow_name", show_answer=True)
     ed_anon_l "“是的。我们就到此为止，仅此而已，而且永远停留在这里。你的名字是高松灯。五——楼——的——高——松——灯。”"
     ed_tomori_l "“跟我说睡觉吧，爱音。天亮的时候会发生什么？”"
     ed_anon_l "“有一会儿工夫你会觉得晃眼。然后你开始看我。分辨出沙子和海水，然后是海水和亮光，然后是你的身体和我的身体。然后你把夜里的冷气分出来交给我。再然后，你就会听见整座大海的声音了。”"
@@ -412,6 +422,7 @@ label editorial_part6_sea_vow:
 
     scene ed_black_ink with ed_cut
 
+    show vow_rain at vow_fall
     ed_sub_l "高松灯醒过来的时候，立希已经走了。房间里只剩下我和她两个人。雨停了，接着又下起来，比刚才更大。"
     ed_tomori_l "“爱音，总有一天，你必须对以后认识的朋友讲述发生过的一切，在你和我之间的，在千早爱音和高松灯之间的。"
     ed_tomori_l "你必须讲述一切，讲我们的高兴也讲我们的难受，讲我们怎么从五楼逃出来，也讲我们怎么在商场里抓那只企鹅。"
@@ -420,7 +431,9 @@ label editorial_part6_sea_vow:
     ed_anon_r "“为什么要对以后的人讲？为什么要讲给她们听？”"
     ed_tomori_l "“因为她们会带着她们的难受去听懂这个故事。”"
     ed_anon_r "“假如没有难受呢？”"
-    ed_beat_c "“那么一切都会被忘掉。”"
+    hide vow_rain with ed_cut
+    show vow_sea at vow_horizon(404, 14, 0.66)
+    ed_beat_c "“那么一切都会被忘掉。”" (screen="vow_beat")
 
     scene black with ed_fade
     window auto

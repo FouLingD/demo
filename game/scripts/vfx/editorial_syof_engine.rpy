@@ -47,6 +47,13 @@ init -5 python:
         tail = rest[take:]
         return u"{}{{color={}}}{}{{/color}}{}".format(prefix_tags, accent_color, head, tail)
 
+    class EditorialCharacter(renpy.character.ADVCharacter):
+        # 在引擎计算出字位置前上色；say screen 的 what 必须保持原样。
+        def do_display(self, who, what, **display_args):
+            if self.screen == "editorial_say":
+                what = ed_accent_first(what, self.show_args.get("ed_accent"))
+            super().do_display(who, what, **display_args)
+
 
 # ==============================================================================
 # 1. 背景与剪影图层注册（1920x1080）
@@ -227,8 +234,6 @@ screen editorial_say(
     zorder 90
     style_prefix "editorial"
 
-    $ display_what = ed_accent_first(what, ed_accent) if ed_accent else what
-
     if ed_side == "left":
         frame:
             background None
@@ -239,7 +244,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_left
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -265,7 +270,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_right
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -290,7 +295,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_left
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -315,7 +320,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_right
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -340,7 +345,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_center
 
-            text display_what id "what":
+            text what id "what":
                 ypos 0
                 font ed_font
                 size ed_size
@@ -450,7 +455,7 @@ define ed_sub_r = Character(
 )
 
 # 暗底首字角色印象色对白（用于 Part 5 / Part 6 高密度问答）
-define ed_anon_l = Character(
+define ed_anon_l = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -463,7 +468,7 @@ define ed_anon_l = Character(
     show_ed_cps=56
 )
 
-define ed_anon_r = Character(
+define ed_anon_r = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -476,7 +481,7 @@ define ed_anon_r = Character(
     show_ed_cps=56
 )
 
-define ed_tomori_l = Character(
+define ed_tomori_l = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -489,7 +494,7 @@ define ed_tomori_l = Character(
     show_ed_cps=54
 )
 
-define ed_tomori_r = Character(
+define ed_tomori_r = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -502,7 +507,7 @@ define ed_tomori_r = Character(
     show_ed_cps=54
 )
 
-define ed_taki_r = Character(
+define ed_taki_r = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -517,7 +522,7 @@ define ed_taki_r = Character(
 
 # Part 2 粉灰交替单人剪影对白（31px 尚古明朝体 Light + 首字主题色）
 # 爱音：粉底、爱音剪影在左、字在右（樱粉首字）
-define ed_p2_anon = Character(
+define ed_p2_anon = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -533,7 +538,7 @@ define ed_p2_anon = Character(
 )
 
 # 高松灯：灰底、灯剪影在右、字在左（冰蓝首字）
-define ed_p2_tomori = Character(
+define ed_p2_tomori = EditorialCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
