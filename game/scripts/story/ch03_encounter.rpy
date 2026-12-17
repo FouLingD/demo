@@ -483,7 +483,7 @@ label ch03_encounter:
 
     "千早爱音原本晃来晃去的动作彻底停住了。但很快，她用力拍了拍自己的脸颊。"
 
-    play music anon fadein 1.5 loop
+    play music banter fadein 1.5 loop
     show anon hosp 08 gentle at anon_center
 
     anon "那、那就说明你超走运的嘛……{w=0.4}"
@@ -494,6 +494,7 @@ label ch03_encounter:
 
     tomori ehh "……{w=0.4}那，千早同学什么时候带我去伦敦呢？{nw}"
     stop music
+    play music banter_break
 
     show anon hosp 04 shy_1 at anon_center, standee_shake_h
     anon "咳！{w=0.2}咳咳咳……！{w=0.4}"
@@ -516,7 +517,8 @@ label ch03_encounter:
     anon "至少……{w=0.4}至少也要等我们都高中毕业以后吧！"
     anon "不对！{w=0.4}要等本小姐什么时候有空了才行！"
 
-    play music anon fadein 2.0 loop
+    stop music
+    play music banter fadein 2.0 loop
 
     tomori_thought calm "她一口气说了很长一串话，最后几个字时她自己也开始信不过了，声音渐隐。{w=0.1}我想，这只不过是她随口胡诌的一句场面话罢了。"
     tomori_thought calm "{w=0.1}可即便明知是假的，我还是顺着她的描述，在脑海里勾勒出了那个遥远的国度——仿佛那里真的每样东西都精致整洁，仿佛在美好的一天结束时真能听到红色的双层巴士驶过钟楼的歌声。"

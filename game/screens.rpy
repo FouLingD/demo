@@ -134,13 +134,22 @@ screen say_ui_name_card(who, card_x, card_y, card_width, card_height, fill="#fff
             text_align 0.5
 
 
+screen tomori_thought_intro(emotion):
+    ## 内心描写首句之前的独立入场画面，不显示对白框或文字。
+    zorder 90
+    add renpy.displayable("tomori " + emotion) at tomori_thought_entry_fade
+
+
 screen say(who, what):
 
     ## 操作习惯：上滚轮 / ↑ 唤出历史记录（OpenHistory 负责快速淡入 + 书本声）。
     ## 右键、空格隐藏对话框由 config.keymap 里的 hide_windows 统一处理。
     key "history" action OpenHistory()
 
-    $ is_me = (who in ("高松灯", "我") or renpy.get_mode() == "say_me")
+    $ is_thought = (who is None and renpy.get_say_image_tag() == "tomori")
+    $ is_me = (who in ("高松灯", "我") or renpy.get_mode() == "say_me") and not is_thought
+    $ tomori_line_attrs = getattr(renpy.store, "_tomori_line_image_attributes", ()) or ()
+    $ has_tomori_avatar = is_me and renpy.get_say_image_tag() == "tomori" and bool(tomori_line_attrs)
     $ body_height = 279
     $ body_width = config.screen_width - 198
     $ body_x = (config.screen_width - body_width) // 2
@@ -165,6 +174,16 @@ screen say(who, what):
     $ body_fill = "#ffffff99"    # 60%：文本框
     $ back_fill = "#ffffff4d"    # 30%：背后的装饰方块
 
+    ## 内心旁白没有姓名卡和头像；按当前台词情绪属性显示对应的全身立绘。
+    if is_thought:
+        $ thought_emotion = tomori_line_attrs[0] if tomori_line_attrs else "calm"
+        if thought_emotion not in TOMORI_STANDEE_EMOTIONS:
+            $ thought_emotion = "calm"
+        if _tomori_thought_intro_completed:
+            add renpy.displayable("tomori " + thought_emotion)
+        else:
+            add renpy.displayable("tomori " + thought_emotion) at ui_say_fade
+
     ## 第三层：背后的装饰方块，和第一层反向随鼠标移动。
     fixed:
         xfill True
@@ -174,7 +193,7 @@ screen say(who, what):
         if who is not None:
             use say_ui_card(name_back_x, name_back_y, name_card_width, name_card_height, fill=back_fill)
 
-        if is_me and not renpy.variant("small"):
+        if has_tomori_avatar and not renpy.variant("small"):
             use say_ui_card(avatar_back_x, avatar_back_y, avatar_size, avatar_size, fill=back_fill)
 
     ## 第二层：文本框本身不随鼠标动，保证文字稳定好读；
@@ -212,7 +231,7 @@ screen say(who, what):
         if who is not None:
             use say_ui_name_card(who, name_x, name_y, name_card_width, name_card_height, fill=front_fill)
 
-        if is_me and not renpy.variant("small"):
+        if has_tomori_avatar and not renpy.variant("small"):
             use say_ui_card(avatar_x, avatar_y, avatar_size, avatar_size, fill=front_fill)
 
             add renpy.display.layout.Crop(
@@ -350,7 +369,7 @@ screen quick_menu():
     ## Ensure this appears on top of other screens.
     zorder 100
 
-    if quick_menu:
+    if quick_menu and not _tomori_thought_intro_active:
 
         hbox:
             style_prefix "quick"
@@ -1530,16 +1549,17 @@ screen quick_menu():
 
     zorder 100
 
-    hbox:
-        style_prefix "quick"
+    if not _tomori_thought_intro_active:
+        hbox:
+            style_prefix "quick"
 
-        xalign 0.5
-        yalign 1.0
+            xalign 0.5
+            yalign 1.0
 
-        textbutton _("Back") action Rollback()
-        textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-        textbutton _("Auto") action Preference("auto-forward", "toggle")
-        textbutton _("Menu") action ShowMenu()
+            textbutton _("Back") action Rollback()
+            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
+            textbutton _("Auto") action Preference("auto-forward", "toggle")
+            textbutton _("Menu") action ShowMenu()
 
 
 style window:

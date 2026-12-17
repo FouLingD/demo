@@ -1,8 +1,11 @@
 ﻿## ch05_notebook.rpy - 第五章：活动室里的残缺笔记本
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_interior_01_blue / corridor_01_blue / hospital_exterior_01_orange / cg starry_sky / cg closeup rooftop
+## 开场静态背景避免相机动画或全局视差在 NVL 页面下方露出透明区域。
 ## 立绘规范：anon hosp 01~10 规范病房立绘
 ## 主视角 Side Image 头像差分系统：高频切换 + extend 句子内微表情拆分
+
+image ch05_opening_bg = "images/bg/hospital_interior_01_blue.png"
 
 label ch05_notebook:
     $ current_chapter = 5
@@ -10,14 +13,10 @@ label ch05_notebook:
     $ quick_menu = True
 
     # 医院活动室，雨后黄昏（hospital_interior_01_blue）
-    scene bg hospital_interior_01_blue with fade
+    camera at default
+    scene ch05_opening_bg with fade
     play bgs bgs_hospital fadein 2.0 loop
     play music autumn fadein 2.0 loop
-
-    # 镜头微距沉浸运镜，聚焦窗前沉思
-    camera:
-        pos (0.5, 0.52) zoom 1.03
-        warp ease_in_out_sine 8.0 pos (0.5, 0.49) zoom 1.0
 
     # NVL 全屏文学模式（vn_white）搭配静谧留白演出
     nvl clear
@@ -50,10 +49,10 @@ label ch05_notebook:
 
     # 爱音推门找到活动室
     play sound sfx_door_slide
-    show anon hosp 08 gentle at anon_door
+    show anon hosp 08 gentle at anon_door, standee_shake_h
     $ renpy.pause(0.65, hard=True)
     play music banter fadein 0.5 loop
-    anon "找到你啦，{w=0.4}高松同学！" with standee_shake_h
+    anon "找到你啦，{w=0.4}高松同学！"
 
     tomori_thought calm "爱音手里攥着一盒插着吸管的橙汁，大步流星地走过来，在我对面的单人沙发上坐下。"
     show anon hosp 07 normal_1 at anon_sit

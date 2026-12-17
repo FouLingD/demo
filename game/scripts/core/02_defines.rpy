@@ -13,6 +13,17 @@ define STANDEE_ZOOM = 0.315
 ## 腿部继续向下延伸出画面底部，不留空边。改这三个值即可整体调整取景。
 define STANDEE_X = 0.5
 define STANDEE_AY = 0.0
+define TOMORI_STANDEE_EMOTIONS = (
+    "ah", "ah2", "annoyed", "awkward", "babble", "babble2", "bitter",
+    "calm", "concern", "shy", "shy2", "ehh", "hmm", "pout", "smile",
+    "smile2", "pain", "pain2", "tears", "tears2", "surprised", "ramble",
+    "sadaway", "sullen", "sullen2", "soft", "wtf", "hm", "lol", "lol2"
+)
+
+default _tomori_line_image_attributes = ()
+default _tomori_thought_intro_sequence_done = False
+default _tomori_thought_intro_active = False
+default _tomori_thought_intro_completed = False
 
 init python:
     # 传说之下风格：打字机打字时播放专属乐器拨片/杂音音效
@@ -80,6 +91,84 @@ init python:
                     _mouth_sync(None)
         return _blip_cb
 
+    ## 内心旁白期间暂时收起场上已有角色立绘，并在该句结束后按原表情、站位和层级恢复。
+    _TOMORI_THOUGHT_SPRITE_TAGS = frozenset((
+        "tomori", "anon", "taki", "soyo", "mutsumi", "sakiko",
+        "doctor", "nurse", "nurse_a", "nurse_b", "nurse_c",
+        "patrol_nurse", "nurse_head", "intern_doctor", "mother", "father",
+        "grandpa", "unknown", "pink_girl"
+    ))
+    if not hasattr(store, "_tomori_thought_hidden_standees"):
+        store._tomori_thought_hidden_standees = []
+
+    def _hide_standees_for_tomori_thought():
+        if store._tomori_thought_hidden_standees:
+            return
+
+        zorders = dict(renpy.get_zorder_list("master"))
+        hidden = []
+
+        for tag in sorted(set(renpy.get_showing_tags("master")) & _TOMORI_THOUGHT_SPRITE_TAGS):
+            attrs = renpy.get_attributes(tag, "master") or ()
+            at_list = renpy.get_at_list(tag, "master") or []
+            hidden.append((tag, attrs, at_list, zorders.get(tag, 0)))
+            renpy.hide(tag, layer="master")
+
+        store._tomori_thought_hidden_standees = hidden
+
+    def _restore_standees_after_tomori_thought():
+        hidden = store._tomori_thought_hidden_standees
+        store._tomori_thought_hidden_standees = []
+
+        if not hidden:
+            return
+
+        showing = set(renpy.get_showing_tags("master"))
+        for tag, attrs, at_list, zorder in hidden:
+            ## 剧本若已在内心段落间重新展示这个角色，保留新表情和新位置。
+            if tag in showing:
+                continue
+
+            name = " ".join((tag,) + tuple(attrs))
+            renpy.show(name, at_list=at_list, layer="master", zorder=zorder)
+
+    def tomori_thought_callback(event, interact=True, **kwargs):
+        if event == "show" and interact:
+            if store._tomori_thought_intro_active:
+                renpy.hide_screen("tomori_thought_intro")
+                store._tomori_thought_intro_active = False
+                store._tomori_thought_intro_completed = True
+            _hide_standees_for_tomori_thought()
+
+        blip_cb_tomori(event, interact=interact, **kwargs)
+
+        if event == "end":
+            store._tomori_thought_intro_completed = False
+            _restore_standees_after_tomori_thought()
+
+    def start_tomori_thought_intro(emotion):
+        """Show Tomori's first thought portrait, then pause before its dialogue starts."""
+        if store._tomori_thought_intro_sequence_done or renpy.warp.warping:
+            return
+
+        if emotion not in TOMORI_STANDEE_EMOTIONS:
+            emotion = "calm"
+
+        store._tomori_thought_intro_sequence_done = True
+        store._tomori_thought_intro_active = True
+        store._tomori_thought_intro_completed = False
+        _hide_standees_for_tomori_thought()
+        renpy.hide_screen("say")
+        renpy.show_screen("tomori_thought_intro", emotion=emotion)
+        renpy.pause(2.4, hard=True)
+
+    class TomoriCharacter(renpy.character.ADVCharacter):
+        """Capture only attributes written on this specific Tomori dialogue line."""
+        def __call__(self, what, *args, **kwargs):
+            attrs = renpy.game.context().say_attributes
+            store._tomori_line_image_attributes = tuple(attrs or ())
+            return super(TomoriCharacter, self).__call__(what, *args, **kwargs)
+
     blip_cb_tomori = make_blip_callback("audio/sfx/blip_tomori.ogg")
     blip_cb_anon = make_blip_callback("audio/sfx/blip_anon.ogg", "anon")
     blip_cb_soyo = make_blip_callback("audio/sfx/blip_soyo.ogg", "soyo")
@@ -104,7 +193,7 @@ define narrator = Character(
 )
 
 # 主要角色（绑定立绘与头像标签 image="...", 支持自动属性联动与 SideImage）
-define tomori = Character(
+define tomori = TomoriCharacter(
     "高松灯",
     image="tomori",
     who_color="#000000",
@@ -116,16 +205,14 @@ define tomori = Character(
     what_slow_cps=32
 )
 
-# 高松灯的心理描写（内心独白）：对话仍用 tomori（“”），心理用 tomori_thought（（））
-define tomori_thought = Character(
-    "高松灯",
+# 高松灯的心理描写：使用无姓名的旁白栏；say 界面按 image tag 显示对应全身立绘。
+define tomori_thought = TomoriCharacter(
+    None,
     image="tomori",
     who_color="#000000",
     who_outlines=[],
     what_color="#000000",
-    callback=blip_cb_tomori,
-    what_prefix="（",
-    what_suffix="）",
+    callback=tomori_thought_callback,
     what_slow_cps=32
 )
 
@@ -1193,7 +1280,41 @@ image anon hosp 07 normal_3 = Transform("images/cha/Anon Hospital/anon-H-07-norm
 image anon hosp 08 gentle = Transform("images/cha/Anon Hospital/anon-H-08-gentle.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image anon hosp 09 confess = Transform("images/cha/Anon Hospital/anon-H-09-confess.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image anon hosp 10 tears = Transform("images/cha/Anon Hospital/anon-H-10-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-## 2. 椎名立希（Taki）立绘差分
+
+## 2. 高松灯（Tomori）病房全身立绘差分
+## 文件名编号保留作注释，情绪属性与台词中 tomori_thought 的差分名对应。
+image tomori ah = Transform("images/cha/Tomo Hospital/tomori-H-01-ah1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori ah2 = Transform("images/cha/Tomo Hospital/tomori-H-01-ah2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori annoyed = Transform("images/cha/Tomo Hospital/tomori-H-02-annoyed.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori awkward = Transform("images/cha/Tomo Hospital/tomori-H-03-awkward.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori babble = Transform("images/cha/Tomo Hospital/tomori-H-04-babble.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori babble2 = Transform("images/cha/Tomo Hospital/tomori-H-04-babble2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori bitter = Transform("images/cha/Tomo Hospital/tomori-H-05-bitter.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori calm = Transform("images/cha/Tomo Hospital/tomori-H-06-calm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori concern = Transform("images/cha/Tomo Hospital/tomori-H-07-concern.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori shy = Transform("images/cha/Tomo Hospital/tomori-H-08-shy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori shy2 = Transform("images/cha/Tomo Hospital/tomori-H-08-shy2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori ehh = Transform("images/cha/Tomo Hospital/tomori-H-09-ehh.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori hmm = Transform("images/cha/Tomo Hospital/tomori-H-10-hmm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori pout = Transform("images/cha/Tomo Hospital/tomori-H-11-pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori smile = Transform("images/cha/Tomo Hospital/tomori-H-12-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori smile2 = Transform("images/cha/Tomo Hospital/tomori-H-12-smile2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori pain = Transform("images/cha/Tomo Hospital/tomori-H-13-pain.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori pain2 = Transform("images/cha/Tomo Hospital/tomori-H-13-pain2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori tears = Transform("images/cha/Tomo Hospital/tomori-H-14-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori tears2 = Transform("images/cha/Tomo Hospital/tomori-H-14-tears2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori surprised = Transform("images/cha/Tomo Hospital/tomori-H-15-surprised.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori ramble = Transform("images/cha/Tomo Hospital/tomori-H-16-ramble.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori sadaway = Transform("images/cha/Tomo Hospital/tomori-H-17-sadaway.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori sullen = Transform("images/cha/Tomo Hospital/tomori-H-18-sullen.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori sullen2 = Transform("images/cha/Tomo Hospital/tomori-H-18-sullen2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori soft = Transform("images/cha/Tomo Hospital/tomori-H-19-soft.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori wtf = Transform("images/cha/Tomo Hospital/tomori-H-20-wtf.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori hm = Transform("images/cha/Tomo Hospital/tomori-H-21-hm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori lol = Transform("images/cha/Tomo Hospital/tomori-H-22-lol.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori lol2 = Transform("images/cha/Tomo Hospital/tomori-H-22-lol2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+
+## 3. 椎名立希（Taki）立绘差分
 image taki 01 glare = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image taki 01 glare_1 = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image taki 01 glare_2 = Transform("images/cha/Taki/Taki-glare-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
@@ -1201,12 +1322,12 @@ image taki 02 normal_1 = Transform("images/cha/Taki/Taki-normal-1.png", zoom=STA
 image taki 02 normal_2 = Transform("images/cha/Taki/Taki-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image taki 03 sad = Transform("images/cha/Taki/Taki-sad.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 
-## 3. 长崎素世（Soyo）立绘差分
+## 4. 长崎素世（Soyo）立绘差分
 image soyo 01 smile = Transform("images/cha/Soyo/Soyo-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 image soyo 01 normal = Transform("images/cha/Soyo/Soyo-normal.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
 
-## 4. 高松灯（Tomori）主视角 Side Image 头像差分（18 组情绪）
-image side tomori = "images/cha/Side/Side calm.png"
+## 5. 高松灯（Tomori）主视角 Side Image 头像差分
+image side tomori = Null()
 image side tomori ah = "images/cha/Side/Side ah.png"
 image side tomori ah2 = "images/cha/Side/Side ah2.png"
 image side tomori annoyed = "images/cha/Side/Side annoyed.png"

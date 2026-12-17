@@ -102,28 +102,29 @@ label ch01_awakening:
 
     # 规范场景：hospital_bed_01_blue（冷峻沉重的单人铁架床）
     scene bg hospital_bed_01_blue
+    camera at waking_camera_intro
     show screen eyes_opening
     with cut_white_fade
-    $ renpy.pause(4, hard=True)
+    $ renpy.pause(5, hard=True)
     hide screen eyes_opening
 
     play sound sfx_iv_drip
     play bgs bgs_hospital fadein 1.5 loop
+    camera at waking_focus_restore(1.6)
 
     nurse_a "{size=*1.5}医生！{w=0.4}3号床瞳孔出现对光反应了！{/size}"
     doctor "手电拿给我。"
     doctor "高松同学，{w=0.4}能听见我的声音吗？"
 
-    # 灯虚弱呢喃（挂规范头像 Side ah2）
-    tomori ah "……{w=0.4}"
+    tomori "……{w=0.4}"
 
     doctor "如果能听见，{w=0.4}试着眨一下眼睛。"
-    tomori_thought ah2 "我没有眨眼。{w=0.1}{nw}"
+    "我没有眨眼。{w=0.1}{nw}"
     extend "很疼。"
 
     # 剧痛剧烈咳嗽（挂规范头像 Side uff）
     play sound sfx_cough_soft
-    tomori babble "{size=*0.67}{cps=15}咳……{w=0.4}咳咳！{/cps}{/size}"
+    tomori "{size=*0.67}{cps=15}咳……{w=0.4}咳咳！{/cps}{/size}"
 
     nurse_a "{size=*1.2}侧过头！{w=0.3}别呛着！{/size}"
     "棉花擦过下巴。"
@@ -143,6 +144,7 @@ label ch01_awakening:
     # --------------------------------------------------------------------------
     play music reflection fadein 1.5 loop
 
+    $ start_tomori_thought_intro("pout")
     tomori_thought pout "看起来他们真的打算在一个刚自杀完的病人床前，{w=0.1}{nw}"
     extend "扎堆开辩论会就是了。"
 

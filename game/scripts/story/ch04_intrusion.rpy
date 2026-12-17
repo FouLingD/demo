@@ -1,16 +1,21 @@
 ﻿## ch04_intrusion.rpy - 第四章：越界的闯入与窗外的阴天
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_bed_01_blue / corridor_01_blue
+## 本章背景使用原尺寸静态图，避免视差和整层镜头变换露出透明边缘。
 ## 立绘规范：anon hosp 01~10 规范病房立绘
 ## 主视角 Side Image 头像差分系统：高频切换 + extend 句子内微表情拆分
+
+image ch04_hospital_bg = "images/bg/hospital_bed_01_blue.png"
+image ch04_corridor_bg = "images/bg/corridor_01_blue.png"
 
 label ch04_intrusion:
     $ current_chapter = 4
     $ hist_chapter_begin()
     $ quick_menu = True
+    camera at default
 
     # 阴天病房，爱音的越界闯入（hospital_bed_01_blue）
-    scene bg hospital_bed_01_blue with fade
+    scene ch04_hospital_bg with fade
     play bgs bgs_hospital fadein 2.0 loop
     play music searching fadein 2.0 loop
 
@@ -46,7 +51,7 @@ label ch04_intrusion:
     show anon hosp 08 gentle at anon_burst_in
     $ renpy.pause(0.65, hard=True)
 
-    anon "哈喽……{w=0.4}高松同学！" with standee_shake_h
+    anon "哈喽……{w=0.4}高松同学！"
     show anon hosp 02 boast
     anon "哎呀……{w=0.4}今天精神看起来不错嘛！"
 
@@ -351,10 +356,6 @@ label ch04_intrusion:
     play sound sfx_clothes_rustle
     "她把我的左手臂搭在她自己的肩膀上，另一只手揽住我的腰。"
 
-    camera:
-        warp ease_in_out_cubic 1.2 zoom 1.08 pos (0.5, 0.48) rotate -1.5
-    $ renpy.pause(1.2, hard=True)
-
     tomori_thought soft "怀着某种担心，{w=0.3}就像我是一件易碎的物品，{w=0.4}……我真不想承认，{w=0.3}但她是正确的。{w=0.1}{nw}"
     extend "有人扶着……{w=0.3}确实很有帮助。"
 
@@ -377,10 +378,6 @@ label ch04_intrusion:
     tomori_thought soft "尽管在那漫长的十六年里，我们从来没有过哪怕一秒钟的交集。{w=0.1}{nw}"
     extend "但只是因为她也喜欢被人羡慕、也因为我也在做着同样的事情——拼尽全力，想要让她觉得我是一个可以交谈的朋友。{w=0.1}{nw}"
     extend "这种巧合……让我脸红。"
-
-    camera:
-        warp ease_in_out_cubic 0.8 zoom 1.0 pos (0.5, 0.5) rotate 0.0
-    $ renpy.pause(0.8, hard=True)
 
     show anon hosp 08 gentle
     anon "呼……{w=0.4}高松同学，你看着瘦瘦小小的，怎么骨头还挺沉的嘛！"
@@ -429,19 +426,15 @@ label ch04_intrusion:
     stop music 
 
     # 两人并肩走在走廊（corridor_01_blue）
-    scene bg corridor_01_blue with push_right
+    scene ch04_corridor_bg with dissolve
     play sound sfx_footsteps
     $ renpy.pause(0.8, hard=True)
 
     tomori_thought calm "我们这样走过了二十米长的走廊。终于挪到了走廊尽头的那扇大窗户前。"
 
-    camera:
-        blur 16.0
-        warp ease_out_cubic 2.2 blur 0.0
     play music lily fadein 2.0 loop
-    $ renpy.pause(2.2, hard=True)
 
-    tomori_thought soft "好了。视野变清晰了一些。窗外是秋日午后淡金色的天空。阳光透过玻璃照在我的脸上，暖洋洋的。窗缝里漏进来的微风吹动着我的额发，带着室外干爽的气息。我双手扶着窗台，低头看着医院外面的街道。"
+    tomori_thought soft "我眨了眨眼，视野渐渐清晰了一些。窗外是秋日午后淡金色的天空。阳光透过玻璃照在我的脸上，暖洋洋的。窗缝里漏进来的微风吹动着我的额发，带着室外干爽的气息。我双手扶着窗台，低头看着医院外面的街道。"
 
     tomori_thought calm "……{w=0.4}嗯。"
 
@@ -488,7 +481,7 @@ label ch04_intrusion:
 
     "爱音吓得缩了缩脖子，飞快地拉住我的手。我被她拉着手，拖鞋在地上啪嗒啪嗒地响着。"
 
-    scene bg hospital_bed_01_blue with PushMove(0.35, "pushleft")
+    scene ch04_hospital_bg with dissolve
     show anon hosp 08 gentle at anon_door
 
     tomori_thought soft "爱音把我一路拉回病房，{w=0.3}帮我把歪掉的毛巾重新搭回铁床栏杆上。{w=0.1}{nw}"
@@ -511,10 +504,6 @@ label ch04_intrusion:
     tomori_thought soft "我在床上慢慢躺下来，{w=0.4}把脸贴在还留着一点草莓牛奶甜味的枕头上。{w=0.1}{nw}"
     extend "床头柜被她随手擦得很干净，{w=0.3}白色的水杯端端正正地摆在正中间。"
 
-    camera:
-        warp ease_in_out_cubic 2.2 pos (0.5, 0.48) zoom 1.04
-    $ renpy.pause(2.2, hard=True)
-
     tomori_thought smile "我看着天花板，{w=0.4}看着刚才她站过的那块地板，{w=0.4}看着被她碰过的窗台，{w=0.4}第一次没有再去数墙上的裂缝。"
     tomori_thought smile "{w=0.2}一闭上眼睛，我就开始想您，{w=0.3}而且只想您一个人。{w=0.2}我会整夜、整个星期都想您。"
     tomori_thought smile "{w=0.3}明天您一定要到这里来，{w=0.3}我要再见到您，{w=0.2}一次一次地再见到您。"
@@ -522,7 +511,6 @@ label ch04_intrusion:
     # 章节结束过渡
     stop music fadeout 2.5
     stop bgs fadeout 2.0
-    camera at default
     scene black with slow_dissolve
 
     $ persistent.cleared_chapter_4 = True

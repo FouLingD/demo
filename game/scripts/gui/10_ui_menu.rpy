@@ -745,6 +745,11 @@ transform ui_title_in(dur=0.75, delay=0.0):
 transform ui_say_fade:
     function ui_say_alpha_fn
 
+## Tomori 首次进入内心旁白时，让立绘用较长渐变落入画面。
+transform tomori_thought_entry_fade:
+    alpha 0.0
+    ease 2.4 alpha 1.0
+
 
 ################################################################################
 ## 动效（注意 Ren'Py 的 ease 命名是反的：easein_* 是"先快后慢"）

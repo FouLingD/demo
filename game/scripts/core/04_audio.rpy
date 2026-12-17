@@ -31,6 +31,7 @@ init python in audio:
     dreamy = "audio/bgm/bgm_dreams.ogg"
     memory = "audio/bgm/bgm_painful_memory.mp3"
     banter = "audio/bgm/bgm_banter_boops.ogg"
+    banter_break = "audio/bgm/bgm_banter_break.ogg"
     dialogue = "audio/bgm/bgm_dialogue_warm.mp3"
     looking_up = "audio/bgm/bgm_looking_up.mp3"
     seaside = "audio/bgm/bgm_above_the_mountains.mp3"
