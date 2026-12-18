@@ -4,13 +4,13 @@
 ##   背景   : 放大 BG_ZOOM 倍后反向平移，上限 = 放大出来的余量，永远不会露边
 ##   立绘   : 小幅反向平移（比背景小，避免人物像浮在地上）
 ##   UI 第一层（姓名栏 / 头像栏）: 跟着鼠标走（鼠标在左就往左）
-##   UI 第三层（背后的装饰方块）  : 与第一层反向
+##   UI 第三层（背后的装饰方块）  : 与第一层反向，幅度更小
 ##   UI 第二层（文本框）          : 不动，保证文字稳定、可读
 ##
 ## 调参：
 ##   BG_ZOOM / BG_SHIFT   背景放大倍数与用掉的余量比例
 ##   CHAR_SWAY_X/Y        立绘最大位移（像素）
-##   UI_SWAY_X/Y          第一层最大位移（像素）
+##   UI_SWAY_X/Y          第一层左右/上下最大位移（像素）；上下幅度更小
 ##   UI_FRONT_SIGN        第一层方向：-1 跟着鼠标走，+1 反过来
 ##   UI_BACK_RATIO        第三层幅度 = 第一层 × 该比例，方向恒定相反
 ##   UI_CURVE             对话框的映射曲线指数：越大 = 中心越"陡"（稍微一动就错开）、
@@ -44,6 +44,12 @@ define CHAR_DAMP = 0.78
 ## 对话框：几乎实时跟手，只留一丝缓冲
 define UI_STIFF = 450.0
 define UI_DAMP = 0.92
+
+## 唱歌段歌词与其聚光：跟着鼠标走一点点（比 UI 柔和，不干扰阅读）
+define LYRIC_SWAY_X = 14.0
+define LYRIC_SWAY_Y = 7.0
+define LYRIC_STIFF = 200.0
+define LYRIC_DAMP = 0.86
 
 ## 编辑排版场景（全屏书籍排版）：背景沿用背景层缓惯性；文字不做视差
 
@@ -202,6 +208,9 @@ init python:
                          stiff=UI_STIFF, damp=UI_DAMP)
     ## 编辑排版场景：只有背景跟随鼠标，文字保持不动
     _ed_bg_sway = BgSway(0.0, 0.0, stiff=BG_STIFF, damp=BG_DAMP)
+    ## 唱歌段歌词/聚光：同一个弹簧偏移同时驱动文字和光斑，保证两者始终对齐
+    _lyric_sway = MouseSway(-LYRIC_SWAY_X, -LYRIC_SWAY_Y,
+                            stiff=LYRIC_STIFF, damp=LYRIC_DAMP)
 
     def mouse_sway_pause():
         """菜单显示期间冻结背景、立绘与对话 UI 的鼠标视差。"""
@@ -212,7 +221,7 @@ init python:
         _SWAY_PAUSED[0] = True
         now = time.time()
 
-        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back, _ed_bg_sway):
+        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back, _ed_bg_sway, _lyric_sway):
             sway.vx = 0.0
             sway.vy = 0.0
             sway.t = now
@@ -226,7 +235,7 @@ init python:
         _SWAY_PAUSED[0] = False
         now = time.time()
 
-        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back, _ed_bg_sway):
+        for sway in (_bg_sway, _char_sway, _ui_front, _ui_back, _ed_bg_sway, _lyric_sway):
             sway.t = now
 
 

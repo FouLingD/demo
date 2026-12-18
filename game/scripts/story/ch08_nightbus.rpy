@@ -1,6 +1,6 @@
 ## ch08_nightbus.rpy - 第八章：空旷的商场与蓝色的金平糖
 ## 严格对标《素材与视觉资产规范.md》与《图片.rtf》视觉素材规范
-## 背景规范：corridor_01_blue / corridor_01_orange / restaurant_01_blue / restaurant_01_orange / arcade_01_blue / arcade_01_orange / city_02_orange / road_01_orange / bg white / bg black
+## 背景规范：restaurant_01_blue / restaurant_01_orange / arcade_01_blue / arcade_01_orange / city_02_orange / road_01_orange / bg white / bg black
 ## 立绘规范：anon hosp 01~10 全套差分, taki 01 glare / 02 normal_1 / 02 normal_2 / 03 sad
 ## 三层旁白与主视角差分系统：纯环境旁白（无立绘无头像） / 对方动作观察旁白（仅对方立绘无头像） / 高松灯主观心声与台词（tomori <emo> + 换行 extend）
 
@@ -12,9 +12,9 @@ label ch08_nightbus:
     # ==========================================
     # 1. 清晨空旷的大型商场
     # ==========================================
-    scene bg corridor_01_blue with fade
-    play music bgm_routine fadein 2.0 loop
-    play bgs bgs_hospital fadein 2.0 loop
+    scene bg corridor_05_blue with fade
+    play music heavy_rain_1 fadein 2.0 loop
+    play bgs bgs_restaurant fadein 2.0 loop
 
     "早班大巴在换乘枢纽站停靠休整的四十分钟里，{w=0.2}{nw}"
     extend "爱音摸了摸我冰凉的手腕，说去海边吹风之前必须先吃顿热乎的早饭，硬拉着我钻进了车站旁刚刚开门的大型商场。"
@@ -24,7 +24,7 @@ label ch08_nightbus:
     # Part 2：确立关系后的第一场戏（粉灰单人剪影交替 + 暗底“我已经活了十六年”独白）
     call editorial_part2
 
-    scene bg corridor_01_orange with dissolve
+    scene bg corridor_01_blue with dissolve
     play sound sfx_footsteps
     show anon hosp 08 gentle at center_standee with dissolve
     "千早爱音拉着我的风衣袖子，我们两人走在空无一人的走廊正中央。{w=0.15}{nw}"
@@ -36,7 +36,7 @@ label ch08_nightbus:
     # ==========================================
     # 2. 负一层面包房与蓝色的金平糖
     # ==========================================
-    scene bg restaurant_01_blue with dissolve
+    scene bg corridor_02_blue with dissolve
     play music bgm_dialogue_warm fadein 1.5 loop
 
     show anon hosp 02 boast at anon_burst_in
@@ -99,7 +99,7 @@ label ch08_nightbus:
     "咔嚓。{w=0.15}{nw}"
     extend "咬碎了。"
     play sound sfx_candy_jar
-    tomori_thought soft "我把糖罐放进风衣内袋，贴着肋骨。{w=0.15}{nw}"
+    "我把糖罐放进风衣内袋，贴着肋骨。{w=0.15}{nw}"
     extend "\n叮当，叮当。走动时有轻微的响动。"
 
     tomori soft "……很甜。"
@@ -177,7 +177,7 @@ label ch08_nightbus:
     camera:
         easein 0.8 zoom 1.08 yoffset 12
     "爱音从背后握住我的手，带着我的手指一起握紧了黑色的塑料摇杆。"
-    tomori_thought calm "我会变成什么。我害怕。{w=0.15}{nw}"
+    "我会变成什么。我害怕。{w=0.15}{nw}"
     extend "\n快来。快来我身边。快，给我一点您的力量。{w=0.15}{nw}"
     extend "\n我松开手。"
 
@@ -230,17 +230,8 @@ label ch08_nightbus:
 
     tomori pout "那个……外皮看起来很硬。而且盘子边缘有小包的红色酱料……"
 
-    menu:
-        "爱音正期待地盯着托盘里的炸薯条。"
-        "拿一根不蘸酱，小心咬一小口试试看":
-            $ _fries_choice = "plain"
-        "跟着爱音一起，直接蘸一大坨番茄酱":
-            $ _fries_choice = "ketchup"
-
-    if _fries_choice == "plain":
-        tomori calm "{cps=*1.5}……唔。外面是脆的，里面是软的……好像刚烤熟的灰石头。{/cps}{w=0.25}{nw}"
-    else:
-        tomori ehh "{cps=*1.5}……好酸！可是好烫！爱音，舌头要烫卷了——{/cps}{w=0.25}{nw}"
+    "爱音正期待地盯着托盘里的炸薯条。"
+    tomori calm "{cps=*1.5}……唔。外面是脆的，里面是软的……好像刚烤熟的灰石头。{/cps}{w=0.25}{nw}"
 
     show anon hosp 01 smug at right_standee, standee_jump
     anon "{cps=*1.7}哈哈哈哈哪有人形容炸薯条像灰石头的啦！烫到就哈气嘛哈气！{/cps}{w=0.2}{nw}"
@@ -312,8 +303,7 @@ label ch08_nightbus:
     show taki 03 sad at focus_standee_left
     extend "\n灯从来都没有错。错的是……算了。"
 
-    "立希忽然盯住我搭在桌沿的右手腕上——{w=0.2}{nw}"
-    extend "\n宽大的防风夹克袖口往上滑了一截，露出了底下还没有剪掉的医院塑料手环，还有里头条纹病号服的领口。"
+    "立希忽然盯住我搭在桌沿的右手腕上——"
 
     play sound sfx_table_slam
     show taki 01 glare at standee_left_press, standee_shake_h zorder 2
@@ -410,7 +400,7 @@ label ch08_nightbus:
     show anon hosp 08 gentle at center_standee, standee_step_in with dissolve
     play sound sfx_running_corridor
     "她转过身，抓住我的手。"
-    tomori_thought calm "快来，好走得更快。{w=0.15}{nw}"
+    "快来，好走得更快。{w=0.15}{nw}"
     extend "快。就这样。快。{w=0.15}{nw}"
     extend "\n我们一起跑过了白色的斑马线。"
 

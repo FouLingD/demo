@@ -1,6 +1,6 @@
 ﻿## ch09_haruhikage.rpy - 第九章：爱音的房间与放声歌唱的春日影
 ## 严格对标《素材与视觉资产规范.md》与《图片.rtf》视觉素材规范
-## 背景规范：sea_01_blue / sea_02_blue / corridor_01_blue / bedroom_01_blue~orange~purple~red~rose~magenta / rehearsal_room_01_blue~orange / station_02_blue / road_02_blue / bg white / bg black
+## 背景规范：sea_01_blue / sea_02_blue / corridor_01_blue / bedroom_01_blue / rehearsal_room_01_blue~orange / station_01_blue / road_02_blue / bg white / bg black
 ## 立绘规范：anon hosp 01~10 全套差分 / soyo 01 smile~normal
 ## 三层旁白与主视角差分系统：纯环境旁白（无立绘无头像） / 对方动作观察旁白（仅对方立绘无头像） / 高松灯主观心声与台词（tomori <emo> + 换行 extend）
 
@@ -30,11 +30,11 @@ label ch09_haruhikage:
     show anon hosp 02 boast at standee_jump
     anon "{cps=*1.5}年卡？好呀！只要来三次就回本了呢！{/cps}"
 
-    tomori_thought sadaway "但其实我心里清楚，好像已经没机会再来第二次了。"
+    "但其实我心里清楚，好像已经没机会再来第二次了。"
     play sound sfx_clothes_rustle
     show anon hosp 08 gentle at standee_step_in
     "我把头靠在她的肩膀上。"
-    tomori_thought calm "为什么呢？我也说不清是怎样的想法。{w=0.15}{nw}"
+    "为什么呢？我也说不清是怎样的想法。{w=0.15}{nw}"
     extend "\n只是觉得如果不靠着点什么，身体就会在列车到站前彻底散架。"
     "夜里十一点半。"
 
@@ -53,7 +53,7 @@ label ch09_haruhikage:
     play sound sfx_footsteps_wood
     extend "\n玄关的感应灯亮起又熄灭，我们轻手轻脚地走上二楼，关上了她房间的门。"
 
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 07 normal_1 at center_standee with dissolve
     anon "病号服穿了那么长时间，肯定不舒服吧？"
 
@@ -68,12 +68,14 @@ label ch09_haruhikage:
     "房门轻轻合上。{w=0.2}{nw}"
     play sound sfx_clothes_rustle
     extend "\n我在铺着毛绒地毯的书桌旁坐下，从书包里拿出自己那本边缘磨损的歌词本，摊开在桌面上。"
+    play sound sfx_paper_crinkle volume 0.7
     "就在挪动笔筒的时候，我的指尖碰到了压在桌垫底下的一本粉色硬壳笔记本。{w=0.2}{nw}"
     extend "\n封皮上贴着伦敦巴士的贴纸。那是爱音的本子。"
     play sound sfx_page_turn
-    tomori_thought concern "我鬼使神差地伸出手，翻开了第一页。"
+    play music heavy_rain_3 fadein 2.0 loop
+    "我鬼使神差地伸出手，翻开了第一页。"
 
-    play sound sfx_running_corridor
+    play sound sfx_footsteps_wood volume 0.8
     show anon hosp 05 annoyed_2 at anon_burst_in
     anon "{size=*1.25}{cps=*1.6}——喂！小灯！{/cps}{/size}" with shake_h
 
@@ -92,7 +94,7 @@ label ch09_haruhikage:
     "她笑得比平时更欢。"
     play sound sfx_heartbeat
     camera at camera_heartbeat
-    tomori_thought sadaway "末了我发现，我胸口闷得没法，{w=0.15}{nw}"
+    "末了我发现，我胸口闷得没法，{w=0.15}{nw}"
     extend "眼睛里都噙满了眼泪。"
 
     # NVL 文学独白：陀思妥耶夫斯基《涅朵奇卡》式的狂热初恋剖析
@@ -117,7 +119,7 @@ label ch09_haruhikage:
     nvl clear
     window hide
 
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 08 gentle at center_standee, standee_step_in with dissolve
     anon "……小灯？你哭什么呀？{w=0.15}{nw}"
     show anon hosp 03 curious_2 at standee_step_in
@@ -145,11 +147,11 @@ label ch09_haruhikage:
     anon "什么事？说呀，什么事？"
 
     tomori sadaway "为什么我们俩这么多时间一直……{w=0.3}一直……{w=0.1}"
-    tomori_thought sadaway "{cps=*1.5}我没把这句话说完。为什么呢？为什么说不出来呢？是因为太多了吗？"
-    tomori_thought sadaway "{/cps}{w=0.05}{cps=*1.6}那不是，更应该，像在公交车上时那样，拼尽全力地一口气通通说出来呢？这是要做什么？我在做什么？为什么呢？{/cps}"
+    tomori_thought sadaway "{cps=*1.5}我没把这句话说完。为什么呢？为什么说不出来呢？是因为太多了吗？{/cps}"
+    tomori_thought sadaway "{w=0.05}{cps=*1.6}那不是，更应该，像在公交车上时那样，拼尽全力地一口气通通说出来呢？这是要做什么？我在做什么？为什么呢？{/cps}"
 
     play sound sfx_clothes_rustle
-    scene bg bedroom_01_rose with flash_warm
+    scene bg bedroom_01_blue with flash_warm
     show anon hosp 09 confess at center_standee, standee_step_in with dissolve
     camera:
         easein 0.8 zoom 1.08 yoffset 12
@@ -158,7 +160,7 @@ label ch09_haruhikage:
 
     camera:
         easeout 0.6 zoom 1.0 yoffset 0
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 04 shy_2 at center_standee with dissolve
     anon "你倒说说看，你对我是怎么想的？{w=0.15}{nw}"
     show anon hosp 04 shy_1 at center_standee
@@ -241,7 +243,7 @@ label ch09_haruhikage:
     scene bg bedroom_01_blue with fast_dissolve
     "紧接着，她又走回床头，啪嗒按熄了床头灯。"
     play sound sfx_light_switch
-    scene bg bedroom_01_purple with fast_dissolve
+    scene bg bedroom_01_blue with fast_dissolve
 
     tomori ehh "……爱音？{w=0.2}{nw}"
     extend "为什么要关灯？"
@@ -274,15 +276,21 @@ label ch09_haruhikage:
     nvl clear
     window hide
 
-    play music bgm_dreamy fadein 2.0 loop
+    play music bgm_the_dream fadein 2.0 loop
     scene bg bedroom_01_blue with dissolve
 
-    centered "{size=+6}{color=#ffffff}人知れず\n肩落としてる君がいるのに\n碧すぎてる空ばかりが眩しい\n僕はどんな言葉を君に\n言えばいいのか\n君に何を{/color}{/size}"
+    show screen singing_stage
+    # 演唱开始：像睁开眼一样露出画面
+    show screen eyes_opening
+    $ renpy.pause(3.05, hard=True)
+    hide screen eyes_opening
+
+    lyric_1 "{size=+6}{color=#ffffff}人知れず\n肩落としてる君がいるのに\n碧すぎてる空ばかりが眩しい\n僕はどんな言葉を君に\n言えばいいのか\n君に何を{/color}{/size}"
 
     "窗帘边缘漏进来的夜空繁星闪烁，清新透明。{w=0.2}{nw}"
     tomori_thought soft "举目一望，人会情不自禁地反问自己：在这样的天空底下，在这样澄净的黑夜里，难道还会有人怒气冲冲、喜怒无常吗？"
 
-    centered "{size=+6}{color=#ffffff}脆くやわい こころで生きる\n僕らは 傷つく生き物で\nなのに 今日だって\n頑張ってる 十分 君はもう\n躓いて 転んだって\n立ち上がり来たんだ{/color}{/size}"
+    lyric_2 "{size=+6}{color=#ffffff}脆くやわい こころで生きる\n僕らは 傷つく生き物で\nなのに 今日だって\n頑張ってる 十分 君はもう\n躓いて 転んだって\n立ち上がり来たんだ{/color}{/size}"
 
     tomori_thought calm "这也是一个幼稚的问题，非常幼稚，但它总会在寂静中触动人的灵魂。{w=0.2}{nw}"
     extend "\n既然提到那些怒气冲冲、喜怒无常的同伴，我就不能不回想起自己在这一整天里的所作所为。"
@@ -291,16 +299,16 @@ label ch09_haruhikage:
     tomori_thought calm "当然，任何人都有权发问：这所有的人究竟是些什么人呢？{w=0.2}{nw}"
     extend "\n因为我在东京都生活了十六年，并没有结识过几个真正亲近的人。"
 
-    centered "{size=+6}{color=#ffffff}頑張ってる いつでも\nここに立ってるだけで\n必死なんだから\nジタバタで ラクじゃないけれど\n迷っても 君と進んでみたいよ\nいいかな{/color}{/size}"
+    lyric_3 "{size=+6}{color=#ffffff}頑張ってる いつでも\nここに立ってるだけで\n必死なんだから\nジタバタで ラクじゃないけれど\n迷っても 君と進んでみたいよ\nいいかな{/color}{/size}"
 
     tomori_thought calm "不过，话得说回来，我要结识那么多人干什么呢？不结识我也熟悉东京的站台与天桥呀。{w=0.2}"
     tomori_thought calm "所以，一旦旧乐队的同伴各自散去、不再回头，我就觉得所有的人都要抛弃我了。{w=0.2}我觉得一个人孤单单地留下来，是很可怕的。"
     tomori_thought sadaway "我怀着深深的忧伤，在从天台跌落后的日子里整整恍惚了几个月，根本不明白我到底出了什么事。{w=0.2}{nw}"
     tomori_thought bitter "去学校的长廊也好，去月之森附近的茶馆也好，在平日经常路过的电车道口漫步也好，我惯常在某一时间、某一地点见到的那些旧同伴，一个也没有再见到。"
 
-    centered "{size=+6}{color=#ffffff}誰かには\nちっぽけなものだったとしても\n君にとっては\nなにより大事なこと\n壊さないで 失わないで\n守りたいから\nとなりにいる{/color}{/size}"
+    lyric_4 "{size=+6}{color=#ffffff}誰かには\nちっぽけなものだったとしても\n君にとっては\nなにより大事なこと\n壊さないで 失わないで\n守りたいから\nとなりにいる{/color}{/size}"
 
-    scene bg station_02_blue with dissolve
+    scene bg station_01_blue with dissolve
     "窗外远处的电车轨道与干线公路像一条发光的河流。{w=0.2}{nw}"
     extend "\n在东京生活的人们，按照各自的风格，围绕着城市里的河流与轨道打发时日。"
     tomori_thought calm "有的仅仅是悠闲地漫步，有的则是遛狗。有人骑自行车，有人慢跑，或是愉快地踩着滑板在桥下穿行——{w=0.2}{nw}"
@@ -309,8 +317,8 @@ label ch09_haruhikage:
     extend "\n也许，每天看见许多流动的水，或者看见像河流一样的车流，对人类具有重大意义。{w=0.2}{nw}"
     extend "啊啊，也许有点夸大其词，但对我来说算是一件重大的事情。"
 
-    scene bg bedroom_01_purple with dissolve
-    centered "{size=+6}{color=#ffffff}頑張ったよ 昨日の 君だって\n思うようにいかない\nそんな毎日だって\n頑張ったと 知ってる\n僕は知ってる だから{/color}{/size}"
+    scene bg bedroom_01_blue with dissolve
+    lyric_5 "{size=+6}{color=#ffffff}頑張ったよ 昨日の 君だって\n思うようにいかない\nそんな毎日だって\n頑張ったと 知ってる\n僕は知ってる だから{/color}{/size}"
 
     tomori_thought calm "若是一段时间没有看到水，我便有一种渐渐失去生命力的干瘪心情。{w=0.2}{nw}"
     extend "\n同酷爱音乐的人却因了某种缘故长期远离乐器，感觉多少有些相似。{w=0.2}{nw}"
@@ -321,12 +329,12 @@ label ch09_haruhikage:
     tomori_thought calm "根据季节的不同，简直有如切换开关，风向会发生变化。而根据触感、气味和风向，我们能明确地感受到季节推移的刻度。{w=0.2}{nw}"
     extend "在这样一种伴随着实感的流移变幻之中，我认识到自己在城市这巨大的马赛克当中，只不过一块微小的彩片；{w=0.2}{nw}"
     tomori_thought calm "亦如河里的水，不过是流过桥下奔向大海的、随时可以被置换的一部分。{w=0.2}{nw}"
-    scene bg bedroom_01_rose with flash_warm
+    scene bg bedroom_01_blue with flash_warm
     show anon hosp 08 gentle at center_standee with dissolve
     extend smile "\n但这块微小的彩片，此刻在这个房间里，被另一块彩片握住了手心。"
 
     hide anon with dissolve
-    centered "{size=+6}{color=#ffffff}こころを隠さないでほしい\nらしさなんて\nまだわからないままだけど\nぶつかるたび痛んで\nでも浮かびあがる輪郭\nああ 見つける{/color}{/size}"
+    lyric_6 "{size=+6}{color=#ffffff}こころを隠さないでほしい\nらしさなんて\nまだわからないままだけど\nぶつかるたび痛んで\nでも浮かびあがる輪郭\nああ 見つける{/color}{/size}"
 
     # 闪回：月之森沙龙与排练室的篱笆（福克纳《喧哗与骚动》）
     scene bg rehearsal_room_01_blue with push_left
@@ -336,7 +344,7 @@ label ch09_haruhikage:
     "“公立学校和街头那些搞地下乐队的人，大多数和我们不是一类，”爽世端着精致的茶杯，语气温和而从容，{w=0.15}{nw}"
     extend "“但我可以对任何人都客气周到。因为我知道自己是谁，我知道月之森的体面。”"
 
-    centered "{size=+6}{color=#ffffff}頑張っても ダメだと 思う日も\nこの手をつなぐから\nぎゅっと 力込めて{/color}{/size}"
+    lyric_7 "{size=+6}{color=#ffffff}頑張っても ダメだと 思う日も\nこの手をつなぐから\nぎゅっと 力込めて{/color}{/size}"
 
     show soyo 01 normal at right_standee
     "“她们根本不在乎你客不客气，”那时候丰川祥子坐在三角钢琴前，手指重重按在琴键上，冷淡地接上一句，{w=0.15}{nw}"
@@ -345,7 +353,7 @@ label ch09_haruhikage:
     "“我当然非常清楚自己是谁，”爽世轻声说，“丰川同学，要是你不知道自己是谁，我会为你感到不安。”"
     "“哈，少提那些。”祥子生硬地回道。"
 
-    centered "{size=+6}{color=#ffffff}頑張ってる ひたすら 息してる\n当たり前に過ぎる\n一秒なんかないよ{/color}{/size}"
+    lyric_8 "{size=+6}{color=#ffffff}頑張ってる ひたすら 息してる\n当たり前に過ぎる\n一秒なんかないよ{/color}{/size}"
 
     show soyo 01 smile at right_standee
     "“你们丰川家一直是让人敬仰的名门，”爽世不紧不慢地说着，“从老宅到音乐厅，这座城市里谁不知道丰川家的门第。”"
@@ -360,14 +368,16 @@ label ch09_haruhikage:
     tomori_thought bitter "“荒诞。根本就不现实。用不用天生的嗓子唱下去，是你的自由；有些人试图跨过界限，这没错，但她们应该站在篱笆旁属于她们自己的那一侧。”"
 
     scene bg rehearsal_room_01_orange with flash_warm
-    centered "{size=+6}{color=#ffffff}頑張ってる いつでも\nここに立ってるだけで\nたたかってるよ\n逃げてもいい 道が見えなくても\n迷っても 君と走っていたいんだよ\n一緒に{/color}{/size}"
+    lyric_9 "{size=+6}{color=#ffffff}頑張ってる いつでも\nここに立ってるだけで\nたたかってるよ\n逃げてもいい 道が見えなくても\n迷っても 君と走っていたいんだよ\n一緒に{/color}{/size}"
 
     tomori_thought calm "有些篱笆从一开始就在那里。"
+    hide screen singing_stage
+    play music day13 fadein 2.0 loop
 
     # ==========================================
     # 4. 破音与黑暗被窝里的相拥痛哭、畅想二十年
     # ==========================================
-    scene bg bedroom_01_magenta with push_right
+    scene bg bedroom_01_blue with push_right
     show anon hosp 10 tears at center_standee, standee_shake_h with dissolve
     anon "{cps=*1.5}小灯……太犯规了……你这家伙，怎么能唱出这种歌啊……{/cps}{w=0.1}{nw}"
     show anon hosp 09 confess at standee_step_in
@@ -405,11 +415,11 @@ label ch09_haruhikage:
 
     "于是我们并排躺在被窝里，扯了近两个钟头。{w=0.2}{nw}"
     extend "\n天知道还有什么我们没谈到。"
-    tomori_thought soft "爱音兴高采烈地向我介绍她对未来的全部设想，简直把我们今后二十年的生活都筹划好了。{w=0.2}{nw}"
-    tomori_thought smile "按照爱音出的点子，我们将这样过日子：一天由她这个队长向我发号施令，穿什么演出服、唱什么歌，我样样照办；"
-    tomori_thought smile "第二天倒过来——由我发号施令，她百依百从，陪我去捡一整天的石头；以后我们俩平分秋色指挥对方；"
-    tomori_thought smile "将来要是有人故意不服从命令，那时我们先吵一架做做姿态，然后赶快和解。{w=0.2}"
-    tomori_thought smile2 "总括为一句话：我们的未来无限幸福。"
+    "爱音兴高采烈地向我介绍她对未来的全部设想，简直把我们今后二十年的生活都筹划好了。{w=0.2}{nw}"
+    "按照爱音出的点子，我们将这样过日子：一天由她这个队长向我发号施令，穿什么演出服、唱什么歌，我样样照办；"
+    "第二天倒过来——由我发号施令，她百依百从，陪我去捡一整天的石头；以后我们俩平分秋色指挥对方；"
+    "将来要是有人故意不服从命令，那时我们先吵一架做做姿态，然后赶快和解。{w=0.2}"
+    "总括为一句话：我们的未来无限幸福。"
 
     play sound sfx_heartbeat
     camera at camera_heartbeat
@@ -430,8 +440,8 @@ label ch09_haruhikage:
     # ==========================================
     camera at default
     stop music fadeout 2.0
-    scene bg bedroom_01_red with dissolve
-    play music bgm_above_the_mountains fadein 2.5 loop
+    scene bg bedroom_01_blue with dissolve
+    play music heavy_rain_4 fadein 2.5 loop
     show anon hosp 08 gentle at center_standee with dissolve
 
     "说了整整两个钟头，爱音的声音渐渐低了下去。"
@@ -475,7 +485,7 @@ label ch09_haruhikage:
 
     play sound sfx_heartbeat
     camera at camera_heartbeat
-    scene bg bedroom_01_magenta with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 09 confess at center_standee, standee_step_in with dissolve
     "房间里突然安静下来。{w=0.2}{nw}"
     extend "\n她望着我。在发晕里，我几乎忘了她是谁，然后又想起来了。{w=0.2}{nw}"
@@ -484,21 +494,19 @@ label ch09_haruhikage:
     anon "我现在就要你。"
     tomori soft "嗯。"
 
-    # NVL 杜拉斯式身体叙事段（一）
+    # NVL 杜拉斯式身体叙事段（一）：黑屏 + 镜头炫光叠层
     camera at default
-    hide anon with dissolve
+    scene bg black with dissolve
+    show ed_ob_lightleak at ed_ob_flare_flash
+    show ed_ob_verdict_flare at ed_ob_verdict_flare_fx
     nvl clear
     vn_white "我朝她靠近过去。我不言不语，不再望着她。"
     vn_white "我站在床边，她坐在我对面。我垂下眼睛。她从下端抄起我的连衣裙，为我脱掉。她移开我的手臂，以便看我的身体。以便看我。我不看。我垂下眼睛，我听任她看。"
     vn_white "她站起来。我依旧站在她面前。我在等待。她又坐下来。她轻轻爱抚我依然瘦弱的身体——微微凸起的锁骨，还有侧腹还没有完全消退的医用胶布印痕。她像个瞎子那样闭着眼睛。她停下来。她把手缩回去。她睁开眼睛，压低了声音："
     nvl clear
-    window hide
 
-    show anon hosp 06 pain at center_standee with dissolve
-    anon "你才这个年纪，还在生病。{w=0.2}{nw}"
-    extend "\n这怎么行呢。"
+    vn_white "“你才这个年纪，还在生病。\n这怎么行呢。”"
 
-    hide anon with dissolve
     nvl clear
     vn_white "我不回答。她说：这事有点吓人。她不等待我的回答。她微笑，然后哭了。而我，我望着她，我在想——那张脸似笑如哭——可能我将会终生爱她。"
     vn_white "怀着某种担心，就像我是一件易碎的物品，也带着持续的急切，她把我抱起来，放在床上。一等我被平放在床上，听凭摆布，她还是望着我，此时她重又感到害怕。她闭上眼睛，她不说话。她不敢碰我了。"
@@ -506,37 +514,25 @@ label ch09_haruhikage:
     vn_white "她不帮我。她不动。与我一样闭上眼睛。"
     vn_white "我在看，看她单薄的肩膀，与一张毫无防备的脸同样陌生，与刚才搁在我身上的手同样古怪，同样令人爱怜。我一遍又一遍看着她，而她听之任之，她让我看个够。我低声说："
     nvl clear
-    window hide
 
-    show anon hosp 04 shy_2 at center_standee with dissolve
-    tomori_thought soft "爱音挺漂亮的。"
+    vn_white "（爱音挺漂亮的。）"
 
     play sound sfx_clothes_rustle
-    show anon hosp 08 gentle at standee_step_in
-    "我吻她。她在我身边。我闭着眼睛吻。我抓住她的双手，把它们贴在自己脸上。那双手。我抓住那双手，把它们贴在我自己的身上。{w=0.2}{nw}"
-    "这时候她动弹了，她把我搂进怀抱，在我瘦小发颤的身体上方轻轻俯下身。"
-    "正当她慢慢用自己的体温盖住我、还没有真正触碰到我的肌肤的时候，窗边关闭的百叶窗滤去了夜色。"
-    "减弱了的市声传来，在黑暗的房间里听来十分遥远。而爱音的声音变得与她的双手一样贴近。"
+    vn_white "我吻她。她在我身边。我闭着眼睛吻。我抓住她的双手，把它们贴在自己脸上。那双手。我抓住那双手，把它们贴在我自己的身上。"
+    vn_white "这时候她动弹了，她把我搂进怀抱，在我瘦小发颤的身体上方轻轻俯下身。"
+    vn_white "正当她慢慢用自己的体温盖住我、还没有真正触碰到我的肌肤的时候，窗边关闭的百叶窗滤去了夜色。"
+    vn_white "减弱了的市声传来，在黑暗的房间里听来十分遥远。而爱音的声音变得与她的双手一样贴近。"
 
-    show anon hosp 09 confess at standee_step_in
-    anon "我会弄疼你的。"
-    tomori calm "我知道。"
-    show anon hosp 10 tears at standee_step_in
-    anon "我爱你，我不想跟你撒谎：这种疼痛，它以后不会再来，永远不会，真是这样的，我可以起誓。{w=0.2}{nw}"
-    show anon hosp 09 confess at standee_step_in
-    extend "\n闭上眼睛。我要做了。闭上眼睛，我的小灯。"
-    tomori awkward "不，不闭眼睛。{w=0.15}{nw}"
-    extend "\n其他什么我都肯做，就是不能闭眼睛。"
+    vn_white "“我会弄疼你的。”"
+    vn_white "“我知道。”"
+    vn_white "“我爱你，我不想跟你撒谎：这种疼痛，它以后不会再来，永远不会，真是这样的，我可以起誓。\n闭上眼睛。我要做了。闭上眼睛，我的小灯。”"
+    vn_white "“不，不闭眼睛。\n其他什么我都肯做，就是不能闭眼睛。”"
 
     play sound sfx_clothes_rustle
-    hide anon with dissolve
-    "我试图往后缩。{w=0.2}{nw}"
-    extend "她用手掌托住我的后背。{w=0.2}{nw}"
-    extend "我不再企图挣脱。"
+    vn_white "我试图往后缩。她用手掌托住我的后背。我不再企图挣脱。"
 
     # NVL 杜拉斯式高潮海涛交融段（二）
     play bgs bgs_beach_night fadein 3.0 loop
-    scene bg bedroom_01_purple with slow_dissolve
     nvl clear
 
     vn_white "我常说我记得自己当时如何惧怕。就像我记得她的皮肤，她的温存。记得这番温存如何也带着惊恐。"
@@ -558,7 +554,7 @@ label ch09_haruhikage:
     nvl clear
     window hide
 
-    scene bg bedroom_01_rose with dissolve
+    scene bg bedroom_01_blue with dissolve
     play sound sfx_clothes_rustle
     "我醒了。我看着她。百叶窗缝里漏进来的夜风有些凉，她睡梦中轻轻打了个寒噤，我伸手把搭在床尾的旧外套拉上来，严严实实地盖在她裸露的肩膀上。{w=0.2}{nw}"
     "这天夜里，但凡我们中间有一个人稍微翻身醒来，另一个人也会跟着睁开眼睛，因此谁也不会感到孤单。很多事情在黑夜里存在，到了白天便不复存在了。{w=0.2}{nw}"
@@ -676,7 +672,7 @@ label ch09_haruhikage:
     # ==========================================
     # 6. 砂堤外的海洋与去海边的约定
     # ==========================================
-    scene bg bedroom_01_magenta with dissolve
+    scene bg bedroom_01_blue with dissolve
 
     tomori_thought calm "我听到一片海洋的声音，就在我身旁，只隔着爱音这间卧室的一道薄墙与砂堤。{w=0.2}{nw}"
     extend "\n这片海洋到底是什么东西，之后要怎样摆布我，我连一点头绪都没有。{w=0.2}{nw}"

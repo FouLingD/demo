@@ -1,7 +1,7 @@
 ## ch10_wedding.rpy - 第十章：白色的二手婚纱与死刑的真相
 ## 严格对标《素材与视觉资产规范.md》与《图片.rtf》视觉素材规范
 ## 视角说明：本章为千早爱音第一人称视角（“我”=千早爱音）
-## 背景规范：bedroom_01_blue~magenta~purple~rose~red~orange / corridor_04_blue~orange / corridor_01_orange / rehearsal_room_01_blue~orange / station_01_blue~orange / station_02_orange~blue / cloud_01_orange / bg black
+## 背景规范：bedroom_01_blue / corridor_04_blue~orange / corridor_01_orange / rehearsal_room_01_blue~orange / station_01_blue~orange / station_02_orange~blue / cloud_01_orange / bg black
 ## 立绘规范：anon hosp 01~10 全套差分 / taki 01 glare~02 normal_1~02 normal_2~03 sad
 ## 三层旁白与高密度演出系统：纯环境旁白（无立绘无头像） / 对方动作观察旁白（仅立绘无头像） / 角色台词与高松灯头像差分（换行 extend + {nw} 疾奏）
 
@@ -24,7 +24,7 @@ label ch10_wedding:
 
     stop bgs fadeout 2.0
     camera at default
-    scene bg bedroom_01_magenta with dissolve
+    scene bg bedroom_01_blue with dissolve
     play sound sfx_clothes_rustle
     camera:
         easein 1.2 zoom 1.06 yoffset 8
@@ -91,7 +91,7 @@ label ch10_wedding:
 
     hide anon
     camera at default
-    scene bg bedroom_01_rose with dissolve
+    scene bg bedroom_01_blue with dissolve
     nvl clear
 
     vn_white "真的，要是在另一个时候，我会相信，这全部生活并不是感情冲动的结果，不是海市蜃楼，不是想象力的欺骗，而所有这一切都是现实，真真切切，实实在在。"
@@ -106,7 +106,7 @@ label ch10_wedding:
     doctor "是啊，死神早就退场啦！{w=0.2}{nw}"
     extend "\n您和她父亲听说没有后遗症，这下总算可以松一口气了。"
 
-    scene bg bedroom_01_rose with fast_dissolve
+    scene bg bedroom_01_blue with fast_dissolve
     show anon hosp 09 confess at center_standee with dissolve
     "小灯，这就是为什么当我第一次遇见你的时候，我会那样发疯似的高兴。{w=0.2}{nw}"
     show anon hosp 10 tears at center_standee
@@ -123,7 +123,7 @@ label ch10_wedding:
     extend "\n评估单我签好字放在外头分诊台上了……"
 
     camera at default
-    scene bg bedroom_01_purple with dissolve
+    scene bg bedroom_01_blue with dissolve
     nvl clear
 
     vn_white "然后，有一次这事情发生了——你上了我的床。"
@@ -141,7 +141,7 @@ label ch10_wedding:
     # ==========================================
     # 2. 晨光百叶窗与“我想为你穿一次婚纱”
     # ==========================================
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
     play music bgm_dialogue_warm fadein 2.0 loop
 
     "晨光透过百叶窗缝落在床单上。这像是旋转过后的监狱栏杆。{w=0.2}{nw}"
@@ -198,7 +198,7 @@ label ch10_wedding:
     anon "我随便一说。"
 
     play sound sfx_clothes_rustle
-    scene bg bedroom_01_rose with flash_warm
+    scene bg bedroom_01_blue with flash_warm
     show anon hosp 02 boast at center_standee, standee_step_in with dissolve
     camera:
         easein 0.6 zoom 1.08 yoffset 10
@@ -219,7 +219,7 @@ label ch10_wedding:
 
     camera:
         easeout 0.6 zoom 1.0 yoffset 0
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 08 gentle at center_standee with dissolve
     anon "我们到海边去吧。{w=0.15}{nw}"
     show anon hosp 07 normal_1 at center_standee
@@ -254,7 +254,7 @@ label ch10_wedding:
     anon "为什么你突然害怕那片海滩？{w=0.15}{nw}"
     extend "\n不是你说想去海边的吗？"
 
-    scene bg bedroom_01_purple with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 06 pain at center_standee with dissolve
     tomori sadaway "我小时候跟家里人去过海边，有一次我可是吓着了……{w=0.2}{nw}"
     extend "\n海滩上一片荒凉，什么也没有，没有村庄，没有……任何东西，任何人……{w=0.2}{nw}"
@@ -280,7 +280,7 @@ label ch10_wedding:
     tomori soft "你瞧……我记得这首摇篮曲……"
 
     play sound sfx_clothes_rustle
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
     show anon hosp 08 gentle at center_standee, standee_step_in with dissolve
     "我笑了，把她重新揽回怀里，用额头抵着她的额头。"
     anon "你在编……这不说明任何问题。{w=0.15}{nw}"
@@ -293,7 +293,7 @@ label ch10_wedding:
 
     hide anon with dissolve
     call editorial_part5a
-    scene bg bedroom_01_orange with dissolve
+    scene bg bedroom_01_blue with dissolve
 
     "她似乎筋疲力尽，把脸埋在我颈窝里，闭上眼睛想睡觉。{w=0.2}{nw}"
     extend "\n午后的热气漫进房间，她的呼吸渐渐变得绵长而均匀，终于沉沉睡去。"
@@ -320,7 +320,7 @@ label ch10_wedding:
     scene bg rehearsal_room_01_blue with dissolve
     play ambient_sfx sfx_metal_door_open
     play sound sfx_footsteps
-    play music bgm_at_the_sea fadein 1.5 loop
+    play music day26 fadein 1.5 loop
 
     "我推开池袋 Livehouse RiNG 的大门，顺着台阶走下去。{w=0.2}{nw}"
     extend "\n下午的地下演出厅空空荡荡，只有吧台那边亮着几盏射灯。{w=0.2}{nw}"

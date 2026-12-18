@@ -12,13 +12,13 @@
 ##
 ## The _() surrounding the string marks it as eligible for translation.
 
-define config.name = _("二手时间 - After the Rooftop")
+define config.name = _("二手时间 - Anontomo : the Secondhand and Final time")
 
 define gui.show_name = True
 
 define config.version = "1.0.0"
 
-define gui.about = _("""《二手时间 - After the Rooftop》
+define gui.about = _("""《二手时间》Anontomo : the Secondhand and Final time
 BanG Dream! It's MyGO!!!!! 同人视觉小说
 
 剧本与策划：制作团队

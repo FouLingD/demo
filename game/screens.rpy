@@ -206,6 +206,10 @@ screen say(who, what):
         use say_ui_card(body_x, body_y, body_width, body_height, fill=body_fill)
 
     ## Ren'Py 的 say window 保持在屏幕根层，使 id "what" 继续由 say 行为管理。
+    ## 有姓名框时首行从姓名框底边下方 12px 开始；旁白与内心独白整段垂直居中。
+    $ has_name_plate = (who is not None) or has_tomori_avatar
+    $ dialogue_start_yoffset = name_y + name_card_height + 12 - (config.screen_height - gui.textbox_height) - gui.dialogue_ypos
+    $ textbox_center_yoffset = body_y + body_height * 0.5 - (config.screen_height - gui.textbox_height * 0.5)
     window:
         id "window"
         at ui_say_fade
@@ -215,12 +219,18 @@ screen say(who, what):
             text what id "what":
                 style "say_dialogue"
                 xsize 1112
-                yoffset -20
+                yoffset dialogue_start_yoffset
+        elif has_name_plate:
+            text what id "what":
+                style "say_dialogue"
+                xsize 1294
+                yoffset dialogue_start_yoffset
         else:
             text what id "what":
                 style "say_dialogue"
                 xsize 1294
-                yoffset -20
+                yalign 0.5
+                yoffset textbox_center_yoffset
 
     ## 第一层：姓名卡和头像卡叠在 say window 上方，随鼠标小幅移动。
     fixed:

@@ -47,7 +47,7 @@ label ch07_escape:
     show anon hosp 03 curious_2 at anon_lean_in
     anon "这就出发了？"
 
-    tomori_thought calm "但是时间还在走动，我的心脏依然在胸膛里倔强地跳动着，也许是因为我心里还有未完成的愿望。"
+    "但是时间还在走动，我的心脏依然在胸膛里倔强地跳动着，也许是因为我心里还有未完成的愿望。"
     show anon hosp 07 normal_2 at center_standee
     "千早爱音低下了头。"
     tomori soft "你不要因为我的任性而感到为难。{w=0.2}{nw}"
@@ -95,42 +95,42 @@ label ch07_escape:
     tomori calm "这样一想，我忽然觉得浑身轻快。"
     tomori smile "……这真是太好、太好的事情了。"
     
-    "……其实，我刚才并没有完全说实话。"
-    "在梦里，我们并不在坡道上。{w=0.2}{nw}"
+    tomori_thought soft "……其实，我刚才并没有完全说实话。"
+    tomori_thought soft "在梦里，我们并不在坡道上。{w=0.2}{nw}"
     extend "我梦见你忘了交作业，我也忘了，于是我们两个一起被赶出教室，并排站在门口的走廊里罚站。"
 
-    "大概只有我这样的人，才会把作业本忘在家里吧。{w=0.2}{nw}"
+    tomori_thought soft "大概只有我这样的人，才会把作业本忘在家里吧。{w=0.2}{nw}"
     extend "可为什么在梦里，我偏偏要把千早同学也想象得那么笨呢？"
 
-    "把别人也想成这副样子，这算是一种推己及人吗？{w=0.2}{nw}"
+    tomori_thought soft "把别人也想成这副样子，这算是一种推己及人吗？{w=0.2}{nw}"
     extend "或者说，这是否也算一种……理解别人的方式呢？"
 
-    "我不知道。我只是那么希望，你会和我是同样的一种人。"
+    tomori_thought soft "我不知道。我只是那么希望，你会和我是同样的一种人。"
 
-    "如果我要迟到的话，那么你也应该迟到。{w=0.2}{nw}"
+    tomori_thought soft "如果我要迟到的话，那么你也应该迟到。{w=0.2}{nw}"
     extend "如果我要在走廊里罚站的话，旁边站着的也应该是你。"
 
-    "我从来没有如此盼望过要去了解一个人，也从来没有如此盼望过想要知道一个人。"
+    tomori_thought soft "我从来没有如此盼望过要去了解一个人，也从来没有如此盼望过想要知道一个人。"
 
-    "但因为那个人是你——{w=0.2}{nw}"
+    tomori_thought soft "但因为那个人是你——{w=0.2}{nw}"
     extend "所以我觉得，这样做应该是值得的，也是应当的。"
-    "想到这里，我突然觉得好想哭。"
+    tomori_thought soft "想到这里，我突然觉得好想哭。"
 
-    "其实，我一点也不喜欢学校，以前也几乎没怎么想去上过。我讨厌死它了。真的很讨厌。{w=0.2}{nw}"
-    "可为什么偏偏在这个时候，一想到千早同学，脑子里浮现的还是学校呢？{w=0.2}{nw}"
+    tomori_thought soft "其实，我一点也不喜欢学校，以前也几乎没怎么想去上过。我讨厌死它了。真的很讨厌。{w=0.2}{nw}"
+    tomori_thought soft "可为什么偏偏在这个时候，一想到千早同学，脑子里浮现的还是学校呢？{w=0.2}{nw}"
     extend "……大概是因为，她现在就在我身边吧。"
 
-    "那我到底在哭什么呢？{w=0.2}{nw}"
+    tomori_thought soft "那我到底在哭什么呢？{w=0.2}{nw}"
     extend "因为感觉到，自己剩下的日子已经不多了吗？"
 
-    "可在这之前，我明明从来没有好好做过那样普通的、像样的事。{w=0.2}{nw}"
+    tomori_thought soft "可在这之前，我明明从来没有好好做过那样普通的、像样的事。{w=0.2}{nw}"
     extend "从这个角度来看，现在变成这样，大概都是我罪有应得，是我活该——或者说，是我本来就配不上她。"
 
     extend "但我不能再让这种毫无用处的痛苦继续下去了，我必须做点什么，必须抓住一点什么。"
 
-    "我知道，我们剩下的时间真的不多了。"
+    tomori_thought soft "我知道，我们剩下的时间真的不多了。"
 
-    "所以，请现在就多触碰触碰我吧。{w=0.2}{nw}"
+    tomori_thought soft "所以，请现在就多触碰触碰我吧。{w=0.2}{nw}"
     extend "哪怕用什么方式，以什么样的方式，都可以。"
 
     show anon hosp 07 normal_2 at anon_wander
@@ -160,7 +160,7 @@ label ch07_escape:
 
     scene bg hospital_exterior_01_blue with PushMove(0.40, "pushright")
 
-    tomori_thought calm "推开医院侧门的时候，天还没有亮透。我不知道，也不曾想过上哪里去；{w=0.2}{nw}"
+    "推开医院侧门的时候，天还没有亮透。我不知道，也不曾想过上哪里去；{w=0.2}{nw}"
     extend "\n我只知道一点：这一切必须就在今天改变，一次性地改变，立即改变；否则我决不回那间病房，因为我不愿意如此死去。"
 
     scene bg road_01_blue with dissolve
@@ -174,11 +174,11 @@ label ch07_escape:
 
     "清晨的寒气在呼吸间化作白雾。{w=0.2}{nw}"
     extend "\n我顿了顿，环顾站台，然后转过身来朝拉着我的粉发少女点头。"
-    tomori_thought calm "明摆着，我们是同伴。{w=0.2}{nw}"
+    "明摆着，我们是同伴。{w=0.2}{nw}"
     extend "两人都穿着宽大的外套，一样的狼狈。"
     show anon hosp 06 pain at standee_tremble
-    "爱音套着一件深色防风夹克，而这衣服使她的肩膀显得单薄，有些发抖。{w=0.2}{nw}"
-    extend "\n我自己呢，里面还裹着条纹病号服。"
+    "爱音在病号服的衬托下，她的肩膀显得单薄，有些发抖。{w=0.2}{nw}"
+    extend "\n我和她半斤八两。两个人无论从哪里看都不像是好学生。"
 
     # 3. 登上长途大巴
     hide anon
@@ -186,17 +186,18 @@ label ch07_escape:
     camera at camera_gentle_sway
     play sound sfx_bus_door
     play bgs bgs_bus_ride fadein 2.0 loop
+    play music touched fadeout 1.5 fadein 2.0 loop
 
     "我们离巴士车门很近。转瞬之间夜色与我们相融又相隔。{w=0.2}{nw}"
     extend "\n拉着行李箱的爱音正走到底层车厢的正中央。"
     "我紧跟着走上前去，往前挪了几步，{w=0.2}{nw}"
     extend "停在离爱音半步的地方，看着车窗外的黑暗。"
-    tomori_thought pain "我从检票口紧挨着走过来，朝千早爱音靠过去，在她背后停下来，像她一样喘息。{w=0.2}{nw}"
+    "我从检票口紧挨着走过来，朝千早爱音靠过去，在她背后停下来，像她一样喘息。{w=0.2}{nw}"
     extend "\n车窗玻璃上映出了我们的影子。"
-    tomori_thought calm "这个女孩为什么拉着我？她要去哪里？谁也没有问。{w=0.2}{nw}"
+    "这个女孩为什么拉着我？她要去哪里？谁也没有问。{w=0.2}{nw}"
     extend "\n我看着她。千早爱音没有回过头来，她看着前路，等待着发车，像个赌徒一样站在昏黄车灯下。"
-    "售票员朝我们走过来。我发凉的手指抓住了千早爱音的风衣衣角，一声不吭。{w=0.2}{nw}"
-    extend "\n引擎声低吼着，又震动起来了。是一辆长途大巴，驶向海边。"
+    "售票员朝我们走过来。她说了些什么，我一声不吭，引擎震动起来了。{w=0.2}{nw}"
+    extend "\n售票员离开。长途大巴驶向海边。"
     play sound sfx_clothes_rustle
     show anon hosp 08 gentle at standee_step_in with dissolve
     "冷风穿过开启的单向车门，朝车厢吹来。{w=0.2}{nw}"
@@ -313,7 +314,7 @@ label ch07_escape:
     extend "\n只要我和她待在这根耳机线的两端，我是会平安无事的。"
 
     # 5. 车厢深处告白与“喜欢和你玩”
-    stop music fadeout 1.5
+    play music bgm_the_dream fadeout 1.5 fadein 1.5 loop
 
     tomori calm "我喜欢你。"
 
@@ -323,8 +324,6 @@ label ch07_escape:
     extend "\n{cps=*1.5}等、等等……高松同学，你冷不丁地说什么呢？{/cps}{w=0.3}"
     show anon hosp 01 smug at standee_nod
     anon "{cps=*1.4}我当然知道啦！我也超喜欢小灯的，毕竟我们现在是搭档嘛——{/cps}"
-
-    play music bgm_dialogue_warm fadein 1.5 loop
 
     tomori calm "不是那个。"
 
@@ -393,6 +392,8 @@ label ch07_escape:
 
     tomori smile "……我喜欢和你玩。"
 
+    play music bgm_dialogue_warm fadeout 1.2 fadein 1.5 loop
+
     show anon hosp 03 curious_2 at standee_jump
     anon "诶？{w=0.3}{nw}"
     show anon hosp 04 shy_2 at standee_shake_h
@@ -400,7 +401,7 @@ label ch07_escape:
     show anon hosp 08 gentle at standee_nod
     extend "\n哪有人把别人弄哭了之后，最后的总结陈词是‘喜欢和你玩’的啊……"
 
-    scene bg city_01_orange with flash_warm
+    scene bg car_window_01_orange with flash_warm
     camera at camera_gentle_sway
     show anon hosp 08 gentle at standee_step_in with dissolve
 

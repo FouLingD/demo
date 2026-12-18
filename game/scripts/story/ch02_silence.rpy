@@ -1,6 +1,6 @@
 ## ch02_silence.rpy - 第二章：无风的走廊与静止的尘埃
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
-## 背景规范：hospital_bed_01_blue / corridor_01_blue
+## 背景规范：hospital_bed_01_blue / hospital_bed_02_blue / hospital_bed_02_orange / corridor_01_blue
 ## 立绘规范：taki 01 glare / taki 02 normal_1 / soyo 01 smile / soyo 01 normal
 ## 主视角 Side Image 头像差分系统：频繁切换 + extend 句子内微表情拆分
 
@@ -14,7 +14,7 @@ label ch02_silence:
     play bgs bgs_hospital fadein 2.0 loop
     play music bgm_relaxed fadein 2.5 loop
 
-    tomori_thought calm "从重症监护室转到单人病房，是在入院后的第三天。{w=0.1}{nw}"
+    "从重症监护室转到单人病房，是在入院后的第三天。{w=0.1}{nw}"
     extend "房间在五楼走廊最靠里的角落。"
 
     tomori_thought calm "我躺在铁架床上，{w=0.1}{nw}"
@@ -69,19 +69,19 @@ label ch02_silence:
     scene bg corridor_01_blue with dissolve
     play sound sfx_footsteps
 
-    tomori_thought calm "待她走后，我又把那碗早饭往窗边推了推。{w=0.1}{nw}"
+    "待她走后，我又把那碗早饭往窗边推了推。{w=0.1}{nw}"
     play ambient_sfx sfx_trolley_wheels volume 0.65
     extend "走廊里传来推车的轮子声。"
 
-    tomori_thought calm "我从床上坐起来，踩着塑料拖鞋，慢慢走到门外。{w=0.1}{nw}"
+    "我从床上坐起来，踩着塑料拖鞋，慢慢走到门外。{w=0.1}{nw}"
     extend "走廊昏暗，阳光似乎怎么也照不进来，外人看来或许很难分辨这里是否禁止通行的地方。"
 
-    tomori_thought calm "没有风的走廊。没有钟表的走廊。没有人试图离开的走廊。{w=0.1}{nw}"
+    "没有风的走廊。没有钟表的走廊。没有人试图离开的走廊。{w=0.1}{nw}"
     extend "走廊尽头有一处小小的休息区。蓝色的塑料排椅摆放歪斜，电视了无生气挂在墙上。"
 
-    tomori_thought calm "电视里正重播上午的节目，我没有心情去分辨是悲剧还是喜剧。演员声音洪亮，妆容夸张，台词迅速，文字觉察到自身无聊而匆忙离场。"
+    "电视里正重播上午的节目，我没有心情去分辨是悲剧还是喜剧。演员声音洪亮，妆容夸张，台词迅速，文字觉察到自身无聊而匆忙离场。"
 
-    tomori_thought calm "有两个人坐在排椅上看电视。他们谁也不说话，只是盯着上面的笑话。"
+    "有两个人坐在排椅上看电视。他们谁也不说话，只是盯着上面的笑话。"
 
     # 批注效果：“笑话”融化演变，流速逐步放缓，强制等待后直接 extend
     "{alpha=1.0}{cps=28}老套的笑话。不好笑的笑话。属于过去时代的笑话。令人感到困倦的笑话。二手的笑话。一个又一个笑话。{/cps}{/alpha}{w=0.6}"
@@ -94,21 +94,21 @@ label ch02_silence:
     grandpa "这里的暖气总是不太热。习惯了就好。"
     tomori soft "……{w=0.4}好。"
 
-    tomori_thought calm "对话就这么简短地结束了。{w=0.1}{nw}"
+    "对话就这么简短地结束了。{w=0.1}{nw}"
     extend "节目依旧播放，剧情是女主角在面包店里打翻了面粉袋，所有人都在手忙脚乱地大笑。笑声回荡。"
 
-    tomori_thought calm "没有其他事情可做，也没有其他地方可去。{w=0.1}{nw}"
+    "没有其他事情可做，也没有其他地方可去。{w=0.1}{nw}"
     extend "大家都在等时间它自己向前去，把未来全权交给它管控。{w=0.1}{nw}"
     extend "人的生病与住院，原来是这么平淡无奇的事情。"
 
-    tomori_thought bitter "电视机还在亮着。那两个人还在坐着。{w=0.1}{nw}"
+    "电视机还在亮着。那两个人还在坐着。{w=0.1}{nw}"
     extend "看着他们看电视，我感觉自己也正在变成第三个笑话。"
 
-    # 下午三点探视时间铃声，回到单人病房（hospital_bed_01_blue）
+    # 下午三点探视时间铃声，回到单人病房（hospital_bed_02_blue：窗与茶几的反向视角）
     play sound sfx_bell
-    scene bg hospital_bed_01_blue with dissolve
+    scene bg hospital_bed_02_blue with dissolve
 
-    tomori_thought calm "就这样，时间来到了三点，探视的铃声响了。{w=0.1}{nw}"
+    "就这样，时间来到了三点，探视的铃声响了。{w=0.1}{nw}"
     extend "我慢慢走回自己的病房，重新在铁架床上躺下。"
 
     tomori_thought ehh "或许真的会有人前来探访我吧！{w=0.1}{nw}"
@@ -168,7 +168,7 @@ label ch02_silence:
     show taki 02 normal_1 at focus_standee_left
     taki "……{w=0.4}灯。"
 
-    tomori_thought ah "啊！{w=0.1}{nw}"
+    "啊！{w=0.1}{nw}"
     extend "她们来了。我才注意到走廊的声儿。似乎方才就有了，只是我没注意。"
 
     show soyo 01 smile at focus_standee_right
@@ -193,7 +193,7 @@ label ch02_silence:
     show soyo 01 smile at unfocus_standee_right
     taki "哈？{w=0.4}今天早上就停了，{w=0.4}你该不会刚醒没多久吧？"
 
-    tomori_thought calm "换做平常，我早就会说，我已经醒了很长时间了。或者，我才不会睡那么长时间。{w=0.1}{nw}"
+    "换做平常，我早就会说，我已经醒了很长时间了。或者，我才不会睡那么长时间。{w=0.1}{nw}"
     extend "但是即使是解释的话，也不可能会冰释前嫌对吗？所以，还不如节省点力气，在床上多蜷缩一会。"
 
     show soyo 01 smile at focus_standee_right
@@ -225,7 +225,7 @@ label ch02_silence:
 
     tomori calm "……{w=0.4}嗯。"
 
-    tomori_thought calm "白色的花。白色的墙壁。白色的床单。{w=0.1}{nw}"
+    "白色的花。白色的墙壁。白色的床单。{w=0.1}{nw}"
     extend "所有的白色重叠在一起，让人分不清界限。{w=0.1}{nw}"
     extend "她们不再争论花的颜色了。也许是因为累了，也许是因为她们突然意识到，无论放什么花，这个房间都不会有任何改变。"
 
@@ -240,7 +240,7 @@ label ch02_silence:
     taki "喂……{w=0.4}今天吃了没？"
     tomori concern "呃……{w=0.4}吃过了。"
 
-    tomori_thought calm "她眼睛往旁边一瞥。我循着她的目光看去——啊，她发现了床头柜上那碟纹丝未动的南瓜粥托盘。"
+    "她眼睛往旁边一瞥。我循着她的目光看去——啊，她发现了床头柜上那碟纹丝未动的南瓜粥托盘。"
     taki "真吃了？{w=0.4}"
     tomori sadaway "只……{w=0.4}喝了水。"
 
@@ -258,7 +258,7 @@ label ch02_silence:
     soyo "哎呀……{w=0.4}说什么傻话呢，怎么会是麻烦？"
     soyo "我们大家……{w=0.5}都很挂念你啊。"
 
-    tomori_thought soft "说到这句话时，她的眼睫毛微微颤着，那是被上下摆动的眼皮带动的。她笑着，眼中透露出关怀和浅浅的忧虑。"
+    "说到这句话时，她的眼睫毛微微颤着，那是被上下摆动的眼皮带动的。她笑着，眼中透露出关怀和浅浅的忧虑。"
 
     show taki 02 normal_1 at focus_standee_left
     show soyo 01 smile at unfocus_standee_right
@@ -277,7 +277,7 @@ label ch02_silence:
     soyo "祥子今天虽然没来……{w=0.4}但她也是因为家里有事脱不开身。"
     soyo "她心里……{w=0.4}一定也一直在为你加油的。"
 
-    tomori_thought sadaway "我这才注意到祥子没有来。{w=0.1}{nw}"
+    "我这才注意到祥子没有来。{w=0.1}{nw}"
     extend "午后的时间停滞不前。有些事情正在发生。它漫长、无法挽回。谁也没有说破。"
     stop music
 
@@ -287,7 +287,7 @@ label ch02_silence:
     show soyo 01 normal at standee_duo_init_right
     with dissolve
 
-    tomori_thought concern "她的眉头紧锁，鼓起来的嘴唇是隐瞒不了她现在的心情的。"
+    "她的眉头紧锁，鼓起来的嘴唇是隐瞒不了她现在的心情的。"
     show taki 01 glare at focus_standee_left
     taki "……{w=0.4}爽世，别说了。"
 
@@ -305,18 +305,18 @@ label ch02_silence:
     # 视线移向爽世反问
     show soyo 01 normal at focus_standee_right
     show taki 01 glare at unfocus_standee_left
-    tomori_thought calm "素世的眉毛微微皱起来了。不过，是她的话，没那么容易被彻底激怒吧。凭我的了解是如此。"
+    "素世的眉毛微微皱起来了。不过，是她的话，没那么容易被彻底激怒吧。凭我的了解是如此。"
     soyo "立希……{w=0.4}你非要在这种时候说这些吗？"
     soyo "这里是病房，灯才刚醒过来！"
 
-    tomori_thought concern "有点出乎意料。听起来像是某种不痛不痒的责备。她的眼睛想要告诉立希一些什么，但是立希压根不想往她那儿看。立希好像没听到那样，继续说了下去。"
+    "有点出乎意料。听起来像是某种不痛不痒的责备。她的眼睛想要告诉立希一些什么，但是立希压根不想往她那儿看。立希好像没听到那样，继续说了下去。"
 
     # 立希迫近病床质问灯
     show taki 01 glare at standee_left_press zorder 2
     taki "……{w=0.4}灯。"
     taki "我就问一句话……{w=0.4}"
     taki "那天在天台上……{w=0.4}到底是为什么？" with shake_h
-    tomori_thought calm "……{w=0.4}"
+    "……{w=0.4}"
 
     # 爽世厉声喝止
     show soyo 01 normal at standee_right_burst zorder 3 with shake_h
@@ -329,7 +329,7 @@ label ch02_silence:
     show soyo 01 normal at unfocus_standee_right zorder 0
     taki "……{w=0.4}给。"
 
-    tomori_thought ah "……！{w=0.4}"
+    "……！{w=0.4}"
     tomori ehh "这、这个是……{w=0.4}"
 
     show soyo 01 normal at focus_standee_right
@@ -391,10 +391,10 @@ label ch02_silence:
     "一直在一旁没开口的睦终于出声了。"
     mutsumi "……{w=0.4}再见。"
 
-    tomori_thought calm "她那张脸还是像镜湖一样，什么波动也没有。我想她还是有什么想说的吧，我知道她只是不善言辞。"
+    "她那张脸还是像镜湖一样，什么波动也没有。我想她还是有什么想说的吧，我知道她只是不善言辞。"
     tomori calm "……{w=0.4}再见。"
 
-    tomori_thought soft "和她讲话反倒是最轻松的呢。{w=0.1}{nw}"
+    "和她讲话反倒是最轻松的呢。{w=0.1}{nw}"
     extend "像机器收到指令一样，按照约定俗成的公式，输出声音就好。"
 
     # ------------------------------------------------------------------
@@ -454,7 +454,7 @@ label ch02_silence:
     nurse "我说医生啊……{w=0.4}隔壁503床的千早同学刚才又在护士站问东问西了。"
     extend "她一直在打听自动贩卖机什么时候会补货草莓牛奶。"
 
-    tomori_thought calm "啊，是那个女生。我之前还听说过她几次，但是具体印象什么的，倒是一点没有。{w=0.1}{nw}"
+    "啊，是那个女生。我之前还听说过她几次，但是具体印象什么的，倒是一点没有。{w=0.1}{nw}"
     extend "我想，或许我之前见过她？"
 
     nurse "哈……{w=0.4}明明是在医院，却表现得像是在度假一样。"
@@ -514,7 +514,8 @@ label ch02_silence:
     play sound sfx_door_close
     "医生带着护士离开了。{w=0.4}\n门轻轻合上。"
 
-    scene bg hospital_bed_01_blue with dissolve
+    # 尾声：护士与医生离开，暮色沉入病房（hospital_bed_02_orange）
+    scene bg hospital_bed_02_orange with dissolve
     stop music fadeout 2.0
 
     tomori_thought calm "千早爱音。{w=0.1}{nw}"

@@ -110,7 +110,7 @@ label ch01_awakening:
 
     play sound sfx_iv_drip
     play bgs bgs_hospital fadein 1.5 loop
-    camera at waking_focus_restore(1.6)
+    camera at waking_focus_restore
 
     nurse_a "{size=*1.5}医生！{w=0.4}3号床瞳孔出现对光反应了！{/size}"
     doctor "手电拿给我。"
@@ -144,19 +144,19 @@ label ch01_awakening:
     # --------------------------------------------------------------------------
     play music reflection fadein 1.5 loop
 
-    $ start_tomori_thought_intro("pout")
-    tomori_thought pout "看起来他们真的打算在一个刚自杀完的病人床前，{w=0.1}{nw}"
+    "看起来他们真的打算在一个刚自杀完的病人床前，{w=0.1}{nw}"
     extend "扎堆开辩论会就是了。"
 
-    tomori_thought concern "虽然我跳楼之前确实没料到事情会演变成这么严肃又尴尬的局面，{w=0.1}{nw}"
+    "虽然我跳楼之前确实没料到事情会演变成这么严肃又尴尬的局面，{w=0.1}{nw}"
     extend "但好歹让我安安静静待一会儿吧！"
 
-    tomori_thought annoyed "退一万步讲，{w=0.1}{nw}"
+    "退一万步讲，{w=0.1}{nw}"
     extend "我刚才只是在普通地睡个午觉，{w=0.1}{nw}"
     extend "你们这样不打招呼就把人摇醒、{w=0.1}{nw}"
     extend "又是拿手电筒照瞳孔又是抽管子的，{w=0.1}{nw}"
     extend "未免也太不讲礼貌了吧？"
 
+    $ start_tomori_thought_intro("calm")
     tomori_thought calm "我还活着。"
     tomori_thought calm "我当然会这样想。"
 
@@ -173,16 +173,16 @@ label ch01_awakening:
 
     doctor "高松同学，{w=0.4}右手不要用力，针头会鼓包的。"
 
-    tomori_thought calm "我看着这一切。{w=0.1}{nw}"
+    "我看着这一切。{w=0.1}{nw}"
     extend "医生在一旁煞有介事地下医嘱，{w=0.1}{nw}"
     extend "护士在交头接耳、窃窃私语，{w=0.1}{nw}"
-    extend sadaway "父母在门口像犯了滔天大罪一样对着空气连环鞠躬道歉。"
+    extend "父母在门口像犯了滔天大罪一样对着空气连环鞠躬道歉。"
     play sound sfx_heartbeat
     camera at camera_heartbeat
-    tomori_thought sadaway "隔着半开的门缝，{w=0.3}我听见父亲压低声音向医生打听着千叶那边全封闭休养学校的手续，{w=0.1}{nw}"
+    "隔着半开的门缝，{w=0.3}我听见父亲压低声音向医生打听着千叶那边全封闭休养学校的手续，{w=0.1}{nw}"
     extend "说等我身上的伤一养好，{w=0.3}就立刻带我办退学过去。"
     play sound sfx_clothes_rustle
-    tomori_thought sadaway "母亲用手帕捂着嘴连连点头，{w=0.3}像是只要把我锁进郊外那扇看不见的铁窗里，{w=0.1}{nw}"
+    "母亲用手帕捂着嘴连连点头，{w=0.3}像是只要把我锁进郊外那扇看不见的铁窗里，{w=0.1}{nw}"
     extend "这场让他们抬不起头的麻烦就终于能体面地翻篇了。"
 
     # --------------------------------------------------------------------------

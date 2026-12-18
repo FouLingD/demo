@@ -1300,9 +1300,9 @@ screen ui_left_content(mode, page, ui_state):
                         color UI_INK
                         xalign 0.5
 
-                    text "AFTER THE ROOFTOP":
+                    text "Anontomo : the Secondhand and Final time":
                         font "fonts/ChillHuoSong_F_Regular.otf"
-                        size 15
+                        size 11
                         color "#6a6a6a"
                         xalign 0.5
 
@@ -1386,10 +1386,10 @@ screen ui_pane_home():
             outlines [(0, "#1C120C8A", 0, 2)]
             xalign 1.0
 
-        text "Secondhand Time":
+        text "Anontomo : the Secondhand and Final time":
             font "fonts/ShangguSerif-Light.ttf"
-            size 24
-            kerning 5
+            size 20
+            kerning 2
             color "#FBEBD7"
             outlines [(0, "#1C120C8A", 0, 2)]
             xalign 1.0

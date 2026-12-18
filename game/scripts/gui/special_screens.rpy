@@ -33,7 +33,7 @@ screen splash_screen_display():
                 xalign 0.5
                 at ui_title_in(0.85, 0.0)
 
-            text "AFTER THE ROOFTOP":
+            text "Anontomo : the Secondhand and Final time":
                 font "fonts/ChillHuoSong_F_Regular.otf"
                 size 22
                 color "#666666"

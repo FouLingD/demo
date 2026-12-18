@@ -1,4 +1,4 @@
-﻿## ch03_encounter.rpy - 第三章：走廊的哭声与逃兵的驻足
+## ch03_encounter.rpy - 第三章：走廊的哭声与逃兵的驻足
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_bed_01_blue
 ## 立绘规范：anon hosp 01~10 规范病房立绘
@@ -43,7 +43,7 @@ label ch03_encounter:
     tomori_thought "{alpha=0.75}草莓牛奶。{w=0.4}503病房。{w=0.4}外国转院。{w=0.4}天台的自拍。{/alpha}"
 
     # 念出“千早爱音”那四个字时，高斯模糊度通过动作曲线回归正常，镜头平滑回正，切换回爱音曲
-    camera at waking_focus_restore(1.6)
+    camera at waking_focus_restore
     play music anon fadein 1.5 loop
 
     tomori_thought ah "啊。{w=0.1}{nw}"
@@ -60,7 +60,7 @@ label ch03_encounter:
 
     tomori calm "……{w=0.4}千早同学。"
 
-    tomori_thought calm "她心安理得地接受了我不知从哪里得知她名字的设定。对她来说，被人认识似乎是一件理所当然的事。"
+    "她心安理得地接受了我不知从哪里得知她名字的设定。对她来说，被人认识似乎是一件理所当然的事。"
 
     voice "audio/voice/vo_anon_03_01.ogg"
     show anon hosp 01 smug at standee_shake_h
@@ -75,7 +75,7 @@ label ch03_encounter:
 
     tomori ah "……{w=0.4}你认识我？" with shake_h
 
-    tomori_thought calm "她是怎么知道我的名字的？我心里庆幸，好在刚才花了半天终于想起她的名字。"
+    "她是怎么知道我的名字的？我心里庆幸，好在刚才花了半天终于想起她的名字。"
 
     show anon hosp 03 curious_1
     anon "咦？这有什么好惊讶的吗？"
@@ -96,8 +96,8 @@ label ch03_encounter:
     extend "\n你这个人平时在学校也是这样动不动就向人认错的吗？"
     extend "\n一直这样的话，{w=0.4}会很辛苦的。"
 
-    tomori_thought calm "或许她说的是对的，我是说……或许我该对她的建议表个态，就是“嗯”一声出来也好。可是我好像做不到。{w=0.1}如果一开始就没打算要采纳，不出声是很正常的吧？"
-    tomori_thought calm "可以拿我还是个虚弱的病号这个客观条件来掩盖过去，相信她肯定会自然而然地这么来替我解释的。虽然她也是病号。{w=0.1}可是，看她这副样子，真能想到这一层去吗？"
+    "或许她说的是对的，我是说……或许我该对她的建议表个态，就是“嗯”一声出来也好。可是我好像做不到。{w=0.1}如果一开始就没打算要采纳，不出声是很正常的吧？"
+    "可以拿我还是个虚弱的病号这个客观条件来掩盖过去，相信她肯定会自然而然地这么来替我解释的。虽然她也是病号。{w=0.1}可是，看她这副样子，真能想到这一层去吗？"
 
     "她东张西望地找了找病房里的空位，挑了个地方坐了下来。"
     show anon hosp 04 shy_1 at anon_sit
@@ -113,7 +113,7 @@ label ch03_encounter:
 
     tomori calm "……{w=0.4}闷？"
 
-    tomori_thought ehh "好吧。其实我的本意是想问她为什么会出现在医院里。但说话这样不清不楚也是我的问题吧！"
+    "好吧。其实我的本意是想问她为什么会出现在医院里。但说话这样不清不楚也是我的问题吧！"
 
     show anon hosp 05 annoyed_1
     anon "对啊！电视机只能收到三个台，全是无聊的老年养生节目。"
@@ -152,7 +152,7 @@ label ch03_encounter:
     scene bg hospital_bed_01_blue with ed_fade
     show anon hosp 07 normal_3 at anon_wander
 
-    tomori_thought babble "啊啊，她是不是无聊了？现在是轮到我来接话茬了。可是，可是，我有什么好说的呢？{w=0.1}{nw}"
+    "啊啊，她是不是无聊了？现在是轮到我来接话茬了。可是，可是，我有什么好说的呢？{w=0.1}{nw}"
     extend "我飞快地回忆了一下她刚才说的那几句话是什么……"
 
     tomori sadaway "我……{w=0.4}我不是大人物。"
@@ -163,12 +163,12 @@ label ch03_encounter:
     "她走到床头柜旁，盯上了那束白花。"
     show anon hosp 03 curious_1 at anon_table
 
-    tomori_thought calm "她随口说出了其他人不敢说破的事实……然后她就把花忘了。她又看上了花瓶旁边的塑料盒子上。"
+    "她随口说出了其他人不敢说破的事实……然后她就把花忘了。她又看上了花瓶旁边的塑料盒子上。"
 
     show anon hosp 02 boast at anon_table, standee_shake_h
     anon "哇……！{w=0.4}草莓布丁！"
 
-    tomori_thought soft "像是发现了什么稀奇事，爱音的眼睛一下子亮了起来。{w=0.1}{nw}"
+    "像是发现了什么稀奇事，爱音的眼睛一下子亮了起来。{w=0.1}{nw}"
     extend "她伸出手指，戳了戳塑料盒表面那层透明的封膜，我差点担心她把它给戳破了，不过显然这种担心是多余的。明明都是女孩子，本来应该了解这一点的。粗枝大叶的人并不多。"
 
     show anon hosp 08 gentle
@@ -188,10 +188,10 @@ label ch03_encounter:
     tomori_thought calm "从生物演化的常识来看，这个比喻从源头上就是不成立的。{w=0.1}野生企鹅主要的食物来源是南极磷虾一类的东西。"
     tomori_thought calm "如果有谁突发奇想，丢下一整包拆开的饼干或者膨化薯片，一只路过的企鹅最多只会出于好奇去啄一啄包装袋。{w=0.1}所以，这世上根本就不存在“发现零食的企鹅”。"
 
-    tomori_thought calm "我大概盯着她看了太久。粉色的长发垂在她白皙脸庞的两侧。{w=0.1}但当她试图掩饰自己的心思时，整张脸又显得滑稽、神气活现而又可怜兮兮。"
-    tomori_thought calm "她十岁时，那双眼睛肯定就是如此：就像一枝突然闯进病房的花朵，她的出现甚至不是为了博得他人的美誉，她的意义只是为了说明，红色。"
-    tomori_thought calm "{w=0.1}而现在，这抹红色正在她的脸上蔓延开来。随着耳根漫开红晕，她终于忍无可忍地跺了跺脚。"
-    tomori_thought calm "双臂往后用力地小幅度甩了甩，两只拳头握紧了，这好像叫恼羞成怒。"
+    "我大概盯着她看了太久。粉色的长发垂在她白皙脸庞的两侧。{w=0.1}但当她试图掩饰自己的心思时，整张脸又显得滑稽、神气活现而又可怜兮兮。"
+    "她十岁时，那双眼睛肯定就是如此：就像一枝突然闯进病房的花朵，她的出现甚至不是为了博得他人的美誉，她的意义只是为了说明，红色。"
+    "{w=0.1}而现在，这抹红色正在她的脸上蔓延开来。随着耳根漫开红晕，她终于忍无可忍地跺了跺脚。"
+    "双臂往后用力地小幅度甩了甩，两只拳头握紧了，这好像叫恼羞成怒。"
 
     show anon hosp 05 annoyed_2 at anon_table, standee_shake_h
     anon "喂……{w=0.4}你一直板着脸盯着我发什么呆啊！"
@@ -208,7 +208,7 @@ label ch03_encounter:
     show anon hosp 04 shy_1
     anon "……{w=0.4}"
 
-    tomori_thought calm "她脸上的神气有点古怪。可能是在绞尽脑汁地想该怎么把话给圆回去。大概她自己没想这么多吧，谁知道一个假命题要用更多句话来弥补回来呢。真是越描越黑。{w=0.1}{nw}"
+    "她脸上的神气有点古怪。可能是在绞尽脑汁地想该怎么把话给圆回去。大概她自己没想这么多吧，谁知道一个假命题要用更多句话来弥补回来呢。真是越描越黑。{w=0.1}{nw}"
     extend "啊，现在应该是我把话题往别处引才对。"
 
     tomori calm "朋友买的。{w=0.1}{nw}"
@@ -218,12 +218,12 @@ label ch03_encounter:
     show anon hosp 03 curious_1
     anon "哈？{w=0.4}真的？"
 
-    tomori_thought calm "我看起来很护食吗？这就是她一开始的心思吧。"
+    "我看起来很护食吗？这就是她一开始的心思吧。"
 
     show anon hosp 01 smug
     anon "你不会等会儿跟护士告状说我偷你东西吧？{w=0.4}"
 
-    tomori_thought ehh "这家伙看着大大咧咧，居然在这种地方这么谨慎吗……"
+    "这家伙看着大大咧咧，居然在这种地方这么谨慎吗……"
 
     tomori calm "不会。{w=0.1}{nw}"
     extend "我不喜欢告状。"
@@ -254,7 +254,7 @@ label ch03_encounter:
     show anon hosp 02 boast at standee_shake_h
     anon "大本钟、伦敦眼、泰晤士河！"
 
-    tomori_thought smile "她的手指在空中停不下来了喂。"
+    "她的手指在空中停不下来了喂。"
 
     show anon hosp 08 gentle
     anon "满大街都是红色的双层巴士，超级洋气的！"
@@ -268,7 +268,7 @@ label ch03_encounter:
     tomori ah "哇……{w=0.4}{nw}"
     extend "\n……红茶，很苦吗？"
 
-    tomori_thought concern "她一副拿我没办法的样子。呃，一不小心就脱口而出了。可是我真的不知道啊……"
+    "她一副拿我没办法的样子。呃，一不小心就脱口而出了。可是我真的不知道啊……"
 
     show anon hosp 08 gentle
     anon "你看……{w=0.4}放两块方糖，再加一小勺鲜牛奶，一点都不苦。"
@@ -276,7 +276,7 @@ label ch03_encounter:
     anon "每次我和同学们去茶室，我都会拍好多好看的照片发动态！"
     anon "大家都在评论区里给我点赞呢！"
 
-    tomori_thought soft "看起来她并没有什么多余的嫌弃之类的意思。太好了。她刚刚说的所有东西……我都在心里一一记下了。"
+    "看起来她并没有什么多余的嫌弃之类的意思。太好了。她刚刚说的所有东西……我都在心里一一记下了。"
 
     tomori soft "……{w=0.4}千早同学的朋友很多呢。"
 
@@ -310,7 +310,7 @@ label ch03_encounter:
     show anon hosp 02 boast
     anon "在伦敦当然全讲英文啦……{w=0.4}"
 
-    tomori_thought calm "好蠢的问题。这种事情想也知道吧。"
+    "好蠢的问题。这种事情想也知道吧。"
 
     tomori calm "千早同学的英文……{w=0.4}很厉害吧。"
 
@@ -344,7 +344,7 @@ label ch03_encounter:
     show anon hosp 03 curious_1
     anon "哈？{w=0.4}怎么了？"
 
-    tomori_thought calm "她好像和我刚才一样，走神了。"
+    "她好像和我刚才一样，走神了。"
 
     tomori concern "千早同学……{w=0.4}怎么会突然回东京了？"
 
@@ -386,7 +386,7 @@ label ch03_encounter:
     show anon hosp 03 curious_1
     anon "嗯？{w=0.4}怎么了？"
 
-    tomori_thought sadaway "下雨天……{w=0.4}确实很让人讨厌。{w=0.1}{nw}"
+    "下雨天……{w=0.4}确实很让人讨厌。{w=0.1}{nw}"
     extend "衣服会湿透，鞋子里全都是泥水。{w=0.1}{nw}"
     extend "浑身冷冰冰的。"
 
@@ -398,16 +398,16 @@ label ch03_encounter:
 
     tomori soft "……{w=0.4}嗯。"
 
-    tomori_thought calm "刚才那个没那么聒噪的她是不是我看走眼了？"
+    "刚才那个没那么聒噪的她是不是我看走眼了？"
 
     play sound sfx_cutlery_clink
     "她用勺子把盒底最后一点布丁刮干净，心情似乎又好了一点。"
     "她{b}说话心虚时总爱把两只手合拢又分开{/b}，{w=0.2}捏着那柄小塑料勺转来转去。\n"
     extend "她装出漫不经心、高高在上的模样，然而这副模样只是面具而已，要掩盖的是想要摆脱长期心情紧张与孤立无援的强烈愿望。"
 
-    tomori_thought soft "当听到我顺着她的话说出“下雨天确实很让人讨厌”时，她抬起眼看我——这已全然不是刚进门时那张带着浮夸炫耀的脸，"
-    tomori_thought soft "全然不是刚才那种防备的样子了。{w=0.1}她看过来时是柔和的，同时又是信任的、软和的、羞怯的。"
-    tomori_thought soft "孩子们往往就是这样看着他们极其喜欢并对其有所求的人。"
+    "当听到我顺着她的话说出“下雨天确实很让人讨厌”时，她抬起眼看我——这已全然不是刚进门时那张带着浮夸炫耀的脸，"
+    "全然不是刚才那种防备的样子了。{w=0.1}她看过来时是柔和的，同时又是信任的、软和的、羞怯的。"
+    "孩子们往往就是这样看着他们极其喜欢并对其有所求的人。"
 
     show anon hosp 08 gentle at anon_lean_in
     anon "不过话说回来……{w=0.4}高松同学你又是怎么进来的啊？"
@@ -425,7 +425,7 @@ label ch03_encounter:
     show anon hosp 03 curious_1
     anon "这是什么？"
 
-    tomori_thought concern "虽然说自己提起来未免尴尬，但是果然不想要被她注意到那个本子然后细细研读啊。所以，我其实已经没得选了。这种时候只能当机立断。"
+    "虽然说自己提起来未免尴尬，但是果然不想要被她注意到那个本子然后细细研读啊。所以，我其实已经没得选了。这种时候只能当机立断。"
 
     tomori calm "我……{w=0.4}{nw}"
     extend "从高处掉下来了。"
@@ -466,7 +466,7 @@ label ch03_encounter:
     show anon hosp 06 pain
     anon "为什么啊……？！{w=0.4}"
 
-    tomori_thought calm "……{w=0.4}"
+    "……{w=0.4}"
 
     show anon hosp 08 gentle
     anon "……{w=0.4}很疼吗？"
@@ -531,7 +531,7 @@ label ch03_encounter:
     anon "喂……{w=0.4}你干嘛这么一本正经地说这种话啊！"
     anon "切……{w=0.4}真是个超级麻烦的家伙……！"
 
-    tomori_thought calm "……{w=0.4}"
+    "……{w=0.4}"
 
     show anon hosp 03 curious_1
     anon "哇……！{w=0.4}你刚才是不是笑了？！"
@@ -546,7 +546,7 @@ label ch03_encounter:
     show anon hosp 05 annoyed_1
     anon "这才不是呆毛！{w=0.4}这是今年最流行的空气感造型好不好！{w=0.4}刚从床上爬起来乱了一点而已！"
 
-    tomori_thought soft "她气鼓鼓地去按那撮头发，可是刚按下去，松开手，又倔强地弹了回来。"
+    "她气鼓鼓地去按那撮头发，可是刚按下去，松开手，又倔强地弹了回来。"
 
     tomori smile "……{w=0.4}又弹起来了。"
 

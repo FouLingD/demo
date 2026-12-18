@@ -189,6 +189,8 @@ define narrator = Character(
     callback=blip_cb_default,
     what_color="#000000",
     what_italic=False,
+    what_prefix="“",
+    what_suffix="”",
     what_slow_cps=35
 )
 
@@ -369,6 +371,118 @@ screen eyes_closing():
     add Solid("#000000") at eye_close_lower
 
 
+## 第九章唱歌段：背景压暗、歌词荧光与聚光灯
+transform lyric_dim_fx:
+    alpha 0.0
+    linear 0.45 alpha 1.0
+
+transform lyric_pop_in:
+    function _lyric_pop_sway
+
+## 唱歌段持续压暗背景（say 屏幕之下）
+screen singing_stage():
+    zorder -1
+    add "ed_lyric_dim" at lyric_dim_fx
+
+## 歌词角色专用 say 屏幕：歌词块按 (lx, ly) 为中心摆放，位置不会超出画面
+screen lyric_say(who, what, lx=960, ly=540, lalign=0.5, lstyle="lyric_s1"):
+    text what:
+        id "what"
+        style lstyle
+        xanchor 0.5
+        yanchor 0.5
+        xpos lx
+        ypos ly
+        text_align lalign
+        at lyric_pop_in
+
+## 歌词基础样式：字号/字距各自在 s1~s9 覆写，描边=深色阴影+彩色荧光
+style lyric_base is default:
+    size 40
+    line_spacing 14
+    kerning 2
+    color "#ffffff"
+    textshader "lyric.in"
+    outlines [(3, "#0a0e12d8", 0, 2), (7, "#0a0e1280", 0, 0), (12, "#9fdcff88", 0, 0), (18, "#9fdcff3a", 0, 0)]
+
+style lyric_s1 is lyric_base:
+    font "fonts/ChillHuoSong_F_Regular.otf"
+    size 40
+    color "#ffffff"
+    kerning 2
+    outlines [(3, "#0a0e12d8", 0, 2), (7, "#0a0e1280", 0, 0), (12, "#9fdcff88", 0, 0), (18, "#9fdcff3a", 0, 0)]
+
+style lyric_s2 is lyric_base:
+    font "fonts/ShangguSerif-Light.ttf"
+    size 41
+    color "#ffd9a8"
+    kerning 3
+    outlines [(3, "#14100ad8", 0, 2), (7, "#14100a80", 0, 0), (12, "#ffc27a88", 0, 0), (18, "#ffc27a3a", 0, 0)]
+
+style lyric_s3 is lyric_base:
+    font "fonts/ChillHuoSong_F_Bold.otf"
+    size 38
+    color "#b8ecff"
+    kerning 2
+    outlines [(3, "#0a0e12d8", 0, 2), (7, "#0a0e1280", 0, 0), (12, "#7fd4ff88", 0, 0), (18, "#7fd4ff3a", 0, 0)]
+
+style lyric_s4 is lyric_base:
+    font "fonts/SourceHanSerifCN-ExtraLight.otf"
+    size 43
+    color "#dccfff"
+    kerning 4
+    outlines [(3, "#0d0a16d8", 0, 2), (7, "#0d0a1680", 0, 0), (12, "#c7b8ff88", 0, 0), (18, "#c7b8ff3a", 0, 0)]
+
+style lyric_s5 is lyric_base:
+    font "fonts/HarmonyOS_Sans_SC_Thin.ttf"
+    size 42
+    color "#bfffe0"
+    kerning 3
+    outlines [(3, "#08120ed8", 0, 2), (7, "#08120e80", 0, 0), (12, "#8effc688", 0, 0), (18, "#8effc63a", 0, 0)]
+
+style lyric_s6 is lyric_base:
+    font "fonts/ChillHuoSong_F_ConRegular.otf"
+    size 40
+    color "#ffbfe0"
+    kerning 2
+    outlines [(3, "#120a10d8", 0, 2), (7, "#120a1080", 0, 0), (12, "#ff9fd488", 0, 0), (18, "#ff9fd43a", 0, 0)]
+
+style lyric_s7 is lyric_base:
+    font "fonts/Xiaolai-Regular.ttf"
+    size 44
+    color "#fff2b8"
+    kerning 2
+    outlines [(3, "#14100ad8", 0, 2), (7, "#14100a80", 0, 0), (12, "#ffd27a88", 0, 0), (18, "#ffd27a3a", 0, 0)]
+
+style lyric_s8 is lyric_base:
+    font "fonts/ChillHuoSong_F_ExBold.otf"
+    size 38
+    color "#c2d6ff"
+    kerning 2
+    outlines [(3, "#0a0e12d8", 0, 2), (7, "#0a0e1280", 0, 0), (12, "#9fc4ff88", 0, 0), (18, "#9fc4ff3a", 0, 0)]
+
+style lyric_s9 is lyric_base:
+    font "fonts/SourceHanSerifCN-ExtraLight.otf"
+    size 41
+    color "#ffd9c2"
+    kerning 5
+    outlines [(3, "#14100ad8", 0, 2), (7, "#14100a80", 0, 0), (12, "#ffc9a088", 0, 0), (18, "#ffc9a03a", 0, 0)]
+
+init -5 python:
+    def _lyric_char(cx, cy, align=0.5, sty="lyric_s1"):
+        return Character(None, screen="lyric_say", show_lx=cx, show_ly=cy, show_lalign=align, show_lstyle=sty)
+
+## 九段歌词的落点（中心坐标；文字块最大约 800x420，均留在画面内）
+define lyric_1 = _lyric_char(480, 300, 0.0, "lyric_s1")     # 左上，左对齐
+define lyric_2 = _lyric_char(1440, 770, 1.0, "lyric_s2")    # 右下，右对齐
+define lyric_3 = _lyric_char(480, 540, 0.0, "lyric_s3")     # 左中，左对齐
+define lyric_4 = _lyric_char(960, 280, 0.5, "lyric_s4")     # 上中，居中
+define lyric_5 = _lyric_char(480, 790, 0.0, "lyric_s5")     # 左下，左对齐
+define lyric_6 = _lyric_char(1440, 300, 1.0, "lyric_s6")    # 右上，右对齐
+define lyric_7 = _lyric_char(960, 540, 0.5, "lyric_s7")     # 正中，居中
+define lyric_8 = _lyric_char(1440, 540, 1.0, "lyric_s8")    # 右中，右对齐
+define lyric_9 = _lyric_char(960, 780, 0.5, "lyric_s9")     # 下中，居中
+
 ## 转场与变换 ##################################################################
 
 define slow_dissolve = Dissolve(2.0)
@@ -383,6 +497,7 @@ define flash_red = Fade(0.1, 0.0, 0.4, color="#e53e3e")
 define flash_warm = Fade(0.15, 0.05, 0.45, color="#fff0f5")
 define flash_cyan = Fade(0.12, 0.04, 0.40, color="#e6fffa")
 define shake_h = Move((12, 0), (-12, 0), .08, bounce=True, repeat=True, delay=.24, subpixel=True)
+define shake_v = Move((0, -12), (0, 12), .08, bounce=True, repeat=True, delay=.24, subpixel=True)
 
 transform center_standee:
     xalign 0.5
@@ -685,23 +800,29 @@ transform waking_camera_intro:
     # 旋转 -3° 时若要完全盖住 16:9 画面，理论上至少需要约 1.092 倍；在原来 1.05 的基础上再放大 10%（1.05*1.10）
     zoom 1.155
     rotate -3.0
-    # 阶段一：初醒时完全模糊 (50.0 彻底失焦，仅能隐约感知大片粉色色块)
-    blur 50.0
+    # 自定义散焦（ob.defocus）：替代内置 blur，避免倾斜/放大时把背景网点采出摩尔纹与锯齿
+    mesh True
+    gl_mipmap True
+    gl_texture_scaling "linear_mipmap_linear"
+    shader "ob.defocus"
+    # 阶段一：初醒时完全失焦 (50.0 彻底失焦，仅能隐约感知大片粉色色块)
+    u_defocus 50.0
     # 第一次虚弱微睁 (与 eyelids 0.2s pause + 0.6s warp ease_in_out_quad 同步进光)
     pause 0.2
-    warp ease_in_out_quad 0.6 blur 28.0
+    warp ease_in_out_quad 0.6 u_defocus 28.0
     # 闭眼短暂回缩 (0.2s pause + 0.4s warp ease_in_out_quad)
     pause 0.2
-    warp ease_in_out_quad 0.4 blur 38.0
+    warp ease_in_out_quad 0.4 u_defocus 38.0
     pause 0.35
     # 第二次苏醒彻底张开：沿 ease_in_out_cubic 运动函数收敛至约 9.5 初始焦距
-    warp ease_in_out_cubic 1.3 blur 9.5
-    # 阶段二：镜头角度保持固定微倾（不晃镜头），单纯由高斯模糊在“模糊与清楚”之间往复游移（模拟刚睁眼对不上焦的视觉感受）
+    warp ease_in_out_cubic 1.3 u_defocus 9.5
+    # 阶段二：镜头角度保持固定微倾（不晃镜头），单纯由散焦在“模糊与清楚”之间往复游移（模拟刚睁眼对不上焦的视觉感受）
+    # 最低值保持在 7.5 以上：倾斜状态下再低会把网点的半色调颗粒重新露出来
     block:
-        warp ease_in_out_sine 2.2 blur 15.0
-        warp ease_in_out_sine 2.2 blur 3.0
-        warp ease_in_out_sine 2.0 blur 13.5
-        warp ease_in_out_sine 2.0 blur 2.5
+        warp ease_in_out_sine 2.2 u_defocus 15.0
+        warp ease_in_out_sine 2.2 u_defocus 8.0
+        warp ease_in_out_sine 2.0 u_defocus 13.5
+        warp ease_in_out_sine 2.0 u_defocus 7.5
         repeat
 
 transform waking_tilt_blur:
@@ -710,83 +831,90 @@ transform waking_tilt_blur:
     pos (0.5, 0.5)
     zoom 1.155
     rotate -3.0
-    blur 10.0
+    mesh True
+    gl_mipmap True
+    gl_texture_scaling "linear_mipmap_linear"
+    shader "ob.defocus"
+    u_defocus 10.0
     block:
-        warp ease_in_out_sine 2.2 blur 15.0
-        warp ease_in_out_sine 2.2 blur 3.0
-        warp ease_in_out_sine 2.0 blur 13.5
-        warp ease_in_out_sine 2.0 blur 2.5
+        warp ease_in_out_sine 2.2 u_defocus 15.0
+        warp ease_in_out_sine 2.2 u_defocus 8.0
+        warp ease_in_out_sine 2.0 u_defocus 13.5
+        warp ease_in_out_sine 2.0 u_defocus 7.5
         repeat
 
-transform waking_focus_restore(d=1.6):
+transform waking_focus_restore:
     # 阶段三：认出“千早爱音”后，模糊度与倾斜度通过非线性动作曲线彻底回归正常
+    # 先回正倾斜与缩放（散焦保持在不露网点的最低值），回正后再把散焦收回 0，避免回正途中露出网点
+    # 时长按原来的 d=1.6 秒设计：倾斜回正 0.6d、等待 0.45d、收焦 0.55d
     parallel:
-        warp ease_out_cubic d blur 0.0
+        warp ease_out_cubic 0.96 rotate 0.0 zoom 1.0
     parallel:
-        warp ease_in_out_cubic d rotate 0.0 zoom 1.0
+        pause 0.72
+        warp ease_out_cubic 0.88 u_defocus 0.0
 
 
 
 
 ## 实际背景资产定义（58张 2K NovelAI V5 风格图）
-image bg arcade_01_blue = Transform("images/bg/arcade_01_blue.png", function=_bg_sway)
-image bg arcade_01_orange = Transform("images/bg/arcade_01_orange.png", function=_bg_sway)
-image bg bedroom_01_blue = Transform("images/bg/bedroom_01_blue.png", function=_bg_sway)
+image bg arcade_01_blue = Transform("images/bg/arcade_01_mix_blue.png", function=_bg_sway)
+image bg arcade_01_orange = Transform("images/bg/arcade_01_mix_orange.png", function=_bg_sway)
+image bg bedroom_01_blue = Transform("images/bg/bedroom_01_mix_blue.png", function=_bg_sway)
 image bg bedroom_01_magenta = Transform("images/bg/bedroom_01_magenta.png", function=_bg_sway)
-image bg bedroom_01_orange = Transform("images/bg/bedroom_01_orange.png", function=_bg_sway)
+image bg bedroom_01_orange = Transform("images/bg/bedroom_01_mix_orange.png", function=_bg_sway)
 image bg bedroom_01_purple = Transform("images/bg/bedroom_01_purple.png", function=_bg_sway)
 image bg bedroom_01_red = Transform("images/bg/bedroom_01_red.png", function=_bg_sway)
 image bg bedroom_01_rose = Transform("images/bg/bedroom_01_rose.png", function=_bg_sway)
-image bg car_window_01_blue = Transform("images/bg/car_window_01_blue.png", function=_bg_sway)
-image bg car_window_01_orange = Transform("images/bg/car_window_01_orange.png", function=_bg_sway)
-image bg city_01_blue = Transform("images/bg/city_01_blue.png", function=_bg_sway)
-image bg city_01_orange = Transform("images/bg/city_01_orange.png", function=_bg_sway)
-image bg city_02_blue = Transform("images/bg/city_02_blue.png", function=_bg_sway)
-image bg city_02_orange = Transform("images/bg/city_02_orange.png", function=_bg_sway)
-image bg cloud_01_blue = Transform("images/bg/cloud_01_blue.png", function=_bg_sway)
-image bg cloud_01_orange = Transform("images/bg/cloud_01_orange.png", function=_bg_sway)
-image bg cloud_02_blue = Transform("images/bg/cloud_02_blue.png", function=_bg_sway)
-image bg cloud_02_orange = Transform("images/bg/cloud_02_orange.png", function=_bg_sway)
-image bg corridor_01_blue = Transform("images/bg/corridor_01_blue.png", function=_bg_sway)
-image bg corridor_01_orange = Transform("images/bg/corridor_01_orange.png", function=_bg_sway)
-image bg corridor_02_blue = Transform("images/bg/corridor_02_blue.png", function=_bg_sway)
-image bg corridor_02_orange = Transform("images/bg/corridor_02_orange.png", function=_bg_sway)
-image bg corridor_03_blue = Transform("images/bg/corridor_03_blue.png", function=_bg_sway)
-image bg corridor_03_orange = Transform("images/bg/corridor_03_orange.png", function=_bg_sway)
-image bg corridor_04_blue = Transform("images/bg/corridor_04_blue.png", function=_bg_sway)
-image bg corridor_04_orange = Transform("images/bg/corridor_04_orange.png", function=_bg_sway)
-image bg corridor_05_blue = Transform("images/bg/corridor_05_blue.png", function=_bg_sway)
-image bg corridor_05_orange = Transform("images/bg/corridor_05_orange.png", function=_bg_sway)
-image bg hospital_bed_01_blue = Transform("images/bg/hospital_bed_01_blue.png", function=_bg_sway)
-image bg hospital_bed_01_orange = Transform("images/bg/hospital_bed_01_orange.png", function=_bg_sway)
-image bg hospital_bed_02_blue = Transform("images/bg/hospital_bed_02_blue.png", function=_bg_sway)
-image bg hospital_bed_02_orange = Transform("images/bg/hospital_bed_02_orange.png", function=_bg_sway)
-image bg hospital_exterior_01_blue = Transform("images/bg/hospital_exterior_01_blue.png", function=_bg_sway)
-image bg hospital_exterior_01_orange = Transform("images/bg/hospital_exterior_01_orange.png", function=_bg_sway)
-image bg hospital_interior_01_blue = Transform("images/bg/hospital_interior_01_blue.png", function=_bg_sway)
-image bg hospital_interior_01_orange = Transform("images/bg/hospital_interior_01_orange.png", function=_bg_sway)
-image bg rehearsal_room_01_blue = Transform("images/bg/rehearsal_room_01_blue.png", function=_bg_sway)
-image bg rehearsal_room_01_orange = Transform("images/bg/rehearsal_room_01_orange.png", function=_bg_sway)
-image bg restaurant_01_blue = Transform("images/bg/restaurant_01_blue.png", function=_bg_sway)
-image bg restaurant_01_orange = Transform("images/bg/restaurant_01_orange.png", function=_bg_sway)
-image bg road_01_blue = Transform("images/bg/road_01_blue.png", function=_bg_sway)
-image bg road_01_orange = Transform("images/bg/road_01_orange.png", function=_bg_sway)
-image bg road_02_blue = Transform("images/bg/road_02_blue.png", function=_bg_sway)
-image bg road_02_orange = Transform("images/bg/road_02_orange.png", function=_bg_sway)
-image bg school_01_blue = Transform("images/bg/school_01_blue.png", function=_bg_sway)
-image bg school_01_orange = Transform("images/bg/school_01_orange.png", function=_bg_sway)
-image bg sea_01_blue = Transform("images/bg/sea_01_blue.png", function=_bg_sway)
-image bg sea_01_orange = Transform("images/bg/sea_01_orange.png", function=_bg_sway)
-image bg sea_02_blue = Transform("images/bg/sea_02_blue.png", function=_bg_sway)
-image bg sea_02_orange = Transform("images/bg/sea_02_orange.png", function=_bg_sway)
-image bg sea_03_blue = Transform("images/bg/sea_03_blue.png", function=_bg_sway)
-image bg sea_03_orange = Transform("images/bg/sea_03_orange.png", function=_bg_sway)
-image bg sea_04_blue = Transform("images/bg/sea_04_blue.png", function=_bg_sway)
-image bg sea_04_orange = Transform("images/bg/sea_04_orange.png", function=_bg_sway)
-image bg station_01_blue = Transform("images/bg/station_01_blue.png", function=_bg_sway)
-image bg station_01_orange = Transform("images/bg/station_01_orange.png", function=_bg_sway)
-image bg station_02_blue = Transform("images/bg/station_02_blue.png", function=_bg_sway)
-image bg station_02_orange = Transform("images/bg/station_02_orange.png", function=_bg_sway)
+image bg car_window_01_blue = Transform("images/bg/car_window_01_mix_blue.png", function=_bg_sway)
+image bg car_window_01_orange = Transform("images/bg/car_window_01_mix_orange.png", function=_bg_sway)
+image bg city_01_blue = Transform("images/bg/city_01_mix_blue.png", function=_bg_sway)
+image bg city_01_orange = Transform("images/bg/city_01_mix_orange.png", function=_bg_sway)
+image bg city_02_blue = Transform("images/bg/city_02_mix_blue.png", function=_bg_sway)
+image bg city_02_orange = Transform("images/bg/city_02_mix_orange.png", function=_bg_sway)
+image bg cloud_01_blue = Transform("images/bg/cloud_01_mix_blue.png", function=_bg_sway)
+image bg cloud_01_orange = Transform("images/bg/cloud_01_mix_orange.png", function=_bg_sway)
+image bg cloud_02_blue = Transform("images/bg/cloud_02_mix_blue.png", function=_bg_sway)
+image bg cloud_02_orange = Transform("images/bg/cloud_02_mix_orange.png", function=_bg_sway)
+image bg corridor_01_blue = Transform("images/bg/corridor_01_mix_blue.png", function=_bg_sway)
+image bg corridor_01_orange = Transform("images/bg/corridor_01_mix_orange.png", function=_bg_sway)
+image bg corridor_02_blue = Transform("images/bg/corridor_02_mix_blue.png", function=_bg_sway)
+image bg corridor_02_orange = Transform("images/bg/corridor_02_mix_orange.png", function=_bg_sway)
+image bg corridor_03_blue = Transform("images/bg/corridor_03_mix_blue.png", function=_bg_sway)
+image bg corridor_03_orange = Transform("images/bg/corridor_03_mix_orange.png", function=_bg_sway)
+image bg corridor_04_blue = Transform("images/bg/corridor_04_mix_blue.png", function=_bg_sway)
+image bg corridor_04_orange = Transform("images/bg/corridor_04_mix_orange.png", function=_bg_sway)
+image bg corridor_05_blue = Transform("images/bg/corridor_05_mix_blue.png", function=_bg_sway)
+image bg corridor_05_orange = Transform("images/bg/corridor_05_mix_orange.png", function=_bg_sway)
+image bg hospital_bed_01_blue = Transform("images/bg/hospital_bed_01_mix_blue.png", function=_bg_sway)
+image bg hospital_bed_01_orange = Transform("images/bg/hospital_bed_01_mix_orange.png", function=_bg_sway)
+image bg hospital_bed_02_blue = Transform("images/bg/hospital_bed_02_mix_blue.png", function=_bg_sway)
+image bg hospital_bed_02_orange = Transform("images/bg/hospital_bed_02_mix_orange.png", function=_bg_sway)
+image bg hospital_exterior_01_blue = Transform("images/bg/hospital_exterior_01_mix_blue.png", function=_bg_sway)
+image bg hospital_exterior_01_orange = Transform("images/bg/hospital_exterior_01_mix_orange.png", function=_bg_sway)
+image bg hospital_interior_01_blue = Transform("images/bg/hospital_interior_01_mix_blue.png", function=_bg_sway)
+image bg hospital_interior_01_orange = Transform("images/bg/hospital_interior_01_mix_orange.png", function=_bg_sway)
+image bg rehearsal_room_01_blue = Transform("images/bg/rehearsal_room_01_mix_blue.png", function=_bg_sway)
+image bg rehearsal_room_01_orange = Transform("images/bg/rehearsal_room_01_mix_orange.png", function=_bg_sway)
+image bg restaurant_01_blue = Transform("images/bg/restaurant_01_mix_blue.png", function=_bg_sway)
+image bg restaurant_01_orange = Transform("images/bg/restaurant_01_mix_orange.png", function=_bg_sway)
+image bg road_01_blue = Transform("images/bg/road_01_mix_blue.png", function=_bg_sway)
+image bg road_01_orange = Transform("images/bg/road_01_mix_orange.png", function=_bg_sway)
+image bg road_02_blue = Transform("images/bg/road_02_mix_blue.png", function=_bg_sway)
+image bg road_02_orange = Transform("images/bg/road_02_mix_orange.png", function=_bg_sway)
+image bg school_01_blue = Transform("images/bg/school_01_mix_blue.png", function=_bg_sway)
+image bg school_01_orange = Transform("images/bg/school_01_mix_orange.png", function=_bg_sway)
+image bg sea_01_blue = Transform("images/bg/sea_01_mix_blue.png", function=_bg_sway)
+image bg sea_01_orange = Transform("images/bg/sea_01_mix_orange.png", function=_bg_sway)
+image bg sea_02_blue = Transform("images/bg/sea_02_mix_blue.png", function=_bg_sway)
+image bg sea_02_orange = Transform("images/bg/sea_02_mix_orange.png", function=_bg_sway)
+image bg sea_03_blue = Transform("images/bg/sea_03_mix_blue.png", function=_bg_sway)
+image bg sea_03_orange = Transform("images/bg/sea_03_mix_orange.png", function=_bg_sway)
+image bg sea_04_blue = Transform("images/bg/sea_04_mix_blue.png", function=_bg_sway)
+image bg sea_04_orange = Transform("images/bg/sea_04_mix_orange.png", function=_bg_sway)
+image bg station_01_blue = Transform("images/bg/station_01_mix_blue.png", function=_bg_sway)
+image bg station_01_orange = Transform("images/bg/station_01_mix_orange.png", function=_bg_sway)
+image bg station_02_blue = Transform("images/bg/station_02_mix_blue.png", function=_bg_sway)
+image bg station_02_orange = Transform("images/bg/station_02_mix_orange.png", function=_bg_sway)
 ## 兼容别名映射
 image bg whiteout = Solid("#ffffff")
 image bg hospital_room = Transform("images/bg/hospital_bed_01_blue.png", function=_bg_sway)
@@ -810,33 +938,33 @@ image bg aquarium_tunnel = Transform("images/bg/sea_02_blue.png", function=_bg_s
 image bg bus_interior = Transform("images/bg/car_window_01_blue.png", function=_bg_sway)
 image bg train_window = Transform("images/bg/car_window_01_blue.png", function=_bg_sway)
 ## 角色立绘定义 ################################################################
-image anon casual blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual confident = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon coat confident = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon coat grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon coat smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital blush = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital confident = Transform("images/characters/anon/anon_hospital_confident.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital embarrassed = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital flustered = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital gun = Transform("images/characters/anon/anon_hospital_smug.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital happy = Transform("images/characters/anon/anon_hospital_happy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital sad = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital shy = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital sign = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital smile = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital smirk = Transform("images/characters/anon/anon_hospital_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital smug = Transform("images/characters/anon/anon_hospital_smug.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital surprised = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital tears = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital up = Transform("images/characters/anon/anon_hospital_up.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital v = Transform("images/characters/anon/anon_hospital_v.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital viewer = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital waving = Transform("images/characters/anon/anon_pose_pray.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon casual blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual confident = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon coat confident = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon coat grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon coat smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital blush = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital confident = Transform("images/characters/anon/anon_hospital_confident.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital embarrassed = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital flustered = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital gun = Transform("images/characters/anon/anon_hospital_smug.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital happy = Transform("images/characters/anon/anon_hospital_happy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital sad = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital shy = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital sign = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital smile = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital smirk = Transform("images/characters/anon/anon_hospital_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital smug = Transform("images/characters/anon/anon_hospital_smug.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital surprised = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital tears = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital up = Transform("images/characters/anon/anon_hospital_up.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital v = Transform("images/characters/anon/anon_hospital_v.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital viewer = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital waving = Transform("images/characters/anon/anon_pose_pray.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 image tomori casual expressionless = "images/characters/tomori/tomori_default_expressionless.png"
 image tomori casual happy = "images/characters/tomori/tomori_default_happy.png"
 image tomori casual pensive = "images/characters/tomori/tomori_default_pensive.png"
@@ -916,18 +1044,18 @@ image tomori hospital flustered = "images/characters/tomori/tomori_hospital_conf
 image tomori hospital crossed_fingers = "images/characters/tomori/tomori_hospital_fingers.png"
 
 # 爱音属性别名
-image anon hospital light_smile = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital annoyed = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital curious = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital double_thumbs_up = Transform("images/characters/anon/anon_hospital_up.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital shushing = Transform("images/characters/anon/anon_hospital_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital crossed_fingers = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital determined = Transform("images/characters/anon/anon_hospital_confident.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital pensive = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital gentle = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital serious = Transform("images/characters/anon/anon_hospital_confident.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital angry = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hospital confused = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon hospital light_smile = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital annoyed = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital curious = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital double_thumbs_up = Transform("images/characters/anon/anon_hospital_up.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital shushing = Transform("images/characters/anon/anon_hospital_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital crossed_fingers = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital determined = Transform("images/characters/anon/anon_hospital_confident.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital pensive = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital gentle = Transform("images/characters/anon/anon_hospital_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital serious = Transform("images/characters/anon/anon_hospital_confident.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital angry = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hospital confused = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 # Side Image 对应别名
 image side tomori hospital light_smile = Null()
 image side tomori hospital sad = Null()
@@ -1025,44 +1153,44 @@ image item bandaid = Placeholder("item", text="创口贴")
 
 ## 新增服装立绘别名（风衣、居家服、婚纱、便服）############################
 # 千早爱音 - 便服/常服别名映射 (多套常服与风衣过渡支持)
-image anon casual smile = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual happy = Transform("images/characters/anon/anon_casual_happy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual pout = Transform("images/characters/anon/anon_casual_pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual pensive = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual shy = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon casual wink = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker smile = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker confident = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker worried = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker tears = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker gentle = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker serious = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker surprised = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker confused = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker pensive = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker pout = Transform("images/characters/anon/anon_casual_pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon windbreaker normal = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon casual smile = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual happy = Transform("images/characters/anon/anon_casual_happy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual pout = Transform("images/characters/anon/anon_casual_pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual pensive = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual shy = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon casual wink = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker smile = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker confident = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker grin = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker worried = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker tears = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker gentle = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker serious = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker surprised = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker confused = Transform("images/characters/anon/anon_hospital_flustered.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker pensive = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker pout = Transform("images/characters/anon/anon_casual_pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon windbreaker normal = Transform("images/characters/anon/anon_casual_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 # 千早爱音 - 居家服 (loungewear)
-image anon loungewear smile = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon loungewear gentle = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon loungewear smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon loungewear blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon loungewear excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon loungewear tears = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon loungewear smile = Transform("images/characters/anon/anon_casual_grin.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon loungewear gentle = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon loungewear smirk = Transform("images/characters/anon/anon_casual_smirk.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon loungewear blush = Transform("images/characters/anon/anon_casual_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon loungewear excited = Transform("images/characters/anon/anon_casual_excited.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon loungewear tears = Transform("images/characters/anon/anon_hospital_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 # 千早爱音 - 婚纱 (NovelAI V5 超清)
-image anon wedding smile = Transform("images/characters/anon/anon_wedding_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon wedding blush = Transform("images/characters/anon/anon_wedding_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon wedding happy = Transform("images/characters/anon/anon_wedding_happy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon wedding tears = Transform("images/characters/anon/anon_wedding_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon wedding gentle = Transform("images/characters/anon/anon_wedding_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon wedding smile = Transform("images/characters/anon/anon_wedding_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon wedding blush = Transform("images/characters/anon/anon_wedding_blush.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon wedding happy = Transform("images/characters/anon/anon_wedding_happy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon wedding tears = Transform("images/characters/anon/anon_wedding_tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon wedding gentle = Transform("images/characters/anon/anon_wedding_smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 # 高松灯 - 大号风衣 (windbreaker)
 image tomori windbreaker expressionless = "images/characters/tomori/tomori_coat_serious.png"
 image tomori windbreaker smile = "images/characters/tomori/tomori_coat_smile.png"
@@ -1136,17 +1264,17 @@ image cg holding_hands = "images/cg/cg_creative_holding_hands.png"
 image cg starry_sky = "images/cg/cg_creative_starry_sky.png"
 
 # 演出特殊眼睛与动态姿态立绘 (NovelAI V5 专享)
-image anon meme sparkle = Transform("images/characters/anon/anon_meme_sparkle.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon meme spiral = Transform("images/characters/anon/anon_meme_spiral.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon meme heart = Transform("images/characters/anon/anon_meme_heart.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon meme puppy = Transform("images/characters/anon/anon_meme_cat.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon meme dot = Transform("images/characters/anon/anon_meme_dot.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon meme cat = Transform("images/characters/anon/anon_meme_cat.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon meme pout = Transform("images/characters/anon/anon_meme_pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon pose gyaru_peace = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon pose hands_hips = Transform("images/characters/anon/anon_pose_hands_hips.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon pose peek = Transform("images/characters/anon/anon_pose_peek.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon pose pray = Transform("images/characters/anon/anon_pose_pray.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon meme sparkle = Transform("images/characters/anon/anon_meme_sparkle.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon meme spiral = Transform("images/characters/anon/anon_meme_spiral.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon meme heart = Transform("images/characters/anon/anon_meme_heart.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon meme puppy = Transform("images/characters/anon/anon_meme_cat.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon meme dot = Transform("images/characters/anon/anon_meme_dot.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon meme cat = Transform("images/characters/anon/anon_meme_cat.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon meme pout = Transform("images/characters/anon/anon_meme_pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon pose gyaru_peace = Transform("images/characters/anon/anon_pose_gyaru_peace.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon pose hands_hips = Transform("images/characters/anon/anon_pose_hands_hips.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon pose peek = Transform("images/characters/anon/anon_pose_peek.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon pose pray = Transform("images/characters/anon/anon_pose_pray.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 image tomori meme sparkle = "images/characters/tomori/tomori_meme_sparkle.png"
 image tomori pose notebook = "images/characters/tomori/tomori_hospital_hands.png"
 image tomori pose reach = "images/characters/tomori/tomori_hospital_determined.png"
@@ -1264,67 +1392,67 @@ image cg closeup tomori wedding tears = "images/cg/cg_closeup_reverse_rain.png"
 ## ==============================================================================
 
 ## 1. 千早爱音（Anon）病房立绘差分
-image anon hosp 01 smug = Transform("images/cha/Anon Hospital/anon-H-01-smug.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 02 boast = Transform("images/cha/Anon Hospital/anon-H-02-boast.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 03 curious_1 = Transform("images/cha/Anon Hospital/anon-H-03-curious-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 03 curious_2 = Transform("images/cha/Anon Hospital/anon-H-03-curious-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 03 curious_3 = Transform("images/cha/Anon Hospital/anon-H-03-curious-3.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 04 shy_1 = Transform("images/cha/Anon Hospital/anon-H-04-shy-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 04 shy_2 = Transform("images/cha/Anon Hospital/anon-H-04-shy-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 05 annoyed_1 = Transform("images/cha/Anon Hospital/anon-H-05-annoyed-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 05 annoyed_2 = Transform("images/cha/Anon Hospital/anon-H-05-annoyed-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 06 pain = Transform("images/cha/Anon Hospital/anon-H-06-pain.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 07 normal_1 = Transform("images/cha/Anon Hospital/anon-H-07-norma-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 07 normal_2 = Transform("images/cha/Anon Hospital/anon-H-07-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 07 normal_3 = Transform("images/cha/Anon Hospital/anon-H-07-normal-3.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 08 gentle = Transform("images/cha/Anon Hospital/anon-H-08-gentle.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 09 confess = Transform("images/cha/Anon Hospital/anon-H-09-confess.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image anon hosp 10 tears = Transform("images/cha/Anon Hospital/anon-H-10-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image anon hosp 01 smug = Transform("images/cha/Anon Hospital/anon-H-01-smug.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 02 boast = Transform("images/cha/Anon Hospital/anon-H-02-boast.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 03 curious_1 = Transform("images/cha/Anon Hospital/anon-H-03-curious-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 03 curious_2 = Transform("images/cha/Anon Hospital/anon-H-03-curious-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 03 curious_3 = Transform("images/cha/Anon Hospital/anon-H-03-curious-3.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 04 shy_1 = Transform("images/cha/Anon Hospital/anon-H-04-shy-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 04 shy_2 = Transform("images/cha/Anon Hospital/anon-H-04-shy-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 05 annoyed_1 = Transform("images/cha/Anon Hospital/anon-H-05-annoyed-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 05 annoyed_2 = Transform("images/cha/Anon Hospital/anon-H-05-annoyed-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 06 pain = Transform("images/cha/Anon Hospital/anon-H-06-pain.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 07 normal_1 = Transform("images/cha/Anon Hospital/anon-H-07-norma-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 07 normal_2 = Transform("images/cha/Anon Hospital/anon-H-07-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 07 normal_3 = Transform("images/cha/Anon Hospital/anon-H-07-normal-3.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 08 gentle = Transform("images/cha/Anon Hospital/anon-H-08-gentle.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 09 confess = Transform("images/cha/Anon Hospital/anon-H-09-confess.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image anon hosp 10 tears = Transform("images/cha/Anon Hospital/anon-H-10-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 
 ## 2. 高松灯（Tomori）病房全身立绘差分
 ## 文件名编号保留作注释，情绪属性与台词中 tomori_thought 的差分名对应。
-image tomori ah = Transform("images/cha/Tomo Hospital/tomori-H-01-ah1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori ah2 = Transform("images/cha/Tomo Hospital/tomori-H-01-ah2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori annoyed = Transform("images/cha/Tomo Hospital/tomori-H-02-annoyed.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori awkward = Transform("images/cha/Tomo Hospital/tomori-H-03-awkward.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori babble = Transform("images/cha/Tomo Hospital/tomori-H-04-babble.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori babble2 = Transform("images/cha/Tomo Hospital/tomori-H-04-babble2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori bitter = Transform("images/cha/Tomo Hospital/tomori-H-05-bitter.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori calm = Transform("images/cha/Tomo Hospital/tomori-H-06-calm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori concern = Transform("images/cha/Tomo Hospital/tomori-H-07-concern.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori shy = Transform("images/cha/Tomo Hospital/tomori-H-08-shy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori shy2 = Transform("images/cha/Tomo Hospital/tomori-H-08-shy2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori ehh = Transform("images/cha/Tomo Hospital/tomori-H-09-ehh.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori hmm = Transform("images/cha/Tomo Hospital/tomori-H-10-hmm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori pout = Transform("images/cha/Tomo Hospital/tomori-H-11-pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori smile = Transform("images/cha/Tomo Hospital/tomori-H-12-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori smile2 = Transform("images/cha/Tomo Hospital/tomori-H-12-smile2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori pain = Transform("images/cha/Tomo Hospital/tomori-H-13-pain.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori pain2 = Transform("images/cha/Tomo Hospital/tomori-H-13-pain2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori tears = Transform("images/cha/Tomo Hospital/tomori-H-14-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori tears2 = Transform("images/cha/Tomo Hospital/tomori-H-14-tears2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori surprised = Transform("images/cha/Tomo Hospital/tomori-H-15-surprised.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori ramble = Transform("images/cha/Tomo Hospital/tomori-H-16-ramble.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori sadaway = Transform("images/cha/Tomo Hospital/tomori-H-17-sadaway.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori sullen = Transform("images/cha/Tomo Hospital/tomori-H-18-sullen.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori sullen2 = Transform("images/cha/Tomo Hospital/tomori-H-18-sullen2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori soft = Transform("images/cha/Tomo Hospital/tomori-H-19-soft.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori wtf = Transform("images/cha/Tomo Hospital/tomori-H-20-wtf.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori hm = Transform("images/cha/Tomo Hospital/tomori-H-21-hm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori lol = Transform("images/cha/Tomo Hospital/tomori-H-22-lol.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image tomori lol2 = Transform("images/cha/Tomo Hospital/tomori-H-22-lol2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image tomori ah = Transform("images/cha/Tomo Hospital/tomori-H-01-ah1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori ah2 = Transform("images/cha/Tomo Hospital/tomori-H-01-ah2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori annoyed = Transform("images/cha/Tomo Hospital/tomori-H-02-annoyed.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori awkward = Transform("images/cha/Tomo Hospital/tomori-H-03-awkward.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori babble = Transform("images/cha/Tomo Hospital/tomori-H-04-babble.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori babble2 = Transform("images/cha/Tomo Hospital/tomori-H-04-babble2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori bitter = Transform("images/cha/Tomo Hospital/tomori-H-05-bitter.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori calm = Transform("images/cha/Tomo Hospital/tomori-H-06-calm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori concern = Transform("images/cha/Tomo Hospital/tomori-H-07-concern.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori shy = Transform("images/cha/Tomo Hospital/tomori-H-08-shy.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori shy2 = Transform("images/cha/Tomo Hospital/tomori-H-08-shy2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori ehh = Transform("images/cha/Tomo Hospital/tomori-H-09-ehh.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori hmm = Transform("images/cha/Tomo Hospital/tomori-H-10-hmm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori pout = Transform("images/cha/Tomo Hospital/tomori-H-11-pout.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori smile = Transform("images/cha/Tomo Hospital/tomori-H-12-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori smile2 = Transform("images/cha/Tomo Hospital/tomori-H-12-smile2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori pain = Transform("images/cha/Tomo Hospital/tomori-H-13-pain.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori pain2 = Transform("images/cha/Tomo Hospital/tomori-H-13-pain2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori tears = Transform("images/cha/Tomo Hospital/tomori-H-14-tears.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori tears2 = Transform("images/cha/Tomo Hospital/tomori-H-14-tears2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori surprised = Transform("images/cha/Tomo Hospital/tomori-H-15-surprised.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori ramble = Transform("images/cha/Tomo Hospital/tomori-H-16-ramble.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori sadaway = Transform("images/cha/Tomo Hospital/tomori-H-17-sadaway.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori sullen = Transform("images/cha/Tomo Hospital/tomori-H-18-sullen.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori sullen2 = Transform("images/cha/Tomo Hospital/tomori-H-18-sullen2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori soft = Transform("images/cha/Tomo Hospital/tomori-H-19-soft.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori wtf = Transform("images/cha/Tomo Hospital/tomori-H-20-wtf.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori hm = Transform("images/cha/Tomo Hospital/tomori-H-21-hm.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori lol = Transform("images/cha/Tomo Hospital/tomori-H-22-lol.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image tomori lol2 = Transform("images/cha/Tomo Hospital/tomori-H-22-lol2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 
 ## 3. 椎名立希（Taki）立绘差分
-image taki 01 glare = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image taki 01 glare_1 = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image taki 01 glare_2 = Transform("images/cha/Taki/Taki-glare-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image taki 02 normal_1 = Transform("images/cha/Taki/Taki-normal-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image taki 02 normal_2 = Transform("images/cha/Taki/Taki-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image taki 03 sad = Transform("images/cha/Taki/Taki-sad.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image taki 01 glare = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image taki 01 glare_1 = Transform("images/cha/Taki/Taki-glare-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image taki 01 glare_2 = Transform("images/cha/Taki/Taki-glare-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image taki 02 normal_1 = Transform("images/cha/Taki/Taki-normal-1.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image taki 02 normal_2 = Transform("images/cha/Taki/Taki-normal-2.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image taki 03 sad = Transform("images/cha/Taki/Taki-sad.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 
 ## 4. 长崎素世（Soyo）立绘差分
-image soyo 01 smile = Transform("images/cha/Soyo/Soyo-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
-image soyo 01 normal = Transform("images/cha/Soyo/Soyo-normal.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway)
+image soyo 01 smile = Transform("images/cha/Soyo/Soyo-smile.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
+image soyo 01 normal = Transform("images/cha/Soyo/Soyo-normal.png", zoom=STANDEE_ZOOM, xalign=STANDEE_X, yalign=STANDEE_AY, yoffset=STANDEE_Y, function=_char_sway, shader="standee.lit")
 
 ## 5. 高松灯（Tomori）主视角 Side Image 头像差分
 image side tomori = Null()

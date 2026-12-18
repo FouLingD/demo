@@ -47,6 +47,19 @@ init -5 python:
         tail = rest[take:]
         return u"{}{{color={}}}{}{{/color}}{}".format(prefix_tags, accent_color, head, tail)
 
+    from renpy.character import ADVCharacter as _ADVCharacter
+
+    class _EdAccentCharacter(_ADVCharacter):
+        """编辑部角色：把首字主题色在 say 之前并入 what，保证屏幕里 text what 与传入的 what 完全一致。"""
+        def __init__(self, *args, **kwargs):
+            self._ed_accent = kwargs.get("show_ed_accent")
+            super(_EdAccentCharacter, self).__init__(*args, **kwargs)
+
+        def __call__(self, what, *args, **kwargs):
+            if self._ed_accent and isinstance(what, str):
+                what = ed_accent_first(what, self._ed_accent)
+            return super(_EdAccentCharacter, self).__call__(what, *args, **kwargs)
+
 
 # ==============================================================================
 # 1. 背景与剪影图层注册（1920x1080）
@@ -227,7 +240,7 @@ screen editorial_say(
     zorder 90
     style_prefix "editorial"
 
-    $ display_what = ed_accent_first(what, ed_accent) if ed_accent else what
+    # 首字主题色已在角色 __call__ 时并入 what，这里不再改写（否则与 say 屏幕校验不一致）
 
     if ed_side == "left":
         frame:
@@ -239,7 +252,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_left
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -265,7 +278,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_right
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -290,7 +303,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_left
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -315,7 +328,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_right
 
-            text display_what id "what":
+            text what id "what":
                 xpos 0
                 ypos 0
                 font ed_font
@@ -340,7 +353,7 @@ screen editorial_say(
             padding (0, 0)
             at ed_text_enter_center
 
-            text display_what id "what":
+            text what id "what":
                 ypos 0
                 font ed_font
                 size ed_size
@@ -363,7 +376,7 @@ screen editorial_say(
 # ==============================================================================
 
 # 暗底正文（左栏 / 右栏）：30px 思源宋体 ExtraLight
-define ed_l = Character(
+define ed_l = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -375,7 +388,7 @@ define ed_l = Character(
     show_ed_cps=54
 )
 
-define ed_r = Character(
+define ed_r = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -388,7 +401,7 @@ define ed_r = Character(
 )
 
 # 暗底情绪重拍 / 金句放大（1.333x 模数跃迁）：42px 思源宋体 ExtraLight
-define ed_beat_l = Character(
+define ed_beat_l = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -400,7 +413,7 @@ define ed_beat_l = Character(
     show_ed_cps=44
 )
 
-define ed_beat_r = Character(
+define ed_beat_r = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -412,7 +425,7 @@ define ed_beat_r = Character(
     show_ed_cps=44
 )
 
-define ed_beat_c = Character(
+define ed_beat_c = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="center",
@@ -425,7 +438,7 @@ define ed_beat_c = Character(
 )
 
 # 暗底次要低语 / 冷静补白：28px HarmonyOS Sans SC Thin
-define ed_sub_l = Character(
+define ed_sub_l = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -437,7 +450,7 @@ define ed_sub_l = Character(
     show_ed_cps=58
 )
 
-define ed_sub_r = Character(
+define ed_sub_r = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -450,7 +463,7 @@ define ed_sub_r = Character(
 )
 
 # 暗底首字角色印象色对白（用于 Part 5 / Part 6 高密度问答）
-define ed_anon_l = Character(
+define ed_anon_l = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -463,7 +476,7 @@ define ed_anon_l = Character(
     show_ed_cps=56
 )
 
-define ed_anon_r = Character(
+define ed_anon_r = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -476,7 +489,7 @@ define ed_anon_r = Character(
     show_ed_cps=56
 )
 
-define ed_tomori_l = Character(
+define ed_tomori_l = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -489,7 +502,7 @@ define ed_tomori_l = Character(
     show_ed_cps=54
 )
 
-define ed_tomori_r = Character(
+define ed_tomori_r = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -502,7 +515,7 @@ define ed_tomori_r = Character(
     show_ed_cps=54
 )
 
-define ed_taki_r = Character(
+define ed_taki_r = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -517,7 +530,7 @@ define ed_taki_r = Character(
 
 # Part 2 粉灰交替单人剪影对白（31px 尚古明朝体 Light + 首字主题色）
 # 爱音：粉底、爱音剪影在左、字在右（樱粉首字）
-define ed_p2_anon = Character(
+define ed_p2_anon = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="right",
@@ -533,7 +546,7 @@ define ed_p2_anon = Character(
 )
 
 # 高松灯：灰底、灯剪影在右、字在左（冰蓝首字）
-define ed_p2_tomori = Character(
+define ed_p2_tomori = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -554,7 +567,7 @@ define ed_p2_tomori = Character(
 # ==============================================================================
 
 # A（Ch02 草莓布丁 — 逆向 Oblivion 2666 Ch1 结尾：无粉底、摄影漏光光晕 + 胶片损坏 + 局部粉字）
-define ed_a_paper = Character(
+define ed_a_paper = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -569,7 +582,7 @@ define ed_a_paper = Character(
 )
 
 # C（Ch07 长途大巴车窗窄条）：上下黑边常规体，收紧行距字距
-define ed_c_top = Character(
+define ed_c_top = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="top_bar",
@@ -581,7 +594,7 @@ define ed_c_top = Character(
     show_ed_cps=52
 )
 
-define ed_c_bottom = Character(
+define ed_c_bottom = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="bottom_bar",
@@ -594,7 +607,7 @@ define ed_c_bottom = Character(
 )
 
 # D（Ch10 假死刑真相黑白负片反色硬切，无人物剪影）：常规 32px + 紧缩字距行距压迫感
-define ed_d_black = Character(
+define ed_d_black = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="left",
@@ -606,7 +619,7 @@ define ed_d_black = Character(
     show_ed_cps=50
 )
 
-define ed_d_white = Character(
+define ed_d_white = _EdAccentCharacter(
     None,
     screen="editorial_say",
     show_ed_side="center",

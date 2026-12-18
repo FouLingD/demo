@@ -1,11 +1,9 @@
-﻿## ch05_notebook.rpy - 第五章：活动室里的残缺笔记本
+## ch05_notebook.rpy - 第五章：活动室里的残缺笔记本
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_interior_01_blue / corridor_01_blue / hospital_exterior_01_orange / cg starry_sky / cg closeup rooftop
-## 开场静态背景避免相机动画或全局视差在 NVL 页面下方露出透明区域。
+## 开场使用 scripts/core/02_defines.rpy 里的标准 bg 图（含鼠标视差与混合色调）。
 ## 立绘规范：anon hosp 01~10 规范病房立绘
 ## 主视角 Side Image 头像差分系统：高频切换 + extend 句子内微表情拆分
-
-image ch05_opening_bg = "images/bg/hospital_interior_01_blue.png"
 
 label ch05_notebook:
     $ current_chapter = 5
@@ -14,7 +12,7 @@ label ch05_notebook:
 
     # 医院活动室，雨后黄昏（hospital_interior_01_blue）
     camera at default
-    scene ch05_opening_bg with fade
+    scene bg hospital_interior_01_blue with fade
     play bgs bgs_hospital fadein 2.0 loop
     play music autumn fadein 2.0 loop
 
@@ -54,7 +52,7 @@ label ch05_notebook:
     play music banter fadein 0.5 loop
     anon "找到你啦，{w=0.4}高松同学！"
 
-    tomori_thought calm "爱音手里攥着一盒插着吸管的橙汁，大步流星地走过来，在我对面的单人沙发上坐下。"
+    "爱音手里攥着一盒插着吸管的橙汁，大步流星地走过来，在我对面的单人沙发上坐下。"
     show anon hosp 07 normal_1 at anon_sit
 
     anon "你一个人在这里坐了多久啦……？{w=0.4}"
@@ -68,7 +66,7 @@ label ch05_notebook:
     tomori sadaway "我发呆……{w=0.4}睡觉……{w=0.4}我也不太清楚。{w=0.1}{nw}"
     extend "我有时间，{w=0.4}太长了。"
 
-    tomori_thought soft "她把橙汁放在玻璃茶几上，探着身子看向我膝盖上的本子。"
+    "她把橙汁放在玻璃茶几上，探着身子看向我膝盖上的本子。"
 
     show anon hosp 08 gentle at anon_sit
     anon "还在看这个本子啊？"
@@ -113,7 +111,8 @@ label ch05_notebook:
     anon "为什么会空掉啊……？{w=0.4}"
     extend " 之前的乐队解散了，{w=0.4}再写新的不就好了吗？"
 
-    stop music fadeout 0.8
+    # 灯破防：压抑到极点的自白，切入痛苦回忆曲（bgm_painful_memory）
+    play music memory fadein 1.5 loop
 
     voice "audio/voice/vo_tomori_05_01.ogg"
     tomori sadaway "写不出来的……{w=0.4}我……{w=0.4}我根本不是能好好传达心意的人。{w=0.1}连普通的对话都做不好，{w=0.3}只会把大家弄得痛苦……{w=0.1}以前大家在一起演奏的时候，{w=0.4}我以为自己终于抓住了什么。{w=0.1}……{w=0.4}我没有哭。"
@@ -124,12 +123,12 @@ label ch05_notebook:
     anon "拆掉就拆掉嘛！{w=0.4}旧的不去新的不来，我们可以盖一座更大的！"
 
     play sound sfx_page_turn
-    tomori_thought soft "爱音低头看着摊开的活页本。那些被划掉的横线、凌乱的标点。"
+    "爱音低头看着摊开的活页本。那些被划掉的横线、凌乱的标点。"
 
     show anon hosp 08 gentle at anon_lean_in
     anon "拜托了……{w=0.4}高松同学。"
 
-    tomori_thought soft "爱音把本子抱在胸前，眼睛直直地看着我。"
+    "爱音把本子抱在胸前，眼睛直直地看着我。"
 
     play music vulnerable fadein 1.5 loop 
 
@@ -137,6 +136,9 @@ label ch05_notebook:
     anon "我想和你两个人一起把最后一页写满。{w=0.4}我想和你两个人一起完成它。"
 
     tomori ah "……{w=0.4}哎？和我两个人……？{w=0.4}"
+
+    # 爱音那句"对啊！"把气氛拉起来：换成轻快的探索曲（bgm_exploration）
+    play music exploration fadein 1.0 loop
 
     show anon hosp 02 boast at anon_sit, standee_shake_h
     anon "对啊！{w=0.4}你看，这本本子后面还有这么多空页，空着多浪费啊！"
@@ -195,15 +197,27 @@ label ch05_notebook:
     $ renpy.pause(0.5, hard=True)
 
     play sound sfx_earphone_plug
-    tomori_thought soft "我停了一下，伸手接过来，把那枚塑料耳塞放进右耳。她按亮手机屏幕，点开了一个绿色的图标。"
+    "我停了一下，伸手接过来，把那枚塑料耳塞放进右耳。她按亮手机屏幕，点开了一个绿色的图标。"
+    # 点开绿色图标时的手机按键音
+    play sound sfx_phone_keypad
 
-    # 播放白噪音音效
-    play bgs bgs_white_noise fadein 1.5 loop
-    play music dreams fadein 1.5 loop 
+    # 闭眼听雨声的小交互：白噪音响起后再睁开眼，雨声稍微柔和一点
+    "我闭上眼睛。"
+    play bgs bgs_white_noise fadein 2.0 loop
+    $ renpy.pause(1.6, hard=True)
+    "淅淅沥沥的雨声从耳塞里传了出来。"
+    "我睁开眼睛。"
+    $ renpy.music.set_volume(0.78, delay=1.2, channel="bgs")
+
+    # 耳塞里的白噪音把外界隔开：背景音乐和人物声音都变闷（低通滤波）
+    $ renpy.music.set_audio_filter("music", renpy.audio.filter.Lowpass(550), replace=True, duration=0.3)
+    $ renpy.music.set_audio_filter("blip", renpy.audio.filter.Lowpass(550), replace=True, duration=0.3)
+    $ renpy.music.set_audio_filter("voice", renpy.audio.filter.Lowpass(550), replace=True, duration=0.3)
+    play music dreams fadein 1.5 loop
 
     tomori ehh "……{w=0.4}下雨了？"
 
-    tomori_thought calm "我转过头看向窗外。窗外的天色干涩，没有雨。"
+    "我转过头看向窗外。窗外的天色干涩，没有雨。"
 
     show anon hosp 08 gentle
     anon "不是外面啦……{w=0.4}是手机里录下来的声音。"
@@ -220,8 +234,13 @@ label ch05_notebook:
 
     show anon hosp 08 gentle at anon_sit
     anon "对吧？{w=0.4}"
-    extend "
-喂……{w=0.4}高松同学，要不要去个更好的地方？"
+    extend "\n喂……{w=0.4}高松同学，要不要去个更好的地方？"
+    "她将一只耳机从我的耳朵上摘下，自己戴了上去。"
+    # 耳塞摘下后，声音恢复正常
+    $ renpy.music.set_audio_filter("music", None, replace=True, duration=0.25)
+    $ renpy.music.set_audio_filter("blip", None, replace=True, duration=0.25)
+    $ renpy.music.set_audio_filter("voice", None, replace=True, duration=0.25)
+    $ renpy.music.set_volume(1.0, delay=0.6, channel="bgs")
 
     tomori ehh "更好的地方……？{w=0.4}"
 
@@ -232,7 +251,7 @@ label ch05_notebook:
     scene bg corridor_01_blue with push_right
     play sound sfx_footsteps
 
-    tomori_thought soft "我们一前一后走出了活动室。耳机线把我们拴在了一起，不能走得更快，也不能放慢脚步。{w=0.1}{nw}"
+    "我们一前一后走出了活动室。耳机线把我们拴在了一起，不能走得更快，也不能放慢脚步。{w=0.1}{nw}"
     extend "如果她停下来，我也停下来。有一次她停的时间有些长，我就安静地等着她。{w=0.1}{nw}"
     extend "她假装在领我走，我猜测，实际上她也不知道走廊那头通向哪里。"
 
@@ -253,7 +272,7 @@ label ch05_notebook:
     show anon hosp 02 boast at anon_wander, standee_shake_h
     anon "对啊……{w=0.4}要是带着目的去找，那就不叫探险了吧！"
 
-    tomori_thought smile "她开始笑，我也跟着她笑，哪怕她并没有看见。到每一个楼梯的拐弯处，她都继续前行，不多不少，就像风遇到田野才刮起一样。"
+    "她开始笑，我也跟着她笑，哪怕她并没有看见。到每一个楼梯的拐弯处，她都继续前行，不多不少，就像风遇到田野才刮起一样。"
 
     "综合医院六楼通往天台的消防铁门前。爱音手里攥着一根不知道从哪里捡来的细发卡，在门锁孔里来回拨弄着。"
 
@@ -267,9 +286,7 @@ label ch05_notebook:
 
     # 推门走上天台，黄昏金红晚霞扑面而来（hospital_exterior_01_orange）
     scene bg hospital_exterior_01_orange with dissolve
-    camera:
-        blur 14.0
-        warp ease_out_cubic 2.0 blur 0.0
+    camera at defocus_focus_in(14.0, 2.0)
     play music happy fadein 2.0 loop
     $ renpy.pause(2.0, hard=True)
 
@@ -281,11 +298,13 @@ label ch05_notebook:
 
     tomori ah "……{w=0.4}天台。"
 
-    tomori_thought soft "爱音踩着塑料拖鞋快步跑到了天台的铁丝防护网前，回过头朝我招手。"
+    "爱音踩着塑料拖鞋快步跑到了天台的铁丝防护网前，回过头朝我招手。"
 
     # NVL 全屏模式（vn_white）搭配倒流黑色雪花粒子特效
     show snow_black_reverse with dissolve
     camera:
+        anchor (0.5, 0.5)
+        pos (0.5, 0.5)
         warp ease_in_out_sine 14.0 pos (0.5, 0.46) zoom 1.05
     nvl clear
     vn_white "闪闪发光。"
@@ -319,14 +338,14 @@ label ch05_notebook:
 
     tomori calm "……{w=0.4}铁丝网很薄。"
 
-    tomori_thought soft "爱音回到我身边，拉着我挪到了那堵绿色的菱形防护网前。"
+    "爱音回到我身边，拉着我挪到了那堵绿色的菱形防护网前。"
 
     show anon hosp 02 boast at anon_lean_in
     anon "你看……{w=0.4}这里有这么高、这么结实的铁丝网挡着呢，绝对掉不下去的！"
 
     tomori smile "……{w=0.4}好高。"
 
-    tomori_thought soft "爱音双手抓住铁丝网的网格，把脸贴在上面，两只眼睛倒映着天边燃烧的晚霞。"
+    "爱音双手抓住铁丝网的网格，把脸贴在上面，两只眼睛倒映着天边燃烧的晚霞。"
 
     show anon hosp 08 gentle at anon_center
     anon "高才好啊……{w=0.4}"
@@ -336,7 +355,7 @@ label ch05_notebook:
 
     tomori calm "……{w=0.4}踩在脚下？"
 
-    tomori_thought soft "爱音转过头看着我，风把她的刘海吹得凌乱不堪。"
+    "爱音转过头看着我，风把她的刘海吹得凌乱不堪。"
 
     show anon hosp 08 gentle
     anon "对啊！{w=0.4}等我们出院了，组一个全新的乐队吧！"
@@ -344,7 +363,7 @@ label ch05_notebook:
     extend "
 我要去买一把最耀眼的粉红色电吉他……{w=0.4}"
 
-    tomori_thought soft "爱音整个人趴在铁丝网上，对着下方辽阔的城市大声描绘着她的宏图伟业。风把她的话语吹得七零八落，但她依然喊得极其卖力。"
+    "爱音整个人趴在铁丝网上，对着下方辽阔的城市大声描绘着她的宏图伟业。风把她的话语吹得七零八落，但她依然喊得极其卖力。"
 
     show anon hosp 08 gentle
     anon "我们要站在最华丽的舞台上，{w=0.4}聚光灯啪的一下打在我们身上！"
@@ -372,7 +391,7 @@ label ch05_notebook:
 
     show anon hosp 04 shy_1
     anon "……{w=0.4}其实……{w=0.4}"
-    tomori_thought concern "她的声音在发颤。"
+    "她的声音在发颤。"
 
     tomori soft "……{w=0.4}爱音？"
 
@@ -383,13 +402,13 @@ label ch05_notebook:
     show anon hosp 08 gentle
     anon "喂……{w=0.4}高松同学！冲着下面大喊吧！"
 
-    tomori_thought soft "爱音把两只手拢在嘴边，做成喇叭的形状，她深吸了一大口气，把胸腔里的冷空气全部压进喉咙里。下一秒，一声极其响亮、带着一点破音的大喊划破了高空。"
+    "爱音把两只手拢在嘴边，做成喇叭的形状，她深吸了一大口气，把胸腔里的冷空气全部压进喉咙里。下一秒，一声极其响亮、带着一点破音的大喊划破了高空。"
 
     show anon hosp 10 tears at anon_center, standee_shake_h
     anon "{size=*1.25}伦敦的鬼天气去死吧————！虚荣心去死吧————！千早爱音才不会认输呢————！{/size}" with shake_h
     $ renpy.pause(1.0, hard=True)
 
-    tomori_thought ah "……！{w=0.4}"
+    "……！{w=0.4}"
 
     show anon hosp 08 gentle at anon_center
     anon "来……{w=0.4}轮到你了，高松同学！"
@@ -401,9 +420,7 @@ label ch05_notebook:
     # 视线重新聚焦，字重与情感迸发
     play music work fadein 2.5 loop
     scene bg hospital_exterior_01_orange with cut_black_fade
-    camera:
-        blur 10.0
-        warp ease_out_cubic 1.8 blur 0.0
+    camera at defocus_focus_in(10.0, 1.8)
     $ renpy.pause(1.8, hard=True)
 
     tomori_thought sadaway "在排练室里扯破乐谱的声音折磨着我直到今天。我心里清楚，那声求救还会在走廊和病房的每一个角落等着我，只要我依然活着。{w=0.1}{nw}"
@@ -413,6 +430,8 @@ label ch05_notebook:
 
     play sound sfx_heartbeat
     camera:
+        anchor (0.5, 0.5)
+        pos (0.5, 0.5)
         warp ease_in_out_cubic 0.8 pos (0.5, 0.45) zoom 1.06
     tomori lol2 "{size=*1.35}我想……{w=0.4}成为人类————！我想和爱音组乐队————！{/size}" with shake_h
     $ renpy.pause(1.2, hard=True)
@@ -431,7 +450,7 @@ label ch05_notebook:
     show anon hosp 01 smug at standee_shake_h
     anon "切……{w=0.4}怕什么嘛！"
 
-    tomori_thought calm "我有些慌乱地想要转身朝消防门走去。爱音却一把拉住了我的手腕，用力把我拽了回来。"
+    "我有些慌乱地想要转身朝消防门走去。爱音却一把拉住了我的手腕，用力把我拽了回来。"
     $ renpy.pause(0.5, hard=True)
 
     tomori concern "被抓到的话……{w=0.4}会被关禁闭的。"
@@ -451,21 +470,21 @@ label ch05_notebook:
     extend "
 总之……{w=0.4}在白日到来之前，谁也不准把我们分开！"
 
-    tomori_thought soft "爱音拉着我，背靠着天台的水泥矮墙坐了下来。她把我的双手塞进她宽大的开衫口袋里，两个人紧紧挨在一起取暖。"
+    "爱音拉着我，背靠着天台的水泥矮墙坐了下来。她把我的双手塞进她宽大的开衫口袋里，两个人紧紧挨在一起取暖。"
 
     tomori calm "那个……{w=0.4}那我们现在怎么办？"
 
     show anon hosp 08 gentle at anon_sit
     anon "既然都逃上来了，{w=0.4}不如就在这里看星星吧！"
 
-    tomori_thought calm "爱音抬起头，手指指向渐渐暗下来的深蓝色天穹。晚霞已经彻底褪去，天边升起了第一颗明亮而清冽的暮星。"
+    "爱音抬起头，手指指向渐渐暗下来的深蓝色天穹。晚霞已经彻底褪去，天边升起了第一颗明亮而清冽的暮星。"
 
     show anon hosp 02 boast at anon_sit, standee_shake_h
     anon "对啊！{w=0.4}你看，第一颗星星已经出来了！"
 
     tomori soft "……{w=0.4}很亮。"
 
-    tomori_thought calm "天色完全暗了下来，天空变成了一片幽暗的深蓝色。"
+    "天色完全暗了下来，天空变成了一片幽暗的深蓝色。"
 
     # 夜幕彻底降临，漫天星斗显现
     scene bg cloud_01_blue with Dissolve(2.0)
@@ -482,9 +501,9 @@ label ch05_notebook:
     tomori_thought calm "明明我们一直站在同一块夜空下面，她却像个刚刚搬来这里的陌生人。{w=0.2}一个对天空一无所知的女孩。哪怕是小孩子，也知道头顶上一直挂着太阳和月亮吧，她平时走路都不抬头看的吗？"
     tomori_thought calm "{w=0.2}又或者，她是昨天才刚刚降生、刚刚开始认识这个世界的呢……我真的一点也没法拒绝这个假设。只要这样想一想，就觉得她可爱得不得了。真的太可爱了，我的爱音。"
 
-    tomori_thought soft "高远夜空中的无数光点，仿佛静静落在了我们单薄的肩膀上。我慢慢抬起手臂，学着爱音的样子，慢慢朝着夜空伸开五指。"
-    tomori_thought soft "哪怕踮起脚尖拼命伸手，也是不可能够得到那些遥远星辰的。伸出的指尖触碰到的只有初秋干燥的晚风。"
-    tomori_thought soft "{w=0.1}但千早爱音依然仰着脸，一遍又一遍执拗地在虚空中虚握着手掌，试图把那些散落的光芒抓进掌心里。"
+    "高远夜空中的无数光点，仿佛静静落在了我们单薄的肩膀上。我慢慢抬起手臂，学着爱音的样子，慢慢朝着夜空伸开五指。"
+    "哪怕踮起脚尖拼命伸手，也是不可能够得到那些遥远星辰的。伸出的指尖触碰到的只有初秋干燥的晚风。"
+    "{w=0.1}但千早爱音依然仰着脸，一遍又一遍执拗地在虚空中虚握着手掌，试图把那些散落的光芒抓进掌心里。"
 
     show anon hosp 08 gentle
     anon "喂……{w=0.4}高松同学，你想要哪一颗星星？"
@@ -513,9 +532,9 @@ label ch05_notebook:
     show anon hosp 02 boast at standee_shake_h
     anon "哇……！{w=0.4}真的连成三角形了！"
 
-    tomori_thought soft "爱音抱着膝盖在长椅边坐了下来，托着下巴看着头顶的星空。她明明连最基础的星座名字都叫不上来，却对这片夜空表现出了一种孩童般的热切与向往。"
-    tomori_thought soft "{w=0.1}她仰着头的时候，眼睛里倒映着细碎的星光，整个人看起来毫无防备。这大概就是千早爱音的本质。她不关心那些深奥的宇宙规律，她只是单纯地向往一切明亮、耀眼、能够被人群注视的事物。"
-    tomori_thought soft "为了得到这份注视，她愿意把整个天空都装扮进自己的梦想里。"
+    "爱音抱着膝盖在长椅边坐了下来，托着下巴看着头顶的星空。她明明连最基础的星座名字都叫不上来，却对这片夜空表现出了一种孩童般的热切与向往。"
+    "{w=0.1}她仰着头的时候，眼睛里倒映着细碎的星光，整个人看起来毫无防备。这大概就是千早爱音的本质。她不关心那些深奥的宇宙规律，她只是单纯地向往一切明亮、耀眼、能够被人群注视的事物。"
+    "为了得到这份注视，她愿意把整个天空都装扮进自己的梦想里。"
 
     show anon hosp 08 gentle
     anon "真好啊……{w=0.4}这里。"
@@ -524,6 +543,9 @@ label ch05_notebook:
     extend "
 要是能一直这样坐在高处仰望星空就好了……{w=0.4}"
 
+    tomori calm "……听起来你很乐意住院一样"
+    anon "别这么说！原来你不想遇见我吗？"
+    "她脸上再次闪出那种她独有的、不由分说的神情。"
     tomori soft "那个……{w=0.4}爱音很喜欢星空吗？"
 
     # 切入天台依偎夜景特写，进入 NVL 诗意散文模式（vn_white）
@@ -550,7 +572,7 @@ label ch05_notebook:
     show anon hosp 08 gentle
     anon "好喜欢啊……！{w=0.4}"
 
-    tomori_thought soft "我想我没有必要补充“我也是”了。于是耐心等着爱音说完。"
+    "我想我没有必要补充“我也是”了。于是耐心等着爱音说完。"
 
     anon "因为不管你在下面过得有多狼狈，被别人怎样冷落……{w=0.4}"
     extend "
@@ -562,10 +584,8 @@ label ch05_notebook:
     extend "
 所以，在我练琴累了的时候，我会抬头看星星。"
     show anon hosp 08 gentle
-    extend "
-我不懂那些天文学之类的事情！不过如果它们都愿意当我的观众的话……"
-    extend "
-不也是……{w=0.4}我的福气吗！"
+    anon "我不懂那些天文学之类的事情！不过如果它们都愿意当我的观众的话……"
+    extend "\n不也是……{w=0.4}我的福气吗！"
 
     tomori_thought soft "她轻声说着这些话，声音里少见地没有了平时的浮夸与张扬。铁丝网外面的夜空安静地悬挂在头顶。"
     tomori_thought soft "上亿年前发出的微弱光芒穿透了漫长的时间与空间，落在我们两个人的身上。{w=0.1}天空确实没有改变。"
@@ -619,7 +639,7 @@ label ch05_notebook:
     play sound sfx_paper_crinkle
     "我低下头，从病号服口袋里摸出那张被捏得发皱的粉色取报告凭条——{w=0.2}上面印着{font=fonts/ChillHuoSong_F_Bold.otf}【高松灯，明日16:30，主治医师诊室】{/font}。"
     tomori calm "明天下午四点半，{w=0.3}要去主治医生那里拿最终的评估单。{w=0.2}"
-    tomori_thought calm "所有人都觉得康复是一件好事，{w=0.3}可对我来说，康复就意味着必须重新回到父母叹气的眼皮底下，或者被送到更远的地方关起来……{w=0.2}我一点也不想去拿那张纸。"
+    "所有人都觉得康复是一件好事，{w=0.3}可对我来说，康复就意味着必须重新回到父母叹气的眼皮底下，或者被送到更远的地方关起来……{w=0.2}我一点也不想去拿那张纸。"
 
     show anon hosp 07 normal_2 at standee_shake_h
     anon "你为什么总是在想这些丧气的事？{w=0.4}就为了这张小粉纸，从刚才起就一直垂头丧气的吗？"
@@ -654,7 +674,7 @@ label ch05_notebook:
     anon "……{w=0.4}你已经给我啦。从你盯着我的草莓布丁发呆的时候就给我了。"
 
     play sound sfx_clothes_rustle
-    tomori_thought soft "我们一动不动地待着，我们的脸差不多碰到一起，一句话也不说，很长时间。远处干道上电车的声音融汇成一种喧嚣，我们听到了。我没有动，双唇微启，对她说："
+    "我们一动不动地待着，我们的脸差不多碰到一起，一句话也不说，很长时间。远处干道上电车的声音融汇成一种喧嚣，我们听到了。我没有动，双唇微启，对她说："
 
     tomori soft "那个……{w=0.4}爱音。{w=0.1}刚才我不说话的时候……{w=0.4}脑子里其实什么都没有。{w=0.1}有时候就会变成那样。"
     tomori soft "好像身体里的开关突然坏掉了，所有的感觉都会一下子散掉。{w=0.1}在那几分钟里，我甚至感觉不到自己喜欢你。"
@@ -715,11 +735,11 @@ label ch05_notebook:
     show anon hosp 01 smug at standee_shake_h
     anon "就是说啊……{w=0.4}他们什么都不懂！"
 
-    tomori_thought soft "那片海滩现在一定空无一人。海水很低，是平潮的时刻。大海终于涨潮的时候，海水会一块一块地淹没蓝色的沼泽。{w=0.1}{nw}"
+    "那片海滩现在一定空无一人。海水很低，是平潮的时刻。大海终于涨潮的时候，海水会一块一块地淹没蓝色的沼泽。{w=0.1}{nw}"
     extend "我已经提前认出那片海了。我要和你待在一起，但要依我所愿。"
 
     play sound sfx_fence_rattle
-    tomori_thought calm "铁丝网发出轻微的撞击声。风从楼顶吹过去。{w=0.1}{nw}"
+    "铁丝网发出轻微的撞击声。风从楼顶吹过去。{w=0.1}{nw}"
     extend "我们坐得很近，肩膀贴着肩膀。即使上面的光点隔着几亿年，我们谁也没有动。"
 
     camera:

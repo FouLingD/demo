@@ -1,4 +1,4 @@
-﻿## ch06_verdict.rpy - 第六章：体检日病房与七天宣判
+## ch06_verdict.rpy - 第六章：体检日病房与七天宣判
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
 ## 背景规范：hospital_bed_02_blue / hospital_bed_01_blue / hospital_bed_02_orange
 ## 立绘规范：anon hosp 01~10 规范病房立绘
@@ -24,9 +24,7 @@ label ch06_verdict:
     anon "别犯傻了，不是护士。{w=0.3}醒醒吧，小灯。"
 
     scene bg hospital_bed_02_blue with dissolve
-    camera:
-        blur 10.0
-        warp ease_out_cubic 1.6 blur 0.0
+    camera at defocus_focus_in(10.0, 1.6)
     play music work fadein 2.0 loop
 
     # 【纯旁白：无头像，渐渐看清阴天病房】
@@ -115,7 +113,7 @@ label ch06_verdict:
     show anon hosp 10 tears at standee_tremble
     anon "最多只能再维持一百六十八个小时。"
 
-    tomori_thought ah "……"
+    "……"
 
     play music bgm_back_to_start fadein 1.0 loop
     play sound sfx_strike
@@ -123,12 +121,14 @@ label ch06_verdict:
     anon "高松灯……{w=0.2}{nw}"
     extend "你只剩下最后七天了。"
 
-    # 2. 七天死刑宣判，认知崩塌与解离（冷青 X 光负片 0.26s 闪断 → 摄影漏光过载 → 黑屏）
+    # 2. 七天死刑宣判，认知崩塌与解离（冷青 X 光负片 0.26s 闪断 → 摄影漏光过载 → 黑屏 + 镜头炫光叠层）
     play sound sfx_strike
     $ photosnap_cyan(duration=0.26)
     hide anon
     scene bg black
     show ed_ob_lightleak at ed_ob_flare_flash
+    # 黑场 NVL 期间的镜头炫光叠层：边缘游移光源 + 扩散光圈 + 星芒 + 横向拉丝
+    show ed_ob_verdict_flare at ed_ob_verdict_flare_fx
     play bgs bgs_white_noise fadein 1.0 loop
     nvl clear
 
@@ -253,7 +253,7 @@ label ch06_verdict:
     tomori smile "只唱给爱音一个人听。"
 
     scene bg hospital_bed_02_orange with dissolve
-    play music bgm_dialogue_warm fadein 1.5 loop
+    play music extra_life fadein 2.0 loop
     show anon hosp 01 smug at anon_burst_in
     anon "{cps=*1.6}那么，明天清晨五点，护士交接班的时候，我们就从这里逃跑！{/cps}"
 

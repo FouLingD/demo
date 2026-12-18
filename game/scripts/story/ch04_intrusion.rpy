@@ -1,12 +1,9 @@
 ﻿## ch04_intrusion.rpy - 第四章：越界的闯入与窗外的阴天
 ## 严格对标《规范文件.md》视觉素材规范与 11111.docx 对象修订终盘定稿
-## 背景规范：hospital_bed_01_blue / corridor_01_blue
-## 本章背景使用原尺寸静态图，避免视差和整层镜头变换露出透明边缘。
+## 背景规范：hospital_bed_01_blue / hospital_bed_01_orange / corridor_01_blue
+## 统一使用 scripts/core/02_defines.rpy 里的标准 bg 图（含鼠标视差与混合色调）。
 ## 立绘规范：anon hosp 01~10 规范病房立绘
 ## 主视角 Side Image 头像差分系统：高频切换 + extend 句子内微表情拆分
-
-image ch04_hospital_bg = "images/bg/hospital_bed_01_blue.png"
-image ch04_corridor_bg = "images/bg/corridor_01_blue.png"
 
 label ch04_intrusion:
     $ current_chapter = 4
@@ -15,7 +12,7 @@ label ch04_intrusion:
     camera at default
 
     # 阴天病房，爱音的越界闯入（hospital_bed_01_blue）
-    scene ch04_hospital_bg with fade
+    scene bg hospital_bed_01_blue with fade
     play bgs bgs_hospital fadein 2.0 loop
     play music searching fadein 2.0 loop
 
@@ -32,6 +29,8 @@ label ch04_intrusion:
     tomori_thought bitter "{w=0.1}可是今天中午，{w=0.4}当护士把那一小碗南瓜粥端进来的时候，{w=0.3}我居然握着勺子，慢慢把它喝完了。"
     tomori_thought bitter "甚至连医生查房时递过来的温水，{w=0.3}我也乖乖喝了半杯。"
 
+    # 从阴郁的回忆转入对爱音来访的小期待：换成舒缓的等待室音乐
+    play music waiting fadein 2.0 loop
     tomori_thought calm "因为我在心里悄悄算着时间。如果我不吃东西，{w=0.3}护士就会一直在房间里念叨，{w=0.3}下午的探视时间就会被各种各样的检查占满。{w=0.1}{nw}"
     extend "那样的话……{w=0.4}千早爱音推门进来的时候，我就没有力气和她说话了。"
 
@@ -55,7 +54,7 @@ label ch04_intrusion:
     show anon hosp 02 boast
     anon "哎呀……{w=0.4}今天精神看起来不错嘛！"
 
-    tomori_thought calm "她很自然把门反手关上了。"
+    "她很自然把门反手关上了。"
 
     tomori calm "……{w=0.4}千早同学。"
 
@@ -70,15 +69,15 @@ label ch04_intrusion:
     show anon hosp 08 gentle at standee_shake_h
     anon "两瓶！刚好是最后两瓶哦……{w=0.4}"
 
-    tomori_thought soft "还没等到我拒绝，她就给牛奶插上吸管，把玻璃瓶塞到了我手里。"
+    "还没等到我拒绝，她就给牛奶插上吸管，把玻璃瓶塞到了我手里。"
 
     tomori smile "……{w=0.4}谢谢爱音。"
 
-    tomori_thought soft "听到“爱音”两个字，她的唇边满意地翘起来，露出右边那颗虎牙。"
+    "听到“爱音”两个字，她的唇边满意地翘起来，露出右边那颗虎牙。"
 
     show anon hosp 08 gentle at anon_sit
-    tomori_thought calm "她吸了一大口牛奶，两只脚在椅子下面晃来晃去。爱音喝着牛奶，她看起来是个好人。"
-    tomori_thought calm "{w=0.1}起初我还想过她是不是想耍我，或者搞什么恶作剧，但现在看来并非如此。不要再与世界作对，我建议自己，去爱现实。{w=0.1}爱音没有和我这么说，但是我渐渐要把自己说服了。"
+    "她吸了一大口牛奶，两只脚在椅子下面晃来晃去。爱音喝着牛奶，她看起来是个好人。"
+    "{w=0.1}起初我还想过她是不是想耍我，或者搞什么恶作剧，但现在看来并非如此。不要再与世界作对，我建议自己，去爱现实。{w=0.1}爱音没有和我这么说，但是我渐渐要把自己说服了。"
 
     show anon hosp 03 curious_1
     anon "对了高松同学……{w=0.4}我昨天看你病历卡上写着16岁，你是在哪所学校念书啊？"
@@ -99,8 +98,12 @@ label ch04_intrusion:
     anon "本来我还担心回国插班会跟不上大家，{w=0.4}没想到居然在医院里先遇到了未来的同校同学！"
     show anon hosp 02 boast at anon_sit, standee_shake_h
     anon "那我们以后不就是同级的校友了吗！{w=0.4}好耶——"
+    show anon hosp 08 gentle
+    anon "话说我们怎么今天才聊到学校的事情，我还以为我们昨天就已经聊过了呢。"
+    show anon hosp 01 smug
+    anon "诶呀。越是这样想，就越是觉得自己好麻烦。"
 
-    tomori_thought soft "她趴在病床边的铁栏杆上，我能闻到她身上洗发水的气味。"
+    "她趴在病床边的铁栏杆上，我能闻到她身上洗发水的气味。"
 
     show anon hosp 08 gentle
     anon "喂……{w=0.4}高松同学，羽丘的校风怎么样？"
@@ -130,12 +133,13 @@ label ch04_intrusion:
     show anon hosp 02 boast
     anon "反正……{w=0.4}等我去了羽丘，和我一起玩就够了嘛。"
 
-    tomori_thought ah "……{w=0.4}"
-
-    tomori_thought soft "我有多久没像这样跟人聊天了？感觉像是过了好几个世纪。爱音啊……{w=0.1}{nw}"
+    "……{w=0.4}"
+    "好护食。"
+    "果然我应该坚持她是一只企鹅的断言。"
+    "我有多久没像这样跟人聊天了？感觉像是过了好几个世纪。爱音啊……{w=0.1}{nw}"
     extend "真的，我好久没试过这么轻松地跟人说话了。之前我都在干什么呢？这可怪罪不到其他人头上。"
 
-    tomori_thought concern "爱音往床头柜上扫了一圈，突然停在了那昨天没有看完的本子上。{w=0.1}{nw}"
+    "爱音往床头柜上扫了一圈，突然停在了那昨天没有看完的本子上。{w=0.1}{nw}"
     extend "警报在我的脑子里拉响了。"
 
     # 搞笑抖包袱效果：急促战斗曲、警报音效与立绘迫近
@@ -146,13 +150,13 @@ label ch04_intrusion:
     anon "咦？{w=0.4}这是什么？"
     anon "昨天我就想问了……{w=0.4}日记本？还是作业？"
 
-    tomori_thought concern "只要我说是数学错题集，她肯定连碰都不会碰一下。{w=0.1}{nw}"
+    "只要我说是数学错题集，她肯定连碰都不会碰一下。{w=0.1}{nw}"
     extend "{cps=30}快说那是数学错题集啊！{/cps}{w=0.1}{nw}"
     extend "可是我的嘴唇完全不听大脑的指挥。"
 
     tomori babble "……{w=0.4}是写歌词的本子。"
 
-    tomori_thought pout "糟糕透顶……我为什么要说实话。爱音整个人像是被点着了一样，眼睛亮起来。"
+    "糟糕透顶……我为什么要说实话。爱音整个人像是被点着了一样，眼睛亮起来。"
 
     # 罐头闪烁音效 + 切入更夸张的战斗曲tense2
     play sound sfx_sparkle
@@ -166,40 +170,40 @@ label ch04_intrusion:
     tomori calm "……{w=0.4}以前写的。{w=0.1}{nw}"
     extend "现在……{w=0.4}不写了。"
 
-    tomori_thought concern "我试图用最直接、最直白、最不绕弯子的语气把这件事糊弄过去。距离本子还有十公分。五公分。两公分。{w=0.1}{nw}"
+    "我试图用最直接、最直白、最不绕弯子的语气把这件事糊弄过去。距离本子还有十公分。五公分。两公分。{w=0.1}{nw}"
     play sound sfx_page_turn
-    extend pout "然而她完全没有理会我的后半句话，兴致勃勃地翻开封皮。也许那句话其实并不能起任何作用就是了。"
+    extend "然而她完全没有理会我的后半句话，兴致勃勃地翻开封皮。也许那句话其实并不能起任何作用就是了。"
 
     show anon hosp 08 gentle
     anon "行啦……{w=0.4}我看看我看看！"
     anon "哇……{w=0.4}字写得还挺工整的嘛……{w=0.4}"
 
-    tomori_thought calm "病房里一下子安静了下来。爱音低着头，手指按在活页本的纸张边缘。她盯着本子看了好几秒钟，慢慢把散落的粉色碎发撩到耳后。"
+    "病房里一下子安静了下来。爱音低着头，手指按在活页本的纸张边缘。她盯着本子看了好几秒钟，慢慢把散落的粉色碎发撩到耳后。"
 
     # 翻阅高潮罐头音效 + 切入tense4
     play sound sfx_sparkle
     play music tense4
     show anon hosp 03 curious_2 at anon_table, standee_shake_h
 
-    tomori_thought ehh "我祈祷她看不见那些内容！不行！我急忙伸出手去，想要把它从爱音手里抢回来。爱音稍微刚好避开了我伸过去的手。"
+    "我祈祷她看不见那些内容！不行！我急忙伸出手去，想要把它从爱音手里抢回来。爱音稍微刚好避开了我伸过去的手。"
 
     show anon hosp 05 annoyed_1
     anon "喂……{w=0.4}别乱动嘛，病人就给我好好躺着！"
 
-    tomori_thought concern "她后退到我够不着的地方去了。她的眼睛上下翻飞，左右跳跃着，我希望她赶紧停下来，可是我知道我叫不住她的。"
-    tomori_thought concern "我只能无可奈何地看着她那张脸，和她眉飞色舞地讲话的时候没什么两样。我好害怕。她那样，我分辨不出来，究竟是在挑选有意思的片段，还是搜寻笑料。"
-    tomori_thought concern "毕竟，女生们走在一起说说笑笑的样子就是像她这样的。"
+    "她后退到我够不着的地方去了。她的眼睛上下翻飞，左右跳跃着，我希望她赶紧停下来，可是我知道我叫不住她的。"
+    "我只能无可奈何地看着她那张脸，和她眉飞色舞地讲话的时候没什么两样。我好害怕。她那样，我分辨不出来，究竟是在挑选有意思的片段，还是搜寻笑料。"
+    "毕竟，女生们走在一起说说笑笑的样子就是像她这样的。"
 
     "她突然凑过来。"
     show anon hosp 03 curious_1 at anon_table
     anon "……{w=0.4}等一下，这一行写的是什么？"
 
-    tomori_thought shy2 "她把本子递到我面前，手指指着某一行歌词。好羞耻。这些东西就这样示人了……那些字……光是扫一眼就要了我的命了。我忍不了了。"
+    "她把本子递到我面前，手指指着某一行歌词。好羞耻。这些东西就这样示人了……那些字……光是扫一眼就要了我的命了。我忍不了了。"
 
     tomori babble "快……{w=0.4}快给我！"
 
     stop music
-    tomori_thought calm "爱音停住了。预想中的尖叫和嘲笑并没有落下来。抵在我脑门上的两根手指收了回去，她啪的一声合上本子，用一种像是刚看完卢浮宫名画一样的深沉样子看着我。"
+    "爱音停住了。预想中的尖叫和嘲笑并没有落下来。抵在我脑门上的两根手指收了回去，她啪的一声合上本子，用一种像是刚看完卢浮宫名画一样的深沉样子看着我。"
 
     show anon hosp 08 gentle
     anon "其实……{w=0.4}你的歌词很酷。"
@@ -208,9 +212,10 @@ label ch04_intrusion:
     tomori ehh "……{w=0.4}啊？"
 
     stop music fadeout 1.0
-    play music summer fadein 1.5 loop
+    # 歌词被认可后的舒缓对话
+    play music waiting fadein 1.5 loop
 
-    tomori_thought soft "她把本子抱在怀里，歪着脑袋，若有所思地盯着床头柜上的那束白百合花。"
+    "她把本子抱在怀里，歪着脑袋，若有所思地盯着床头柜上的那束白百合花。"
 
     show anon hosp 01 smug
     anon "我刚不就这意思嘛！{w=0.4}我说真的……{w=0.4}不要质疑我的眼光！"
@@ -251,7 +256,7 @@ label ch04_intrusion:
     anon "行啦……{w=0.4}你也不需要道歉的！"
     anon "那事跟你又没关系嘛……{w=0.4}"
 
-    tomori_thought ehh "我抬起头，满脸茫然。"
+    "我抬起头，满脸茫然。"
 
     tomori ehh "……{w=0.4}啊？{w=0.1}{nw}"
     extend "也……没关系？"
@@ -277,8 +282,8 @@ label ch04_intrusion:
     anon "高松同学你也是，{w=0.4}干嘛把什么黑锅都往自己身上揽啊！"
     anon "你又不是垃圾桶……！{w=0.4}"
 
-    tomori_thought calm "看着我发呆的样子，爱音有些不自然地咳了一声。"
-
+    "她不停地说着，大有要告诉所有人的样子。{w=0.4}她想要把那件事里其他的东西说出来。"
+    extend "\n.{w=0.4}.{w=0.4}.{w=0.4}.{w=0.4}.{w=0.4}.{w=1.4}但过了一会儿，她放弃了。{w=0.4}又过了一会儿，她也把自己刚才说过的话忘了。"
     show anon hosp 04 shy_1 at anon_retreat
     anon "咳……{w=0.4}"
     show anon hosp 01 smug
@@ -298,9 +303,15 @@ label ch04_intrusion:
     anon "高松同学，你既然会写词，那等我组了乐队，{w=0.4}你就来给我当主唱！"
 
     tomori ah "我……？{w=0.4}"
+    "嗯……但是我要怎么跟他说，我们学校已经有了其他的乐队。看起来她脸上的神情不容我说任何拒绝的话。"
+    "就像看穿了我的犹豫一样，她突然凑过来指着我说。"
+    anon "喂！那怎么啦？别人也有乐队，我们就不能组吗。"
+    tomori concern "我也要组吗？"
+    anon "对！就是你，未来的主唱大人！"
+    "我好像瞬间被推到了舞台中央。"
     tomori sadaway "我不行的……{w=0.4}我真的唱不好……{w=0.4}"
 
-    tomori_thought calm "主唱。在舞台中央发出声音。像是发现了什么不得了的事情一样，爱音突然凑近过来，上下瞅着我。"
+    "主唱。在舞台中央发出声音。像是发现了什么不得了的事情一样，爱音突然凑近过来，上下瞅着我。"
 
     show anon hosp 03 curious_1 at anon_lean_in
     play music joyful fadein 1.5 loop
@@ -312,14 +323,15 @@ label ch04_intrusion:
     show anon hosp 02 boast
     anon "你看你……{w=0.4}草莓牛奶都快喝完大半瓶了！"
 
-    tomori_thought calm "我顿了两秒。可能还眨了两下眼睛。"
+    "我顿了两秒。可能还眨了两下眼睛。"
 
     tomori ehh "……{w=0.4}有吗？"
 
     show anon hosp 01 smug
     anon "有啊……{w=0.4}绝对有！"
 
-    tomori_thought smile "她好细心啊。"
+    "她好细心啊。"
+    "我应该庆幸她没有看到前两天我自己偷偷下床。尽管这样说，她脸上也写满了不把我拉下床誓不罢休的神情。"
 
     "她双手叉腰，在床前转了个圈。"
     show anon hosp 08 gentle
@@ -330,18 +342,18 @@ label ch04_intrusion:
     extend "可是……护士说还要静养……{w=0.4}{nw}"
     extend "\n我……站不太稳。脚底下……没有力气。"
 
-    tomori_thought calm "爱音掀开我的被角，把塑料拖鞋踢到床沿下面。"
+    "爱音掀开我的被角，把塑料拖鞋踢到床沿下面。"
 
     show anon hosp 01 smug
     anon "切……{w=0.4}怕什么！有我扶着你呢！"
     show anon hosp 08 gentle
     anon "来……{w=0.4}把脚放下来！"
 
-    tomori_thought calm "脑子还是晕乎乎的，但起码能自己站起来了。我从床沿撑起来，借着她的支撑直起膝盖——"
+    "脑子还是晕乎乎的，但起码能自己站起来了。我从床沿撑起来，借着她的支撑直起膝盖——"
 
     tomori pout "……{w=0.4}唔。"
 
-    tomori_thought sadaway "算了。还是站不稳。"
+    "算了。还是站不稳。"
 
     show anon hosp 06 pain
     anon "哇——哇……！{w=0.4}"
@@ -352,11 +364,11 @@ label ch04_intrusion:
     $ renpy.pause(1.05, hard=True)
     anon "慢点起……{w=0.4}一、二、三，起！"
 
-    tomori_thought soft "在我摔到地上前，她接住了我。"
+    "在我摔到地上前，她接住了我。"
     play sound sfx_clothes_rustle
     "她把我的左手臂搭在她自己的肩膀上，另一只手揽住我的腰。"
 
-    tomori_thought soft "怀着某种担心，{w=0.3}就像我是一件易碎的物品，{w=0.4}……我真不想承认，{w=0.3}但她是正确的。{w=0.1}{nw}"
+    "怀着某种担心，{w=0.3}就像我是一件易碎的物品，{w=0.4}……我真不想承认，{w=0.3}但她是正确的。{w=0.1}{nw}"
     extend "有人扶着……{w=0.3}确实很有帮助。"
 
     tomori_thought calm "当我的双脚重新踩在坚硬的地板上时，{w=0.4}整个世界的分量好像一下子全都压了回来。{w=0.1}{nw}"
@@ -395,7 +407,7 @@ label ch04_intrusion:
     show anon hosp 08 gentle
     anon "嘘……{w=0.4}小声点！"
 
-    tomori_thought soft "这不奇怪。听她这么个吵吵嚷嚷的女孩子嘱咐得这么认真，还是令人莞尔的。"
+    "这不奇怪。听她这么个吵吵嚷嚷的女孩子嘱咐得这么认真，还是令人莞尔的。"
 
     anon "护士站就在前面转角，{w=0.4}要是被护士长看到我们私自出来溜达，肯定又要被抓去写检讨了！"
 
@@ -404,7 +416,7 @@ label ch04_intrusion:
     show anon hosp 04 shy_1
     anon "对啊……{w=0.4}昨天我被她训了半个小时，还要我保证不在走廊里大声喧哗！"
 
-    tomori_thought soft "看着她小心翼翼踮着脚尖走路的滑稽模样，我轻声开口。"
+    "看着她小心翼翼踮着脚尖走路的滑稽模样，我轻声开口。"
 
     tomori calm "……{w=0.4}爱音很像小偷。"
 
@@ -418,28 +430,30 @@ label ch04_intrusion:
     show anon hosp 08 gentle
     anon "我知道啦……{w=0.4}你说过的！喜欢偷石头。"
 
-    tomori_thought ah "诶……？{w=0.4}原来爱音能记住的吗？"
+    "诶……？{w=0.4}原来爱音能记住的吗？"
 
     "爱音翻了个白眼。"
-    tomori_thought smile "好吧。其实我心里是开心的。本来不是什么很值得奇怪的事情，但是记住我说过的话并不是任何人的义务。而现在眼前这个人做到了。"
+    "好吧。其实我心里是开心的。本来不是什么很值得奇怪的事情，但是记住我说过的话并不是任何人的义务。而现在眼前这个人做到了。"
 
     stop music 
 
     # 两人并肩走在走廊（corridor_01_blue）
-    scene ch04_corridor_bg with dissolve
+    scene bg corridor_01_blue with dissolve
     play sound sfx_footsteps
+    # 并肩走在走廊的舒缓段落，到窗边再切 lily
+    play music waiting fadein 1.5 loop
     $ renpy.pause(0.8, hard=True)
 
-    tomori_thought calm "我们这样走过了二十米长的走廊。终于挪到了走廊尽头的那扇大窗户前。"
+    "我们这样走过了二十米长的走廊。终于挪到了走廊尽头的那扇大窗户前。"
 
     play music lily fadein 2.0 loop
 
-    tomori_thought soft "我眨了眨眼，视野渐渐清晰了一些。窗外是秋日午后淡金色的天空。阳光透过玻璃照在我的脸上，暖洋洋的。窗缝里漏进来的微风吹动着我的额发，带着室外干爽的气息。我双手扶着窗台，低头看着医院外面的街道。"
+    "我眨了眨眼，视野渐渐清晰了一些。窗外是秋日午后淡金色的天空。阳光透过玻璃照在我的脸上，暖洋洋的。窗缝里漏进来的微风吹动着我的额发，带着室外干爽的气息。我双手扶着窗台，低头看着医院外面的街道。"
 
-    tomori_thought calm "……{w=0.4}嗯。"
+    "……{w=0.4}嗯。"
 
-    tomori_thought calm "从五楼往下看。我能看清人行道了，还有建筑物、天空和灯光。听到的，是城市的噪声，无休无止、低沉喑哑、无边无际的嘈杂。{w=0.1}他们要么就是在回家，要么就是在睡觉，要么就什么都没做。"
-    tomori_thought calm "楼下的马路上，汽车慢慢移动着。穿着制服的初中生走过人行道，路边的银杏树叶子已经开始泛出金黄色。{w=0.1}那是活着的世界。周围的一切都很友善。一切都很美。真好。这些都是值得一看、值得一想的美好事物。"
+    "从五楼往下看。我能看清人行道了，还有建筑物、天空和灯光。听到的，是城市的噪声，无休无止、低沉喑哑、无边无际的嘈杂。{w=0.1}他们要么就是在回家，要么就是在睡觉，要么就什么都没做。"
+    "楼下的马路上，汽车慢慢移动着。穿着制服的初中生走过人行道，路边的银杏树叶子已经开始泛出金黄色。{w=0.1}那是活着的世界。周围的一切都很友善。一切都很美。真好。这些都是值得一看、值得一想的美好事物。"
 
     "爱音顺着我往外看下去，忽然指着远处的一栋红砖大楼。"
 
@@ -461,7 +475,7 @@ label ch04_intrusion:
     show anon hosp 01 smug at standee_jump
     anon "{cps=*1.5}对吧？{w=0.2}当然是真的啦！{/cps}"
 
-    tomori_thought soft "她伸出小拇指，递到我面前。"
+    "她伸出小拇指，递到我面前。"
 
     show anon hosp 08 gentle at standee_step_in
     anon "来……{w=0.4}拉钩！"
@@ -481,10 +495,11 @@ label ch04_intrusion:
 
     "爱音吓得缩了缩脖子，飞快地拉住我的手。我被她拉着手，拖鞋在地上啪嗒啪嗒地响着。"
 
-    scene ch04_hospital_bg with dissolve
+    # 午后暖光的病房（hospital_bed_01_orange：与开场阴天冷蓝形成时间流逝）
+    scene bg hospital_bed_01_orange with dissolve
     show anon hosp 08 gentle at anon_door
 
-    tomori_thought soft "爱音把我一路拉回病房，{w=0.3}帮我把歪掉的毛巾重新搭回铁床栏杆上。{w=0.1}{nw}"
+    "爱音把我一路拉回病房，{w=0.3}帮我把歪掉的毛巾重新搭回铁床栏杆上。{w=0.1}{nw}"
     extend "走廊外护士长的脚步越来越近，{w=0.3}她朝我吐了吐舌头，{w=0.3}退到门边，握着门把手小声说："
 
     show anon hosp 01 smug at anon_door
@@ -492,7 +507,7 @@ label ch04_intrusion:
 
     hide anon with dissolve
 
-    # 门关上，病房重回孤独清寂（hospital_bed_01_blue）
+    # 门关上，病房重回孤独清寂（hospital_bed_01_orange）
     play sound sfx_door_close
     play bgs bgs_hospital fadein 2.0 loop
     play music reflection fadein 2.0 loop
