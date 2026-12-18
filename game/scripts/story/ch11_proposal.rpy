@@ -13,6 +13,7 @@ label ch11_proposal:
     # 1. 公寓午后的温存回忆与等待（海明威《永别了，武器》）
     # ==========================================
     scene bg bedroom_01_blue with fade
+    show vow_slats
     camera at camera_gentle_sway
     play music bgm_routine fadein 2.0 loop
     show anon hosp 08 gentle at center_standee with dissolve
@@ -175,6 +176,7 @@ label ch11_proposal:
 
     show taki 02 normal_2 at unfocus_standee_left
     show anon hosp 07 normal_2 at standee_duo_init_right with dissolve
+    show vow_slats behind anon, taki
     "她转过头，看了一眼百叶窗外愈发暗沉的天空，像是在提醒我，又像是在提醒靠在墙边的千早："
     show taki 02 normal_2 at focus_standee_left
     taki "起风了。一会儿要下雨了。"
@@ -195,6 +197,7 @@ label ch11_proposal:
     show taki 03 sad at center_standee
     "立希没有回答这个问题。{w=0.2}{nw}"
     play sound sfx_train_horn volume 0.75
+    show vow_train zorder 4
     extend "\n远处传来电车驶过铁桥的鸣笛声，低沉而悠长，像一声穿透整个城市平原的哀鸣。"
     play sound sfx_footsteps
     "立希转过身，准备朝玄关走去。{w=0.15}{nw}"
@@ -210,8 +213,10 @@ label ch11_proposal:
     hide taki with dissolve
     play ambient_sfx sfx_footsteps
     play sound sfx_door_close
+    scene ed_black_ink
+    show vow_corridor at vow_gap(1440, 690, 2, 0.72)
     "吻结束了。立希直起身，没有再看千早，也没有回头，快步走出玄关，轻轻带上了门。{w=0.3}{nw}"
-    "我再也没有见过她。"
+    "我再也没有见过她。" (screen="vow_aside", what_color="#fff6ed")
 
     # ==========================================
     # 3. 穿上二手白婚纱与甜蜜的遗忘
@@ -250,6 +255,7 @@ label ch11_proposal:
     tomori_thought soft "只要我假装记不起那些把我们分开的名字、记不起千叶的铁窗和过去的学校，那些曾经把我逼上天台的东西就再也追不上我了。"
 
     tomori_thought ah "我看着她，大脑变得晕头转向的。{w=0.2}{nw}"
+    show vow_memories
     extend "两步之前还显而易见的事，现在却成了谜。似乎有太多的东西正在滑落，滑落，滑落，滑落——以前的乐队、学校的名字、刚才哭过的理由，全都从指缝里溜走了。{w=0.2}{nw}"
     tomori_thought smile "但唯独胸口那种感觉一点都没有减弱。"
     tomori_thought smile "那些不断形成的空白区域并不会空置太久，"
@@ -288,6 +294,7 @@ label ch11_proposal:
     vn_white "当我们提着裙摆从空无一人的街道和检票口穿过时，那缀有蕾丝花边的素白礼服发出窸窸窣窣的声音。我们跑着，我们两人都提着宽大的白纱跑着，接着末班列车的铁轨就出现在眼前。"
     vn_white "那是我所见到的最笔直的东西，笔直、空旷而又安静地穿过在夜色中开出的一条又长又空阔的通道，并且也穿过沉睡的大地。"
     vn_white "枕木被切割得又平整，又光滑，又干净，月光与信号灯照射在铁轨上，就像照在两条由蜘蛛吐出的银丝上，笔直伸向我们甚至都不能看到的远方。"
+    show vow_train
     vn_white "空荡荡的末班车厢摇晃着，那两条细丝看上去什么重量都承受不住，它们笔直、迅速又轻快地伸向黑暗的前方，就好像要带着穿着婚纱的我们不断加速，以便干净利落地跳出这个世界一般。"
     vn_white "一种想探索那片海域秘密的渴望，甚至彻底压倒了我对第七天午夜的害怕和无望。显然，这趟末班列车正载着我们驶向某个令人激动的领域——某种从未被揭示过的秘密，哪怕这种秘密的获得就是毁灭本身。"
     nvl clear
@@ -308,6 +315,7 @@ label ch11_proposal:
     play bgs bgs_downpour fadein 1.5 loop
 
     "第一滴雨落在了我的鼻尖上。{w=0.2}{nw}"
+    show vow_rain at vow_fall zorder 4
     extend "\n紧接着，倾盆大雨泼向了整片海洋与荒滩。世界任何地方都没有这样垂直下落的大雨。"
 
     show anon hosp 02 boast at center_standee, standee_jump with dissolve
@@ -348,6 +356,7 @@ label ch11_proposal:
     extend "\n就在这时，海滩、黑夜与沉闷的空气仿佛一道无形的墙壁，轰然倒塌了。"
 
     scene bg sea_03_blue with flash_warm
+    show vow_rain at vow_fall zorder 4
     show anon hosp 09 confess at center_standee, standee_step_in with dissolve
     camera:
         easein 0.8 zoom 1.08 yoffset 10
@@ -362,17 +371,20 @@ label ch11_proposal:
     stop bgs fadeout 1.2
     play sound sfx_reverse_rain
     scene bg cloud_02_blue with flash_cyan
-    show snow_black_reverse
+    show vow_rain at vow_reverse zorder 4
 
     "所有的重力仿佛在这一刻退去。{w=0.2}{nw}"
     extend "漫天倾盆的大雨突然在半空中凝滞，然后开始倒转——成千上万颗晶莹的雨滴不再坠落，而是化作逆流的星辰，从漆黑的海面与卵石滩上腾空而起，向着幽暗的夜空倒飞上去。"
     play ambient_sfx sfx_clothes_rustle
     play sound sfx_pebble_scatter
+    show vow_pebbles zorder 5
     "我从婚纱口袋里掏出我收集了整整一整个青春的所有石头，把它们像棋子一样全部撒向倒转的雨水与浩瀚的星空。"
 
     scene bg sea_04_blue with dissolve
     show snow_black_reverse
+    show vow_rain at vow_rise zorder 4
     "最后一滴雨水顺着我的睫毛滑落下来，滴在脚背上。{w=0.2}{nw}"
+    show vow_sea behind snow_black_reverse at vow_dawn
     extend "\n光线以不可思议的速度向着海岸推进，把昨夜残留的每一寸阴暗都照得纤毫毕现。"
     tomori_thought smile "我站在原地，仿佛平生第一次真正睁开眼睛看见这个世界。{w=0.2}我从未感受到如此澄澈的幸福。{w=0.2}"
     tomori_thought smile "心里那些积压了十来年的羞怯与畏惧散得干干净净，胸腔里只剩下一种澄明而热烈的欢喜。"
@@ -381,6 +393,7 @@ label ch11_proposal:
 
     scene bg cloud_02_orange with flash_warm
     show snow_black_reverse
+    show vow_rain at vow_rise zorder 4
     show anon hosp 08 gentle at center_standee, standee_step_in with dissolve
     "我转过头。{w=0.2}{nw}"
     extend "\n身边的女孩沐浴在倒飞的雨滴与暴烈的晨光之中。她的粉发与燃烧的天际同色，她的脸庞是如此熟悉、如此温暖，让我的胸口生疼。"
@@ -392,6 +405,7 @@ label ch11_proposal:
 
     scene bg sea_03_orange with dissolve
     show snow_black_reverse
+    show vow_rain at vow_rise zorder 4
     play music bgm_climax_phase1 fadein 2.0 loop
     show anon hosp 07 normal_1 at center_standee with dissolve
 
@@ -411,14 +425,18 @@ label ch11_proposal:
 
     scene bg sea_04_orange with flash_warm
     show snow_black_reverse
+    show vow_rain at vow_rise zorder 4
     show anon hosp 02 boast at center_standee, standee_jump
-    tomori lol2 "{size=*1.35}一！！{/size}" with shake_h
+    tomori lol2 "{size=*1.35}一！！{/size}" (screen="vow_downbeat", what_color="#fff6e1") with shake_h
 
+    show vow_chord zorder 6
     "爱音在虚空中用力挥下右手，拨响了那根看不见的琴弦。{w=0.2}{nw}"
     "我的声音顺着海风冲出了喉咙，不再发颤，也不再躲闪，笔直地撞进漫天大雨与翻涌的海浪里。"
     hide anon with dissolve
     tomori_thought calm "海浪中这千万种声音，今天听来显得格外新奇——我已经不能再区别这无数种声音，区别不出哭泣声中的欢笑声、绝境中的狂喜声。{w=0.2}{nw}"
     tomori_thought soft "过去排练室里的争吵声、病房里的叹气声、天台上的呼喊声，愤怒的尖叫，濒死者的悲叹，在这一刻全都紧密联结在一起，一切都浑然一体，千百次地互相交错、消融在同一片轰鸣的海潮里。"
+    hide vow_rain with ed_fade
+    show vow_sunrise
     "就在最后一个音符落下时，海平面那头那轮巨大的太阳轰然升起。"
 
     # ==========================================
@@ -479,20 +497,21 @@ label ch11_proposal:
     extend "吞没了我们的腰肢，{w=0.15}{nw}"
     extend "吞没了我们交握的双手。"
 
-    "？？？" "{cps=*0.85}您……您叫什么名字来着？{/cps}"
-    "？？？" "{cps=*0.85}我不知道。我忘了。{/cps}"
-    "？？？" "{cps=*0.8}您是谁来着？{/cps}"
-    "？？？" "{cps=*0.8}抱歉，我想不起来了。{w=0.2}{nw}"
+    hide snow_white with ed_fade
+    "？？？" "{cps=*0.85}您……您叫什么名字来着？{/cps}" (screen="vow_voice", show_offset=426)
+    "？？？" "{cps=*0.85}我不知道。我忘了。{/cps}" (screen="vow_voice", show_offset=-426)
+    "？？？" "{cps=*0.8}您是谁来着？{/cps}" (screen="vow_voice", show_offset=384)
+    "？？？" "{cps=*0.8}抱歉，我想不起来了。{w=0.2}{nw}" (screen="vow_voice", show_offset=-384)
     extend "\n{cps=*0.8}那您呢？您是谁？{/cps}"
-    "？？？" "{cps=*0.75}……我也忘了。{/cps}"
-    "？？" "{alpha=0.88}{cps=*0.75}没关系。我只想听听您的声音。{/cps}{/alpha}"
-    "？？" "{alpha=0.82}{cps=*0.75}没关系？{/cps}{/alpha}"
-    "？" "{alpha=0.75}{cps=*0.7}嗯。是谁都没有关系了。{/cps}{/alpha}"
-    "？" "{alpha=0.68}{cps=*0.7}可是我还在抱着您。{/cps}{/alpha}"
-    "【 】" "{alpha=0.62}{cps=*0.65}对。我还在这里。{/cps}{/alpha}"
-    "【 】" "{alpha=0.55}{cps=*0.65}我喜欢您。{/cps}{/alpha}"
-    "【 】" "{alpha=0.50}{cps=*0.6}我爱您。{/cps}{/alpha}"
-    centered "{size=+8}{color=#000000}我爱您。{w=0.4}我爱您。{w=0.4}我永远爱您。{/color}{/size}"
+    "？？？" "{cps=*0.75}……我也忘了。{/cps}" (screen="vow_voice", show_offset=320)
+    "？？" "{alpha=0.88}{cps=*0.75}没关系。我只想听听您的声音。{/cps}{/alpha}" (screen="vow_voice", show_offset=-264)
+    "？？" "{alpha=0.82}{cps=*0.75}没关系？{/cps}{/alpha}" (screen="vow_voice", show_offset=218)
+    "？" "{alpha=0.75}{cps=*0.7}嗯。是谁都没有关系了。{/cps}{/alpha}" (screen="vow_voice", show_offset=-160)
+    "？" "{alpha=0.68}{cps=*0.7}可是我还在抱着您。{/cps}{/alpha}" (screen="vow_voice", show_offset=106)
+    "【 】" "{alpha=0.62}{cps=*0.65}对。我还在这里。{/cps}{/alpha}" (screen="vow_voice", show_offset=-56)
+    "【 】" "{alpha=0.55}{cps=*0.65}我喜欢您。{/cps}{/alpha}" (screen="vow_voice", show_offset=18)
+    "【 】" "{alpha=0.50}{cps=*0.6}我爱您。{/cps}{/alpha}" (screen="vow_voice", show_offset=0)
+    centered "{size=+8}{color=#000000}我爱您。{w=0.4}我爱您。{w=0.4}我永远爱您。{/color}{/size}" (screen="vow_letter")
 
     stop music fadeout 3.0
     stop bgs fadeout 3.0
